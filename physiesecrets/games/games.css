@@ -334,11 +334,13 @@ a { color: var(--hot-pink-deep); }
 }
 .site-footer .links { margin: 8px 0; }
 .site-footer .links a {
+  display: inline-block;
   font-family: "Fredoka", sans-serif;
   font-weight: 500;
   color: var(--teal);
   text-decoration: none;
-  margin: 0 10px;
+  margin: 4px 10px;
+  white-space: nowrap;
 }
 
 @media (max-width: 760px) {
