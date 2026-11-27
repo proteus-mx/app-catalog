@@ -3,66 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Physie Find-a-Word — It’s a Kid Thing: Physie Secrets</title>
-  <meta name="description" content="Find the 22 hidden Physie words in this interactive find-a-word, inspired by It’s a Kid Thing: Physie Secrets by Kristen Thornton.">
+  <title>Physie Games — It’s a Kid Thing: Physie Secrets</title>
+  <meta name="description" content="Play Physie Find-a-Word and a Physie crossword, inspired by It’s a Kid Thing: Physie Secrets by Kristen Thornton.">
   <link rel="canonical" href="https://sapphirestudios.app/physiesecrets/games">
   <meta name="theme-color" content="#FCE4E6">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Sapphire Studios">
-  <meta property="og:title" content="Physie Find-a-Word">
-  <meta property="og:description" content="Find the 22 hidden Physie words. Look across, backwards, up, down and diagonally.">
+  <meta property="og:title" content="Physie Games">
+  <meta property="og:description" content="Play a Find-a-Word or a crossword inspired by It’s a Kid Thing: Physie Secrets.">
   <meta property="og:url" content="https://sapphirestudios.app/physiesecrets/games">
   <meta property="og:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
   <meta property="og:image:alt" content="Front cover of It’s a Kid Thing: Physie Secrets by Kristen Thornton">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@SapphireDotApps">
-  <meta name="twitter:title" content="Physie Find-a-Word">
-  <meta name="twitter:description" content="Find the 22 hidden Physie words. Look across, backwards, up, down and diagonally.">
+  <meta name="twitter:title" content="Physie Games">
+  <meta name="twitter:description" content="Play a Find-a-Word or a crossword inspired by It’s a Kid Thing: Physie Secrets.">
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
-  <link rel="icon" href="../assets/brand/sapphire-gem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="games.css?v=2">
+  <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared.css?v=1">
 </head>
 <body>
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="https://sapphirestudios.app">
-        <img src="../assets/brand/sapphire-gem.svg" width="28" height="28" alt="">
+        <img src="/physiesecrets/assets/brand/sapphire-gem.svg" width="28" height="28" alt="">
         <span>Sapphire Studios</span>
       </a>
-      <a class="back-link" href="/physiesecrets/">Back to the book</a>
+      <div class="header-tools">
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">Sound on</button>
+        <a class="back-link" href="/physiesecrets/">Back to the book</a>
+      </div>
     </header>
 
     <main>
       <article class="game-card">
-        <h1>Physie Find-a-Word</h1>
-        <p class="lede">Find the 22 hidden Physie words. Look across, backwards, up, down and diagonally.</p>
-
-        <div class="toolbar">
-          <p class="score" id="score" aria-live="polite">Found 0/22</p>
-          <button type="button" class="reset-btn" id="reset">Reset</button>
-        </div>
-
-        <div
-          class="grid"
-          id="grid"
-          role="grid"
-          aria-label="Find-a-word letter grid, 13 by 13. Drag or swipe in a straight line, or tap a start letter and then an end letter. Arrow keys move the cursor; Enter starts or finishes a selection."
-          aria-activedescendant="cell-0-0"
-          tabindex="0"
-        ></div>
-
-        <h2 class="list-heading" id="word-list-heading">Words to find</h2>
-        <ul class="word-list" id="word-list" aria-labelledby="word-list-heading"></ul>
-
-        <div class="celebrate" id="celebrate" hidden>
-          <p role="status">You found all 22 words!</p>
-          <p class="celebrate-sub">Friends make everything brighter.</p>
+        <h1 class="hub-title">Physie Games</h1>
+        <p class="lede">Play a Find-a-Word or a crossword inspired by <em>It’s a Kid Thing: Physie Secrets</em>.</p>
+        <div class="hub-grid">
+          <a class="hub-card" href="/physiesecrets/games/findaword/">
+            <h2>Physie Find-a-Word</h2>
+            <p>Hunt for hidden Physie words in three puzzle sizes: large 13×13, medium 10×10 and small 7×7.</p>
+            <span class="hub-go">Play Find-a-Word</span>
+          </a>
+          <a class="hub-card" href="/physiesecrets/games/crossword/">
+            <h2>Physie Crossword</h2>
+            <p>Fill in a crossword of Physie words, from leotards and warm-ups to poise and splits.</p>
+            <span class="hub-go">Play the crossword</span>
+          </a>
         </div>
       </article>
     </main>
 
     <footer class="site-footer">
-      <img class="mark" src="../assets/brand/sapphire-mark-light.svg" width="220" alt="Sapphire Studios">
+      <img class="mark" src="/physiesecrets/assets/brand/sapphire-mark-light.svg" width="220" alt="Sapphire Studios">
       <p class="links">
         <a href="https://sapphirestudios.app">sapphirestudios.app</a>
         <a href="https://x.com/SapphireDotApps">@SapphireDotApps</a>
@@ -70,6 +63,6 @@
       </p>
     </footer>
   </div>
-  <script src="games.js?v=1"></script>
+  <script src="fx.js?v=1"></script>
 </body>
 </html>

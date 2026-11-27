@@ -368,3 +368,19 @@ section h2.section {
   background: var(--hot-pink-deep);
   color: #fff;
 }
+
+.games-cta-links {
+  margin: 12px 0 0;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 550;
+  font-size: 15px;
+}
+.games-cta-links a {
+  color: var(--purple);
+  text-decoration: none;
+  margin: 0 4px;
+}
+.games-cta-links a:hover, .games-cta-links a:focus-visible {
+  color: var(--hot-pink-deep);
+}
+.games-cta-links span { color: var(--purple-soft); }
