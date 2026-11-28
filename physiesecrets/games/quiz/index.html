@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Which Physie Girl Are You? — It’s a Kid Thing: Physie Secrets</title>
+  <meta name="description" content="Take a fun personality quiz to find out whether you’re most like Sophie, Lucy, Laura, Victoria or Kayla from It’s a Kid Thing: Physie Secrets.">
+  <link rel="canonical" href="https://sapphirestudios.app/physiesecrets/games/quiz">
+  <meta name="theme-color" content="#FCE4E6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sapphire Studios">
+  <meta property="og:title" content="Which Physie Girl Are You?">
+  <meta property="og:description" content="A fun personality quiz inspired by It’s a Kid Thing: Physie Secrets. Find out which of the five Physie girls you’re most like.">
+  <meta property="og:url" content="https://sapphirestudios.app/physiesecrets/games/quiz">
+  <meta property="og:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
+  <meta property="og:image:alt" content="Front cover of It’s a Kid Thing: Physie Secrets by Kristen Thornton">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SapphireDotApps">
+  <meta name="twitter:title" content="Which Physie Girl Are You?">
+  <meta name="twitter:description" content="A fun personality quiz inspired by It’s a Kid Thing: Physie Secrets.">
+  <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
+  <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/physiesecrets/games/shared.css?v=1">
+  <link rel="stylesheet" href="quiz.css?v=2">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="https://sapphirestudios.app">
+        <img src="/physiesecrets/assets/brand/sapphire-gem.svg" width="28" height="28" alt="">
+        <span>Sapphire Studios</span>
+      </a>
+      <div class="header-tools">
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">Sound on</button>
+        <a class="nav-link" href="/physiesecrets/sophie/">Meet Sophie</a>
+        <a class="back-link" href="/physiesecrets/games/">All games</a>
+      </div>
+    </header>
+
+    <main>
+      <article class="game-card quiz-card" id="quiz-app">
+        <section id="screen-start" class="quiz-screen" aria-labelledby="quiz-title">
+          <p class="quiz-kicker">It’s a Kid Thing</p>
+          <h1 id="quiz-title">Which Physie Girl Are You?</h1>
+          <p class="lede">Nine fun questions. Five Physie girls. Find out whether you’re most like Sophie, Lucy, Laura, Victoria or Kayla!</p>
+          <p class="last-result" id="last-result" hidden></p>
+          <button type="button" class="quiz-btn primary" id="start-btn">Start the quiz</button>
+        </section>
+
+        <section id="screen-question" class="quiz-screen" hidden>
+          <div class="progress-wrap">
+            <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
+            <p class="progress-label" id="progress-label">Question 1 of 9</p>
+          </div>
+          <h2 class="question-text" id="question-text"></h2>
+          <div class="answers" id="answers" role="list"></div>
+          <p class="question-nav">
+            <button type="button" class="quiz-btn ghost" id="back-btn">Back</button>
+          </p>
+        </section>
+
+        <section id="screen-result" class="quiz-screen" hidden>
+          <p class="quiz-kicker">You did it!</p>
+          <h2 class="result-heading" id="result-heading"></h2>
+          <figure class="result-pic" id="result-pic"></figure>
+          <p class="result-blurb" id="result-blurb"></p>
+          <p class="result-actions">
+            <button type="button" class="quiz-btn primary" id="retake-btn">Take the quiz again</button>
+          </p>
+          <p class="result-links">
+            <a class="quiz-btn story" href="/physiesecrets/">Read the book</a>
+            <a class="quiz-btn amazon" href="https://amzn.asia/d/05DKSTPn" target="_blank" rel="noopener">Buy on Amazon</a>
+          </p>
+          <p class="result-more">
+            <a href="/physiesecrets/games/findaword/">Play Find-a-Word</a>
+            <span aria-hidden="true">·</span>
+            <a href="/physiesecrets/games/crossword/">Play the crossword</a>
+            <span aria-hidden="true">·</span>
+            <a href="/physiesecrets/games/">All games</a>
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <img class="mark" src="/physiesecrets/assets/brand/sapphire-mark-light.svg" width="220" alt="Sapphire Studios">
+      <p class="links">
+        <a href="https://sapphirestudios.app">sapphirestudios.app</a>
+        <a href="https://x.com/SapphireDotApps">@SapphireDotApps</a>
+        <a href="/physiesecrets/">Back to the book</a>
+      </p>
+    </footer>
+  </div>
+  <script src="/physiesecrets/games/fx.js?v=1"></script>
+  <script src="quiz.js?v=1"></script>
+</body>
+</html>
