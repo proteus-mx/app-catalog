@@ -312,6 +312,7 @@ section h2.section {
 .site-footer .legal { font-size: 12px; color: var(--purple-soft); }
 
 @media (max-width: 760px) {
+  .games-cta-wrap { justify-content: center; }
   .wrap { padding: 18px 18px 48px; }
   .hero {
     grid-template-columns: 1fr;
@@ -355,6 +356,10 @@ section h2.section {
   color: var(--hot-pink-deep);
 }
 .games-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
   margin: 28px 0 0;
 }
 .games-cta {
@@ -370,6 +375,7 @@ section h2.section {
   font-size: 16px;
   text-decoration: none;
   box-shadow: 0 8px 20px rgba(224, 8, 88, 0.28);
+  min-height: 44px;
 }
 .games-cta:hover, .games-cta:focus-visible {
   background: var(--hot-pink-deep);
