@@ -1,0 +1,194 @@
+.reader {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 8px 0 28px;
+  text-align: center;
+}
+.reader .kicker {
+  margin: 0 0 6px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 550;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--purple-soft);
+}
+.reader h1 {
+  margin: 0 0 8px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--hot-pink);
+  line-height: 1.15;
+}
+.reader .chapter-title {
+  margin: 0 0 14px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 550;
+  font-size: 1.2rem;
+  color: var(--purple);
+}
+.reader .lede {
+  margin: 0 auto 22px;
+  max-width: 36rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.reader-progress {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  background: rgba(255, 248, 246, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(58, 21, 120, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(58, 21, 120, 0.08);
+}
+.page-status {
+  margin: 0;
+  flex: 1;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 550;
+  font-size: 0.95rem;
+  color: var(--purple);
+  text-align: center;
+}
+.reader-nav-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 550;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--purple);
+  box-shadow: 0 4px 12px rgba(58, 21, 120, 0.12);
+  cursor: pointer;
+}
+.reader-nav-btn:hover,
+.reader-nav-btn:focus-visible {
+  background: var(--hot-pink);
+  color: #fff;
+  outline: none;
+}
+.reader-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: #fff;
+  color: var(--purple-soft);
+}
+
+.pages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 0 28px;
+}
+.book-page {
+  margin: 0 auto;
+  width: min(100%, 777px);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(58, 21, 120, 0.14);
+  overflow: hidden;
+  scroll-margin-top: 76px;
+}
+.book-page.is-cover {
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(58, 21, 120, 0.2);
+}
+.book-page img,
+.book-page picture,
+.book-page picture img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #fff;
+}
+.book-page figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.end-card {
+  margin: 8px auto 0;
+  padding: 24px 20px 26px;
+  max-width: 36rem;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 14px 32px rgba(58, 21, 120, 0.12);
+}
+.end-card h2 {
+  margin: 0 0 8px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 1.5rem;
+  color: var(--hot-pink);
+}
+.end-card p {
+  margin: 0 0 18px;
+  color: var(--ink);
+}
+.end-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.chapter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: #fff;
+}
+.chapter-btn.amazon {
+  background: var(--teal);
+  box-shadow: 0 8px 20px rgba(2, 152, 163, 0.28);
+}
+.chapter-btn.amazon:hover,
+.chapter-btn.amazon:focus-visible { background: #017f88; }
+.chapter-btn.games {
+  background: var(--hot-pink);
+  box-shadow: 0 8px 20px rgba(255, 21, 104, 0.28);
+}
+.chapter-btn.games:hover,
+.chapter-btn.games:focus-visible { background: var(--hot-pink-deep); }
+.end-more {
+  margin: 0;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 550;
+  font-size: 15px;
+}
+.end-more a {
+  color: var(--purple);
+  text-decoration: none;
+  margin: 0 4px;
+}
+.end-more a:hover,
+.end-more a:focus-visible { color: var(--hot-pink-deep); }
+.end-more span { color: var(--purple-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

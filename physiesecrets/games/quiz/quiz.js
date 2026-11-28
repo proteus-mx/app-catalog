@@ -350,9 +350,9 @@ var CHARACTERS = {
       kayla: "Kayla, illustrated from her look in It’s a Kid Thing: Physie Secrets — a dark bun and a black leotard, giving a quiet wave."
     };
     var alt = alts[id] || c.name;
-    var img = '<img src="characters/' + id + '.jpg" alt="' + alt.replace(/"/g, "&quot;") + '" width="800" height="1067">';
+    var img = '<img src="characters/' + id + '.jpg?v=3" alt="' + alt.replace(/"/g, "&quot;") + '" width="800" height="1067">';
     resultPic.className = "result-pic";
-    resultPic.innerHTML = '<picture><source type="image/webp" srcset="characters/' + id + '.webp">' + img + "</picture>";
+    resultPic.innerHTML = '<picture><source type="image/webp" srcset="characters/' + id + '.webp?v=3">' + img + "</picture>";
 
     var html = "";
     (c.paragraphs || []).forEach(function (p) {
