@@ -3,51 +3,101 @@
 
   var STORAGE = "sapphire-physie-quiz-last";
 
-  var CHARACTERS = {
+var CHARACTERS = {
     sophie: {
       name: "Sophie",
       heading: "You’re most like Sophie!",
-      blurb: "Sophie is a first-year Physie girl who had absolutely no idea what Physie was when she started. She gets nervous, she messes up, and she keeps going anyway. She writes it all down in her diary, loves the floaty Contemporary dance, and looks wonderful in sparkly purple (just don’t mention the highlighter-green leotard). Friends really do make everything brighter.",
-      image: "characters/sophie.jpg",
-      imageWebp: "characters/sophie.webp",
-      alt: "Sophie, from the cover of It’s a Kid Thing: Physie Secrets, writing in her diary.",
-      fromCover: true
+      paragraphs: [
+        "You’re brave even when you feel a bit wobbly. New things can give you butterflies, but you show up anyway and you keep going — even if it takes a few tries.",
+        "Like Sophie, you’re creative and you like to get your thoughts out (a diary, a drawing, a story). You’re a loyal friend, and once someone is on your team, you’re all in.",
+        "You might not feel like the most confident person in the room, and that’s okay. Your courage is in trying, not in already being perfect."
+      ],
+      traits: [
+        "Brave even when you’re nervous",
+        "Determined — you keep going",
+        "Creative and expressive",
+        "Loyal to your friends",
+        "Honest about your feelings",
+        "Ready to try new things"
+      ],
+      superpowerName: "Courage to keep going",
+      superpowerText: "You might get butterflies, but you still show up and give it your best. That kind of bravery inspires everyone around you."
     },
     lucy: {
       name: "Lucy",
       heading: "You’re most like Lucy!",
-      blurb: "Lucy has really long blonde hair and is pretty shy at first — she barely looks up when she says hello. Then she comes out with the funniest random things, like her pet iguana named Salad, pancakes for dinner, or calling you Super Chicken. She loves to twirl, remembers the moves even when she’s doing her own thing, and yellow is her favourite colour (though light blue looks pretty great on her too).",
-      image: "characters/lucy.jpg",
-      imageWebp: "characters/lucy.webp",
-      alt: "Lucy, from the cover of It’s a Kid Thing: Physie Secrets — the girl with long blonde hair in a light-blue leotard.",
-      fromCover: true
+      paragraphs: [
+        "You’re a little shy at first, and that’s part of your charm. Then, just when people think they have you figured out, you come out with something funny, random and completely you.",
+        "Like Lucy, you’ve got a quirky sense of humour and a free, twirly kind of spirit. You don’t have to be the loudest — your unexpected jokes and ideas are what people remember.",
+        "You’re happiest when you can be yourself, even if that self is a little bit different. That’s exactly what makes you fun to be around."
+      ],
+      traits: [
+        "Quiet at first, then full of surprises",
+        "A unique, quirky sense of humour",
+        "Creative and free-spirited",
+        "Kind in your own special way",
+        "Fun to be around once you open up",
+        "Happily a little bit different"
+      ],
+      superpowerName: "Unexpected joy",
+      superpowerText: "You can turn an ordinary moment into a giggle with one random, wonderful idea. Never be afraid to be yourself — that’s your magic."
     },
     laura: {
       name: "Laura",
       heading: "You’re most like Laura!",
-      blurb: "Laura is bubbly, friendly, and could start a conversation with literally anyone. She’s new to Physie too, but she did ballet before. She will happily argue about pineapple on pizza, flop on the floor to chill before a competition, and throw her arms around her friends. And she loves patterns — tiger print, sparkles, swirls, splotches — the cooler the better.",
-      image: "characters/laura.jpg",
-      imageWebp: "characters/laura.webp",
-      alt: "Laura, from the cover of It’s a Kid Thing: Physie Secrets — the girl in the swirly patterned leotard.",
-      fromCover: true
+      paragraphs: [
+        "You’re bubbly, chatty and full of warmth. You find it easy to start a conversation, and you have a knack for making people feel included — even someone who’s standing on their own.",
+        "Like Laura, you’re bold in your own style and you aren’t afraid to stand out. You bring the energy, the laughs, and a “come and join us” kind of friendliness.",
+        "You love being around people, and people love being around you. A room feels brighter when you walk in."
+      ],
+      traits: [
+        "Bubbly and full of energy",
+        "Friendly and easy to talk to",
+        "Inclusive — you make room for everyone",
+        "Bold and confident in your style",
+        "Cheerful and upbeat",
+        "A natural at making friends"
+      ],
+      superpowerName: "Instant friendship",
+      superpowerText: "You can walk into a room and make people feel welcome. Your warmth helps everyone around you shine a little brighter."
     },
     victoria: {
       name: "Victoria",
       heading: "You’re most like Victoria!",
-      blurb: "Friends call her V. She’s been doing Physie for as long as she can remember, so she knows how comps work and is always ready to quietly help — “Like this,” she whispers. She’s super nice, and she has a habit of asking Would You Rather questions when nobody is expecting one. At Champion Girl, she made the finals alongside Kayla.",
-      image: "characters/victoria.jpg",
-      imageWebp: "characters/victoria.webp",
-      alt: "Victoria, from the cover of It’s a Kid Thing: Physie Secrets — the girl in the purple leotard with a purple bow.",
-      fromCover: true
+      paragraphs: [
+        "You’re kind, calm and quietly helpful. You notice when someone is stuck, and you step in without making a big fuss — a little hint, a gentle “like this,” and they’re back on track.",
+        "Like Victoria, you’re curious and you love a fun question. You’ve often been around this sort of thing a little longer, so friends look to you when they need to know how something works.",
+        "You don’t need the spotlight to make a difference. Being a thoughtful, dependable friend is your kind of superpower already."
+      ],
+      traits: [
+        "Kind and thoughtful",
+        "Calm and dependable",
+        "Quietly helpful",
+        "Curious and full of fun questions",
+        "Patient with others",
+        "A supportive teammate"
+      ],
+      superpowerName: "Gentle guidance",
+      superpowerText: "You notice when someone needs a hand, and you help without making a fuss. A quiet bit of kindness can change someone’s whole day."
     },
     kayla: {
       name: "Kayla",
       heading: "You’re most like Kayla!",
-      blurb: "Kayla is the splits-girl — super flexible, with both-leg splits and kicks that go so high, and Sophie calls her the G.O.A.T. She looks competition ready, and she came third at Champion Girl. She’s also really shy, which is easy to miss. She helps without a fuss (a drink bottle here, a competition number there) and even the most amazing Physie girls still take a big deep breath before they dance.",
-      image: "characters/kayla.svg",
-      imageWebp: null,
-      alt: "An original quiz illustration of Kayla in a shiny black leotard. Kayla could not be confidently identified on the book cover, so this is not a cover crop.",
-      fromCover: false
+      paragraphs: [
+        "You’re quiet, observant and dedicated. You work hard at the things you love and might be more talented than you give yourself credit for.",
+        "Like Kayla, you might take a little while to warm up to new people, but underneath that quiet exterior, you’re a thoughtful, kind and caring friend. You tend to show how much you care through little gestures rather than lots of words.",
+        "You might seem confident on the outside, even when you’re feeling nervous on the inside."
+      ],
+      traits: [
+        "Quiet and observant",
+        "Hardworking and dedicated",
+        "Thoughtful and kind",
+        "Modest about your abilities",
+        "Supportive and loyal",
+        "Sensitive and caring"
+      ],
+      superpowerName: "Quiet strength",
+      superpowerText: "You don’t need to be the loudest person in the room to make a difference. Never underestimate the impact your little acts of kindness can have on others."
     }
   };
 
@@ -58,7 +108,7 @@
         { character: "sophie", text: "A diary, a fluffy pen, and a slightly sticky muesli bar." },
         { character: "lucy", text: "Lollies, hair pins, and something completely random you forgot was in there." },
         { character: "laura", text: "Spare patterned socks, snacks to share, and a hairbrush for anyone who needs it." },
-        { character: "victoria", text: "A water bottle, your well-worn shoes, and a list of Would You Rather questions." },
+        { character: "victoria", text: "A water bottle, your well-worn shoes, and a list of fun questions to ask your friends." },
         { character: "kayla", text: "Stretch bands, a drink bottle, and everything packed just so." }
       ]
     },
@@ -69,7 +119,7 @@
         { character: "lucy", text: "You’re quiet at first, but then you say the funniest random things." },
         { character: "laura", text: "You’re bubbly and could start a conversation with literally anyone." },
         { character: "victoria", text: "You’re super nice, and you quietly help when someone is stuck." },
-        { character: "kayla", text: "You’re amazing at Physie — and a bit shy, once people get to know you." }
+        { character: "kayla", text: "You’re a bit shy around people at first, but friendly and fun once you get to know them." }
       ]
     },
     {
@@ -78,7 +128,7 @@
         { character: "sophie", text: "Eeek! Your tummy is full of butterflies, but you still want to give it a go." },
         { character: "lucy", text: "A bit shy, but you’ll have a twirl and a laugh with your friends while you wait." },
         { character: "laura", text: "Pretty calm, actually. You might even flop on the floor and chill before you dance." },
-        { character: "victoria", text: "You’ve done this before. You know how the day works, and you cheer your friends on." },
+        { character: "victoria", text: "You’ve done this sort of thing before. You know how the day works, and you cheer your friends on." },
         { character: "kayla", text: "Even when you’re one of the best, you still take a big deep breath and feel the nerves." }
       ]
     },
@@ -97,16 +147,16 @@
       answers: [
         { character: "sophie", text: "Getting closer on your good leg… the other one still feels like a carrot about to snap." },
         { character: "lucy", text: "You’ll have a go, then twirl off and try something else." },
-        { character: "laura", text: "Pretty good from ballet — you’ll stretch with a smile and a chat." },
-        { character: "victoria", text: "You’ve been doing this for as long as you can remember, so the stretches feel familiar." },
+        { character: "laura", text: "Pretty good from dance — you’ll stretch with a smile and a chat." },
+        { character: "victoria", text: "You’ve been dancing or stretching for as long as you can remember, so it feels familiar." },
         { character: "kayla", text: "Both-leg splits, high kicks — flexibility is your superpower." }
       ]
     },
     {
       text: "What’s your favourite colour or style?",
       answers: [
-        { character: "sophie", text: "Sparkly purple — or maybe hot pink next year. Just not highlighter green!" },
-        { character: "lucy", text: "Yellow is your favourite… though light blue (or white and pink) looks pretty great too." },
+        { character: "sophie", text: "Sparkly purple — or maybe hot pink next year. Nothing too neon!" },
+        { character: "lucy", text: "Yellow is your favourite… though light blue looks pretty great too." },
         { character: "laura", text: "Patterns all the way. Tiger print, sparkles, swirls, splotches — the cooler the better." },
         { character: "victoria", text: "Something simple and classic you’ve been comfortable in for years." },
         { character: "kayla", text: "Confident red… or a shiny all-black look with red lipstick." }
@@ -119,7 +169,7 @@
         { character: "lucy", text: "Pancakes. For dinner. (They’re not breakfast if you eat them at dinner time.)" },
         { character: "laura", text: "Pizza — with pineapple, please — and enough to share." },
         { character: "victoria", text: "Cereal (cereal first, then milk) and a good chat." },
-        { character: "kayla", text: "A proper snack after a proper stretch. Cereal before milk, always." }
+        { character: "kayla", text: "A yoghurt and a banana after a good stretch — you like to be prepared." }
       ]
     },
     {
@@ -133,13 +183,13 @@
       ]
     },
     {
-      text: "What do you love most about Physie?",
+      text: "What do you love most about dancing or playing sport?",
       answers: [
-        { character: "sophie", text: "Contemporary — the floaty, slower dance — and hanging out with your new friends." },
+        { character: "sophie", text: "Having a go even when you’re nervous, and hanging out with your friends afterwards." },
         { character: "lucy", text: "The twirling, the random fun, and making your friends giggle." },
-        { character: "laura", text: "The people! Chatting, laughing, and looking fabulous in a patterned leo." },
-        { character: "victoria", text: "The club, the comps you’ve done for years, and inventing Would You Rather questions while you wait." },
-        { character: "kayla", text: "Nailing the routine, stretching into a perfect split, and (quietly) being part of the team." }
+        { character: "laura", text: "The people! Chatting, laughing, and looking fabulous while you play." },
+        { character: "victoria", text: "Being part of a team, helping your friends, and making up fun questions while you wait." },
+        { character: "kayla", text: "Practising until you nail it, stretching your very best, and quietly being part of the team." }
       ]
     }
   ];
@@ -292,14 +342,32 @@
   function renderResult(id) {
     var c = CHARACTERS[id];
     resultHeading.textContent = c.heading;
-    resultBlurb.textContent = c.blurb;
-    resultPic.className = "result-pic" + (c.fromCover ? "" : " is-original");
-    var img = '<img src="' + c.image + '" alt="' + c.alt.replace(/"/g, "&quot;") + '" width="360" height="480">';
-    if (c.imageWebp) {
-      resultPic.innerHTML = '<picture><source type="image/webp" srcset="' + c.imageWebp + '">' + img + "</picture>";
-    } else {
-      resultPic.innerHTML = img;
-    }
+    var alts = {
+      sophie: "Sophie, illustrated from her look in It’s a Kid Thing: Physie Secrets — long wavy auburn hair and a purple leotard, waving hello.",
+      lucy: "Lucy, illustrated from her look in It’s a Kid Thing: Physie Secrets — long blonde hair and a light-blue leotard, mid-twirl.",
+      laura: "Laura, illustrated from her look in It’s a Kid Thing: Physie Secrets — a bun with a pink scrunchie and a colourful patterned leotard, waving.",
+      victoria: "Victoria, illustrated from her look in It’s a Kid Thing: Physie Secrets — dark hair in a bun and a white leotard with black spots, waving.",
+      kayla: "Kayla, illustrated from her look in It’s a Kid Thing: Physie Secrets — a dark bun and a black leotard, giving a quiet wave."
+    };
+    var alt = alts[id] || c.name;
+    var img = '<img src="characters/' + id + '.jpg" alt="' + alt.replace(/"/g, "&quot;") + '" width="800" height="1067">';
+    resultPic.className = "result-pic";
+    resultPic.innerHTML = '<picture><source type="image/webp" srcset="characters/' + id + '.webp">' + img + "</picture>";
+
+    var html = "";
+    (c.paragraphs || []).forEach(function (p) {
+      html += "<p>" + p + "</p>";
+    });
+    html += '<h3 class="result-traits-title">Your personality traits:</h3>';
+    html += '<ul class="result-traits">';
+    (c.traits || []).forEach(function (t) {
+      html += "<li>" + t + "</li>";
+    });
+    html += "</ul>";
+    html += '<div class="superpower">';
+    html += '<p><strong>Your superpower: ' + c.superpowerName + '.</strong> ' + c.superpowerText + "</p>";
+    html += "</div>";
+    resultBlurb.innerHTML = html;
   }
 
   function goBack() {

@@ -203,6 +203,62 @@
   font-size: 1.05rem;
   text-align: center;
 }
+.result-blurb p {
+  margin: 0 0 0.9em;
+  line-height: 1.55;
+}
+.result-traits-title {
+  margin: 1.25em 0 0.45em;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--purple);
+  text-align: center;
+}
+.result-traits {
+  list-style: none;
+  margin: 0 auto 1.2em;
+  padding: 0;
+  max-width: 22rem;
+  text-align: center;
+}
+.result-traits li {
+  position: relative;
+  margin: 0 0 0.35em;
+  padding: 0.25em 0.4em;
+  font-weight: 550;
+  color: var(--purple);
+}
+.result-traits li::before {
+  content: "✦";
+  display: inline-block;
+  margin-right: 0.4em;
+  color: var(--hot-pink);
+  font-size: 0.85em;
+}
+.superpower {
+  margin: 0 auto 8px;
+  padding: 16px 18px;
+  max-width: 36rem;
+  background: linear-gradient(180deg, #fff8d0 0%, #ffe9c8 100%);
+  border: 2px solid #ffd27a;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(255, 170, 60, 0.18);
+  text-align: center;
+}
+.superpower p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.superpower strong {
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1.08rem;
+  color: var(--hot-pink-deep);
+}
 .result-actions, .result-links {
   display: flex;
   flex-wrap: wrap;
