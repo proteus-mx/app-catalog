@@ -336,6 +336,13 @@ section h2.section {
 }
 .author-bio p:last-child { margin-bottom: 0; }
 
+.header-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 18px;
+}
 .header-games {
   font-family: "Fredoka", sans-serif;
   font-weight: 550;
