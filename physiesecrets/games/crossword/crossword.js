@@ -19,21 +19,38 @@
     [null,null,null,null,null,"B","A","L","A","N","C","E",null]
   ];
   var CLUES = {
-    "2A": "Calm, graceful control in the way you hold yourself",
-    "4A": "A stretch with the legs extended in opposite directions",
-    "5A": "The close-fitting costume worn for a Physie routine",
-    "6A": "A spin or rotation on the spot",
-    "9A": "The person who coaches the class and teaches the moves",
-    "11A": "A strong, stepping move often used to enter the floor",
-    "12A": "Short name for Physical Culture, a uniquely Australian dance sport",
-    "13A": "Staying steady, or a quality judged in Physie",
-    "1D": "Moving in time with the music",
-    "2D": "To stretch the toes in a straight, tidy line",
-    "3D": "How you hold your back, shoulders and head",
-    "4D": "What you do to loosen muscles before you perform",
-    "7D": "Gentle exercises that get the body ready to perform",
-    "8D": "The group of friends you train and compete with",
-    "10D": "The set of moves performed in a competition"
+    "2A": "The calm, graceful way you stand or hold yourself",
+    "4A": "A stretch where your legs go out to both sides",
+    "5A": "The tight, stretchy outfit you wear for dancing",
+    "6A": "A spin you do on the spot",
+    "9A": "The person who teaches the class and shows you the moves",
+    "11A": "A strong stepping move, like walking tall in time with the music",
+    "12A": "The short name for Physical Culture — a fun Australian dance sport",
+    "13A": "Staying steady on your feet without wobbling",
+    "1D": "Moving your body in time with the music",
+    "2D": "Stretching your toes out into a straight, tidy line",
+    "3D": "Standing up straight and tall",
+    "4D": "Reaching and bending to make your body bendy and flexible",
+    "7D": "Easy exercises that get your body ready to dance",
+    "8D": "The group of friends you practise and play with",
+    "10D": "The set of dance moves you learn and then do in the same order every time (7 letters)"
+  };
+  var ICONS = {
+    "2A": "✨",
+    "4A": "🤸",
+    "5A": "🎽",
+    "6A": "🔄",
+    "9A": "👩‍🏫",
+    "11A": "🥁",
+    "12A": "⭐",
+    "13A": "🦩",
+    "1D": "💃",
+    "2D": "👣",
+    "3D": "🧍",
+    "4D": "🙆",
+    "7D": "🏃",
+    "8D": "👯",
+    "10D": "🎵"
   };
   var PLACES = [
     { word: "DANCE", r: 0, c: 1, dir: "D", num: 1 },
@@ -56,6 +73,7 @@
   PLACES.forEach(function (p) {
     p.id = p.num + p.dir;
     p.clue = CLUES[p.id];
+    p.icon = ICONS[p.id] || "";
     p.cells = [];
     var dr = p.dir === "A" ? 0 : 1;
     var dc = p.dir === "A" ? 1 : 0;
@@ -67,18 +85,23 @@
   var gridEl = document.getElementById("grid");
   var scoreEl = document.getElementById("score");
   var clueEl = document.getElementById("current-clue");
+  var hintMsgEl = document.getElementById("hint-msg");
   var acrossList = document.getElementById("across-list");
   var downList = document.getElementById("down-list");
+  var bankAcross = document.getElementById("bank-across");
+  var bankDown = document.getElementById("bank-down");
   var inputEl = document.getElementById("hidden-input");
   var dirBtn = document.getElementById("dir-toggle");
   var celebrateEl = document.getElementById("celebrate");
+  var showWordBtn = document.getElementById("show-word");
 
   var cellEls = {};
-  var letters = {}; // "r,c" -> "A"
+  var letters = {};
   var revealed = {};
   var solved = {};
-  var current = null; // place
-  var cursor = null; // {r,c}
+  var hintsUsed = {};
+  var current = null;
+  var cursor = null;
   var dir = "A";
   var alreadyCelebrated = false;
   var skipInput = false;
@@ -86,6 +109,15 @@
   function key(r, c) { return r + "," + c; }
   function isOpen(r, c) { return !!(SOLUTION[r] && SOLUTION[r][c]); }
   function fx() { return window.PhysieFX || null; }
+
+  function dirLabel(d) { return d === "A" ? "Across" : "Down"; }
+
+  function orderedPlaces() {
+    return PLACES.slice().sort(function (a, b) {
+      if (a.dir !== b.dir) return a.dir === "A" ? -1 : 1;
+      return a.num - b.num;
+    });
+  }
 
   function placesAt(r, c) {
     return PLACES.filter(function (p) {
@@ -122,6 +154,16 @@
     return place.cells.map(function (cell) { return cellEls[key(cell.r, cell.c)]; }).filter(Boolean);
   }
 
+  function markBank(place) {
+    var btn = document.getElementById("bank-" + place.id);
+    if (btn) {
+      btn.classList.toggle("is-solved", !!solved[place.id]);
+      btn.classList.toggle("is-current", !!(current && current.id === place.id));
+      if (solved[place.id]) btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir) + ", " + place.word + ", crossed off");
+      else btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir) + ": " + place.word);
+    }
+  }
+
   function markSolved(place, viaReveal) {
     if (solved[place.id]) return false;
     solved[place.id] = true;
@@ -129,6 +171,7 @@
     els.forEach(function (el) { el.classList.add("is-correct"); el.classList.remove("is-wrong"); });
     var btn = document.getElementById("clue-" + place.id);
     if (btn) btn.classList.add("is-solved");
+    markBank(place);
     var last = Object.keys(solved).length === PLACES.length;
     if (fx() && !viaReveal) {
       if (!last) fx().onCorrectWord();
@@ -150,6 +193,7 @@
       if (checkPlace(p, viaReveal)) newly++;
     });
     updateScore();
+    updateHintUi();
     return newly;
   }
 
@@ -199,11 +243,28 @@
     }
   }
 
+  function setHintMsg(text) {
+    if (!hintMsgEl) return;
+    hintMsgEl.textContent = text || "";
+    hintMsgEl.hidden = !text;
+  }
+
+  function updateHintUi() {
+    var place = current && !solved[current.id] ? current : null;
+    var used = place ? (hintsUsed[place.id] || 0) : 0;
+    if (showWordBtn) {
+      var show = !!(place && used >= 2);
+      showWordBtn.hidden = !show;
+      showWordBtn.disabled = !show;
+    }
+  }
+
   function highlight() {
     Object.keys(cellEls).forEach(function (k) {
       cellEls[k].classList.remove("is-in-word", "is-active");
     });
     document.querySelectorAll(".clue-btn").forEach(function (b) { b.classList.remove("is-current"); });
+    document.querySelectorAll(".bank-word").forEach(function (b) { b.classList.remove("is-current"); });
     if (current) {
       current.cells.forEach(function (cell) {
         var el = cellEls[key(cell.r, cell.c)];
@@ -211,9 +272,11 @@
       });
       var btn = document.getElementById("clue-" + current.id);
       if (btn) btn.classList.add("is-current");
-      clueEl.innerHTML = "<strong>" + current.num + " " + (current.dir === "A" ? "Across" : "Down") + ".</strong> " + current.clue;
+      markBank(current);
+      var icon = current.icon ? '<span class="clue-icon" aria-hidden="true">' + current.icon + "</span> " : "";
+      clueEl.innerHTML = icon + "<strong>" + current.num + " " + dirLabel(current.dir) + ".</strong> " + current.clue;
     } else {
-      clueEl.textContent = "Select a clue to begin.";
+      clueEl.textContent = "Select a clue or a word to begin.";
     }
     if (cursor) {
       var active = cellEls[key(cursor.r, cursor.c)];
@@ -222,6 +285,7 @@
     dirBtn.textContent = dir === "A" ? "Across" : "Down";
     dirBtn.setAttribute("aria-pressed", dir === "D" ? "true" : "false");
     dirBtn.setAttribute("aria-label", "Direction: " + (dir === "A" ? "across" : "down") + ". Switch to " + (dir === "A" ? "down" : "across") + ".");
+    updateHintUi();
   }
 
   function selectPlace(place, at) {
@@ -262,8 +326,6 @@
   function fillCurrent(ch) {
     if (!cursor || !isOpen(cursor.r, cursor.c)) return;
     var k = key(cursor.r, cursor.c);
-    // allow overwriting unlocked letters; correct-and-solved letters can still be changed if the crossing word isn't done? 
-    // Keep it simple: always allow typing unless we want to lock. Locking solved letters is nicer.
     var locked = PLACES.some(function (p) {
       return solved[p.id] && p.cells.some(function (cell) { return cell.r === cursor.r && cell.c === cursor.c; });
     });
@@ -348,26 +410,48 @@
 
   function doCheck() {
     Object.keys(cellEls).forEach(function (k) { cellEls[k].classList.remove("is-wrong"); });
-    var anyWrong = false;
     Object.keys(letters).forEach(function (k) {
       var parts = k.split(",");
       var r = +parts[0], c = +parts[1];
       if (letters[k] && SOLUTION[r][c] && letters[k] !== SOLUTION[r][c]) {
         cellEls[k].classList.add("is-wrong");
-        anyWrong = true;
       }
     });
     checkAll(false);
     save();
-    if (!anyWrong && Object.keys(letters).length) {
-      /* all filled letters correct so far */
-    }
   }
 
-  function revealLetter() {
-    if (!cursor || !isOpen(cursor.r, cursor.c)) return;
-    var k = key(cursor.r, cursor.c);
-    letters[k] = SOLUTION[cursor.r][cursor.c];
+  function firstUnsolved() {
+    var list = orderedPlaces();
+    for (var i = 0; i < list.length; i++) {
+      if (!solved[list[i].id]) return list[i];
+    }
+    return null;
+  }
+
+  function firstOpenIndex(place) {
+    var prefer = -1;
+    if (cursor) {
+      for (var i = 0; i < place.cells.length; i++) {
+        if (place.cells[i].r === cursor.r && place.cells[i].c === cursor.c) {
+          var k0 = key(cursor.r, cursor.c);
+          if (letters[k0] !== place.word[i]) prefer = i;
+          break;
+        }
+      }
+    }
+    if (prefer >= 0) return prefer;
+    for (var j = 0; j < place.cells.length; j++) {
+      var k = key(place.cells[j].r, place.cells[j].c);
+      if (letters[k] !== place.word[j]) return j;
+    }
+    return -1;
+  }
+
+  function revealCell(place, idx) {
+    var cell = place.cells[idx];
+    var k = key(cell.r, cell.c);
+    letters[k] = place.word[idx];
     revealed[k] = true;
     var el = cellEls[k];
     if (el) {
@@ -375,25 +459,45 @@
       el.classList.add("is-revealed");
       el.classList.remove("is-wrong");
     }
+    cursor = { r: cell.r, c: cell.c };
+  }
+
+  function giveHint() {
+    var place = (current && !solved[current.id]) ? current : firstUnsolved();
+    if (!place) {
+      setHintMsg("You’ve got all the words — well done!");
+      return;
+    }
+    if (place !== current) selectPlace(place);
+    var idx = firstOpenIndex(place);
+    if (idx < 0) {
+      setHintMsg("You’ve already got this one!");
+      return;
+    }
+    revealCell(place, idx);
+    hintsUsed[place.id] = (hintsUsed[place.id] || 0) + 1;
     checkAll(true);
-    advance(1);
+    highlight();
+    focusInput();
+    if (solved[place.id]) {
+      setHintMsg("Nice — that finished the word!");
+    } else if (hintsUsed[place.id] >= 2) {
+      setHintMsg("Here’s another letter. Still stuck? You can press “Show me this word”.");
+    } else {
+      setHintMsg("Here’s a letter to help you!");
+    }
     save();
   }
 
-  function revealWord() {
-    if (!current) return;
-    current.cells.forEach(function (cell, i) {
-      var k = key(cell.r, cell.c);
-      letters[k] = current.word[i];
-      revealed[k] = true;
-      var el = cellEls[k];
-      if (el) {
-        el.querySelector(".cw-letter").textContent = current.word[i];
-        el.classList.add("is-revealed");
-        el.classList.remove("is-wrong");
-      }
-    });
+  function showWord() {
+    var place = (current && !solved[current.id]) ? current : firstUnsolved();
+    if (!place) return;
+    if (place !== current) selectPlace(place);
+    place.cells.forEach(function (cell, i) { revealCell(place, i); });
     checkAll(true);
+    highlight();
+    focusInput();
+    setHintMsg("Here is the whole word. You can keep going with the others!");
     save();
   }
 
@@ -401,6 +505,7 @@
     letters = {};
     revealed = {};
     solved = {};
+    hintsUsed = {};
     alreadyCelebrated = false;
     try { localStorage.removeItem(STORAGE); } catch (err) { /* ignore */ }
     Object.keys(cellEls).forEach(function (k) {
@@ -410,6 +515,8 @@
       el.classList.remove("is-correct", "is-wrong", "is-revealed");
     });
     document.querySelectorAll(".clue-btn").forEach(function (b) { b.classList.remove("is-solved"); });
+    document.querySelectorAll(".bank-word").forEach(function (b) { b.classList.remove("is-solved", "is-current"); });
+    setHintMsg("");
     updateScore();
     highlight();
   }
@@ -452,17 +559,23 @@
     }
   }
 
+  function iconHtml(place) {
+    return place.icon ? '<span class="clue-icon" aria-hidden="true">' + place.icon + "</span>" : "";
+  }
+
   function buildClues() {
     function add(place, list) {
       var li = document.createElement("li");
-      // Use value so CSS list-style isn't needed; numbers live in the button
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "clue-btn";
       btn.id = "clue-" + place.id;
-      btn.innerHTML = '<span class="clue-num">' + place.num + '.</span><span class="clue-text">' + place.clue + "</span>";
-      btn.setAttribute("aria-label", place.num + " " + (place.dir === "A" ? "across" : "down") + ": " + place.clue);
-      btn.addEventListener("click", function () { selectPlace(place); });
+      btn.innerHTML = iconHtml(place) + '<span class="clue-num">' + place.num + '.</span><span class="clue-text">' + place.clue + "</span>";
+      btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir).toLowerCase() + ": " + place.clue);
+      btn.addEventListener("click", function () {
+        selectPlace(place);
+        setHintMsg("");
+      });
       li.appendChild(btn);
       list.appendChild(li);
     }
@@ -470,6 +583,28 @@
     downList.innerHTML = "";
     PLACES.filter(function (p) { return p.dir === "A"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, acrossList); });
     PLACES.filter(function (p) { return p.dir === "D"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, downList); });
+  }
+
+  function buildWordBank() {
+    function add(place, list) {
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bank-word";
+      btn.id = "bank-" + place.id;
+      btn.innerHTML = iconHtml(place) + '<span class="bank-num">' + place.num + dirLabel(place.dir).charAt(0) + "</span> " + place.word;
+      btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir) + ": " + place.word);
+      btn.addEventListener("click", function () {
+        selectPlace(place);
+        setHintMsg("");
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    }
+    bankAcross.innerHTML = "";
+    bankDown.innerHTML = "";
+    PLACES.filter(function (p) { return p.dir === "A"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, bankAcross); });
+    PLACES.filter(function (p) { return p.dir === "D"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, bankDown); });
   }
 
   inputEl.addEventListener("input", function () {
@@ -486,7 +621,7 @@
     else if (e.key === "ArrowDown") { e.preventDefault(); moveCursor(1, 0); }
     else if (e.key === "Tab") {
       e.preventDefault();
-      var list = PLACES.slice().sort(function (a, b) { return a.num - b.num || a.dir.localeCompare(b.dir); });
+      var list = orderedPlaces();
       var idx = current ? list.indexOf(current) : -1;
       var next = list[(idx + (e.shiftKey ? -1 : 1) + list.length) % list.length];
       selectPlace(next);
@@ -504,15 +639,15 @@
     focusInput();
   });
   document.getElementById("check").addEventListener("click", doCheck);
-  document.getElementById("reveal-letter").addEventListener("click", revealLetter);
-  document.getElementById("reveal-word").addEventListener("click", revealWord);
+  document.getElementById("hint-btn").addEventListener("click", giveHint);
+  if (showWordBtn) showWordBtn.addEventListener("click", showWord);
   document.getElementById("reset").addEventListener("click", reset);
 
   buildGrid();
+  buildWordBank();
   buildClues();
   load();
   paintLetters();
-  // Restore solved state from filled letters
   checkAll(true);
   if (Object.keys(solved).length === PLACES.length) alreadyCelebrated = true;
   updateScore();
