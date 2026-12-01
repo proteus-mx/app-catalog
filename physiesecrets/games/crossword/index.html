@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../shared.css?v=1">
-  <link rel="stylesheet" href="crossword.css?v=3">
+  <link rel="stylesheet" href="crossword.css?v=4">
 </head>
 <body>
   <div class="wrap">
@@ -40,14 +40,8 @@
     <main>
       <article class="game-card">
         <div class="cw-hero">
-          <div class="cw-hero-copy">
-            <h1>Physie Crossword</h1>
-            <p class="lede">Fill in the Physie words. Tap a square and type. Choose Easy or Hard to begin — Easy gives you the first letter of every word, and Hard gives you just a few. Stuck? Press Hint for a letter to help you.</p>
-          </div>
-          <picture class="cw-sophie">
-            <source type="image/webp" srcset="sophie-wave.webp">
-            <img src="sophie-wave.png" width="396" height="1007" alt="Sophie waving hello" decoding="async">
-          </picture>
+          <h1>Physie Crossword</h1>
+          <p class="lede">Fill in the Physie words. Tap a square and type. Choose Easy or Hard to begin — Easy gives you the first letter of every word, and Hard gives you just a few. Stuck? Press Hint for a letter to help you.</p>
         </div>
 
         <div class="difficulty-panel" id="difficulty-panel">
@@ -67,7 +61,6 @@
                 <button type="button" class="tool-btn diff-toggle" id="diff-easy" aria-pressed="false">Easy</button>
                 <button type="button" class="tool-btn diff-toggle" id="diff-hard" aria-pressed="false">Hard</button>
               </div>
-              <button type="button" class="tool-btn" id="dir-toggle" aria-pressed="false">Across</button>
               <button type="button" class="tool-btn" id="check">Check</button>
               <button type="button" class="tool-btn hint-btn" id="hint-btn">Hint</button>
               <button type="button" class="tool-btn show-word-btn" id="show-word" hidden>Show me this word</button>
@@ -79,7 +72,11 @@
           <p class="hint-msg" id="hint-msg" aria-live="polite" hidden></p>
 
           <div class="cw-wrap">
-            <div class="cw-grid" id="grid" role="grid" aria-label="Crossword grid, 13 by 13"></div>
+            <div class="cw-grid" id="grid" role="grid" aria-label="Crossword grid, 12 by 14"></div>
+            <picture class="cw-sophie">
+              <source type="image/webp" srcset="sophie-peek.webp">
+              <img src="sophie-peek.png" width="234" height="307" alt="Sophie waving" decoding="async">
+            </picture>
           </div>
 
           <input
@@ -124,6 +121,6 @@
     </footer>
   </div>
   <script src="../fx.js?v=1"></script>
-  <script src="crossword.js?v=3"></script>
+  <script src="crossword.js?v=4"></script>
 </body>
 </html>

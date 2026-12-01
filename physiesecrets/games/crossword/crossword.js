@@ -1,62 +1,65 @@
 (function () {
   "use strict";
 
-  var STORAGE = "sapphire-physie-crossword-v2";
-  var H = 13, W = 13;
+  var STORAGE = "sapphire-physie-crossword-v3";
+  var H = 14, W = 12;
   var SOLUTION = [
-    [null,"D",null,"P","O","I","S","E",null,null,"P",null,null],
-    [null,"A",null,"O",null,null,null,null,null,null,"O",null,null],
-    [null,"N",null,"I",null,"S","P","L","I","T","S",null,null],
-    [null,"C",null,"N",null,"T",null,null,null,null,"T",null,null],
-    ["L","E","O","T","A","R","D",null,null,"T","U","R","N"],
-    [null,null,null,null,null,"E",null,"W",null,null,"R",null,null],
-    [null,null,"T",null,null,"T","E","A","C","H","E","R",null],
-    [null,null,"E",null,null,"C",null,"R",null,null,null,"O",null],
-    [null,"M","A","R","C","H",null,"M",null,null,null,"U",null],
-    [null,null,"M",null,null,null,null,"U",null,null,null,"T",null],
-    [null,null,null,null,null,null,null,"P","H","Y","S","I","E"],
-    [null,null,null,null,null,null,null,null,null,null,null,"N",null],
-    [null,null,null,null,null,"B","A","L","A","N","C","E",null]
+    [null,null,null,null,null,null,null,null,"P",null,"B",null],
+    [null,"W","A","R","M","U","P",null,"H",null,"A",null],
+    ["S",null,null,"O",null,null,"O",null,"Y",null,"L",null],
+    ["P",null,null,"U",null,null,"I",null,"S",null,"A",null],
+    ["L",null,"A","T","T","E","N","T","I","O","N",null],
+    ["I",null,null,"I",null,null,"T",null,"E",null,"C",null],
+    ["T",null,null,"N",null,null,null,null,null,null,"E",null],
+    ["S","T","R","E","T","C","H",null,"L",null,null,null],
+    [null,null,null,null,"E",null,null,"H","E","E","L","S"],
+    [null,null,null,"Y","A","R","D",null,"O",null,null,null],
+    [null,null,null,null,"C",null,"A",null,"T","E","A","M"],
+    ["M","A","R","C","H",null,"N",null,"A",null,null,null],
+    [null,null,null,null,"E",null,"C",null,"R",null,null,null],
+    [null,null,null,"F","R","I","E","N","D","S",null,null]
   ];
   var CLUES = {
-    "2A": "The calm, graceful way you stand or hold yourself",
-    "4A": "A stretch where your legs go out to both sides",
-    "5A": "The tight, stretchy outfit you wear for dancing",
-    "6A": "A spin you do on the spot",
-    "9A": "The person who teaches the class and shows you the moves",
-    "11A": "A strong stepping move, like walking tall in time with the music",
-    "12A": "The short name for Physical Culture — a fun Australian dance sport",
-    "13A": "Staying steady on your feet without wobbling",
-    "1D": "Moving your body in time with the music",
-    "2D": "Stretching your toes out into a straight, tidy line",
-    "3D": "Standing up straight and tall",
-    "4D": "Reaching and bending to make your body bendy and flexible",
-    "7D": "Easy exercises that get your body ready to dance",
-    "8D": "The group of friends you practise and play with",
-    "10D": "The set of dance moves you learn and then do in the same order every time (7 letters)"
+    "3A": "Easy exercises that get your body ready to dance. The name of the first dance in Physie.",
+    "7A": "The position where you stand tall with your arms down by your side",
+    "8A": "Reaching and bending to make your body bendy and flexible",
+    "11A": "Physie feet means _____ together, toes apart",
+    "12A": "The position where your arms are out to your sides, in line with your shoulders",
+    "14A": "The group of 8 who perform together",
+    "15A": "A strong stepping move, like walking tall in time with the music",
+    "16A": "The kids you like to play and practise with",
+    "1D": "The short name for Physical Culture — a fun Australian dance sport",
+    "2D": "Staying steady on your feet without wobbling",
+    "4D": "The set of dance moves you learn and then do in the same order every time",
+    "5D": "Stretching your toes out into a straight, tidy line",
+    "6D": "A stretch where your legs go out to both sides",
+    "9D": "The person who teaches the class and shows you the moves",
+    "10D": "A tight stretchy one-piece outfit without leggings that you might wear to competitions",
+    "13D": "Moving your body in time with the music"
   };
   var PLACES = [
-    { word: "DANCE", r: 0, c: 1, dir: "D", num: 1 },
-    { word: "POISE", r: 0, c: 3, dir: "A", num: 2 },
-    { word: "POINT", r: 0, c: 3, dir: "D", num: 2 },
-    { word: "POSTURE", r: 0, c: 10, dir: "D", num: 3 },
-    { word: "SPLITS", r: 2, c: 5, dir: "A", num: 4 },
-    { word: "STRETCH", r: 2, c: 5, dir: "D", num: 4 },
-    { word: "LEOTARD", r: 4, c: 0, dir: "A", num: 5 },
-    { word: "TURN", r: 4, c: 9, dir: "A", num: 6 },
-    { word: "WARMUP", r: 5, c: 7, dir: "D", num: 7 },
-    { word: "TEAM", r: 6, c: 2, dir: "D", num: 8 },
-    { word: "TEACHER", r: 6, c: 5, dir: "A", num: 9 },
-    { word: "ROUTINE", r: 6, c: 11, dir: "D", num: 10 },
-    { word: "MARCH", r: 8, c: 1, dir: "A", num: 11 },
-    { word: "PHYSIE", r: 10, c: 7, dir: "A", num: 12 },
-    { word: "BALANCE", r: 12, c: 5, dir: "A", num: 13 }
+    { word: "PHYSIE", r: 0, c: 8, dir: "D", num: 1 },
+    { word: "BALANCE", r: 0, c: 10, dir: "D", num: 2 },
+    { word: "WARMUP", r: 1, c: 1, dir: "A", num: 3 },
+    { word: "ROUTINE", r: 1, c: 3, dir: "D", num: 4 },
+    { word: "POINT", r: 1, c: 6, dir: "D", num: 5 },
+    { word: "SPLITS", r: 2, c: 0, dir: "D", num: 6 },
+    { word: "ATTENTION", r: 4, c: 2, dir: "A", num: 7 },
+    { word: "STRETCH", r: 7, c: 0, dir: "A", num: 8 },
+    { word: "TEACHER", r: 7, c: 4, dir: "D", num: 9 },
+    { word: "LEOTARD", r: 7, c: 8, dir: "D", num: 10 },
+    { word: "HEELS", r: 8, c: 7, dir: "A", num: 11 },
+    { word: "YARD", r: 9, c: 3, dir: "A", num: 12 },
+    { word: "DANCE", r: 9, c: 6, dir: "D", num: 13 },
+    { word: "TEAM", r: 10, c: 8, dir: "A", num: 14 },
+    { word: "MARCH", r: 11, c: 0, dir: "A", num: 15 },
+    { word: "FRIENDS", r: 13, c: 3, dir: "A", num: 16 }
   ];
-  /* Mid-word intersections, spread around the grid: LEOTARD×STRETCH (R), TEACHER×WARMUP (A), PHYSIE×ROUTINE (I) */
+  /* Mid-word intersections, spread around the grid: ATTENTION×ROUTINE (T), YARD×TEACHER (A), FRIENDS×DANCE (E) */
   var HARD_CELLS = [
-    { r: 4, c: 5 },
-    { r: 6, c: 7 },
-    { r: 10, c: 11 }
+    { r: 4, c: 4 },
+    { r: 9, c: 4 },
+    { r: 13, c: 6 }
   ];
 
   PLACES.forEach(function (p) {
@@ -77,7 +80,6 @@
   var acrossList = document.getElementById("across-list");
   var downList = document.getElementById("down-list");
   var inputEl = document.getElementById("hidden-input");
-  var dirBtn = document.getElementById("dir-toggle");
   var celebrateEl = document.getElementById("celebrate");
   var showWordBtn = document.getElementById("show-word");
   var panelEl = document.getElementById("difficulty-panel");
@@ -309,9 +311,6 @@
       var active = cellEls[key(cursor.r, cursor.c)];
       if (active) active.classList.add("is-active");
     }
-    dirBtn.textContent = dir === "A" ? "Across" : "Down";
-    dirBtn.setAttribute("aria-pressed", dir === "D" ? "true" : "false");
-    dirBtn.setAttribute("aria-label", "Direction: " + (dir === "A" ? "across" : "down") + ". Switch to " + (dir === "A" ? "down" : "across") + ".");
     updateHintUi();
   }
 
@@ -647,12 +646,6 @@
     }
   });
 
-  document.getElementById("dir-toggle").addEventListener("click", function () {
-    dir = dir === "A" ? "D" : "A";
-    if (cursor) selectCell(cursor.r, cursor.c, false);
-    else highlight();
-    focusInput();
-  });
   document.getElementById("check").addEventListener("click", doCheck);
   document.getElementById("hint-btn").addEventListener("click", giveHint);
   if (showWordBtn) showWordBtn.addEventListener("click", showWord);

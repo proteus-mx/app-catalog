@@ -1,49 +1,10 @@
 .cw-hero {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 8px 14px;
   margin: 0 auto 8px;
   max-width: 720px;
   text-align: center;
 }
-.cw-hero-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.cw-hero-copy h1 { text-align: center; }
-.cw-hero-copy .lede { margin-bottom: 0; }
-.cw-sophie {
-  flex: 0 0 auto;
-  width: 64px;
-  pointer-events: none;
-  line-height: 0;
-}
-.cw-sophie img {
-  width: 100%;
-  height: auto;
-  max-height: 160px;
-  display: block;
-  object-fit: contain;
-  object-position: bottom;
-}
-@media (min-width: 800px) {
-  .cw-toolbar { padding-right: 96px; }
-  .game-card { position: relative; }
-  .cw-sophie {
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    width: auto;
-    z-index: 1;
-  }
-  .cw-sophie img {
-    width: auto;
-    height: 180px;
-    max-height: 180px;
-    max-width: 86px;
-  }
-}
+.cw-hero h1 { text-align: center; }
+.cw-hero .lede { margin-bottom: 0; }
 
 .difficulty-panel {
   max-width: 520px;
@@ -141,14 +102,38 @@
 }
 
 .cw-wrap {
-  width: min(100%, 560px);
-  margin: 0 auto 24px;
+  position: relative;
+  width: min(100%, 520px);
+  margin: 0 auto 8px;
+  padding-bottom: 44px;
+}
+.cw-sophie {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% * 3 / 12);
+  height: calc((100% - 44px) * 2 / 14 + 44px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  pointer-events: none;
+  z-index: 2;
+  line-height: 0;
+}
+.cw-sophie img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: left bottom;
 }
 .cw-grid {
   display: grid;
-  grid-template-columns: repeat(13, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 12 / 14;
   border: 2px solid #c45aa0;
   background: #e889c0;
   gap: 1px;
