@@ -36,9 +36,10 @@
 
   function syncToggle() {
     if (!toggleBtn) return;
-    toggleBtn.setAttribute("aria-pressed", enabled ? "true" : "false");
-    toggleBtn.setAttribute("aria-label", enabled ? "Mute sound" : "Unmute sound");
-    toggleBtn.textContent = enabled ? "Sound on" : "Sound off";
+    var on = !!enabled;
+    toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    toggleBtn.setAttribute("aria-label", on ? "Sound on" : "Sound off");
+    toggleBtn.classList.toggle("is-off", !on);
   }
 
   function tone(freq, t0, dur, type, gain) {

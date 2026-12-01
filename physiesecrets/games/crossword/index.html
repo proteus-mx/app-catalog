@@ -20,21 +20,28 @@
   <meta name="twitter:description" content="Fill in a crossword of Physie words, from leotards and warm-ups to poise and splits.">
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../shared.css?v=1">
-  <link rel="stylesheet" href="crossword.css?v=4">
+  <link rel="stylesheet" href="../shared.css?v=2">
+  <link rel="stylesheet" href="crossword.css?v=5">
+  <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=1">
 </head>
-<body>
+<body class="cw-page">
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="https://sapphirestudios.app">
         <img src="/physiesecrets/assets/brand/sapphire-gem.svg" width="28" height="28" alt="">
         <span>Sapphire Studios</span>
       </a>
-      <div class="header-tools">
-        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">Sound on</button>
-        <a class="nav-link" href="/physiesecrets/games/">All games</a>
-        <a class="back-link" href="/physiesecrets/">Back to the book</a>
-      </div>
+      <nav class="physie-nav" aria-label="Physie Secrets">
+        <a href="/physiesecrets/">Home</a>
+        <a href="/physiesecrets/sophie/">Meet</a>
+        <a href="/physiesecrets/games/" aria-current="page">Play</a>
+        <a href="/physiesecrets/chapter-1/">Read</a>
+        <a href="https://amzn.asia/d/05DKSTPn" target="_blank" rel="noopener">Buy</a>
+      </nav>
+      <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Sound on">
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 5V4L9 9H5zm11.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
     </header>
 
     <main>
@@ -116,11 +123,11 @@
         <a href="https://sapphirestudios.app">sapphirestudios.app</a>
         <a href="https://x.com/SapphireDotApps">@SapphireDotApps</a>
         <a href="/physiesecrets/games/">All games</a>
-        <a href="/physiesecrets/">Back to the book</a>
+        <a href="/physiesecrets/">Home</a>
       </p>
     </footer>
   </div>
-  <script src="../fx.js?v=1"></script>
-  <script src="crossword.js?v=4"></script>
+  <script src="../fx.js?v=2"></script>
+  <script src="crossword.js?v=5"></script>
 </body>
 </html>

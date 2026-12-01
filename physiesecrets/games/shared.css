@@ -127,27 +127,7 @@ a { color: var(--hot-pink-deep); }
   outline-offset: 3px;
 }
 
-.sound-toggle {
-  font-family: "Fredoka", sans-serif;
-  font-weight: 550;
-  font-size: 14px;
-  color: var(--purple);
-  background: #fff;
-  border: 2px solid rgba(58, 21, 120, 0.16);
-  border-radius: 999px;
-  padding: 6px 12px;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-  white-space: nowrap;
-}
-.sound-toggle:hover, .sound-toggle:focus-visible {
-  border-color: var(--hot-pink);
-  color: var(--hot-pink-deep);
-}
-.sound-toggle[aria-pressed="false"] {
-  opacity: 0.7;
-}
+/* .sound-toggle look lives in /physiesecrets/css/nav.css */
 
 .game-card {
   background: var(--card);

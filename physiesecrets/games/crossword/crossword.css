@@ -1,3 +1,10 @@
+/* Page tint is a light mix of the button pink (--hot-pink: #ff1568). */
+body.cw-page {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(255, 255, 255, 0.78), transparent 60%),
+    linear-gradient(180deg, #ffe3ed 0%, #ffd5e4 100%);
+}
+
 .cw-hero {
   margin: 0 auto 8px;
   max-width: 720px;
@@ -134,8 +141,8 @@
   grid-template-columns: repeat(12, 1fr);
   width: 100%;
   aspect-ratio: 12 / 14;
-  border: 2px solid #c45aa0;
-  background: #e889c0;
+  border: 2px solid #ff5b95;
+  background: #ff7eac;
   gap: 1px;
   touch-action: manipulation;
   -webkit-user-select: none;
@@ -161,7 +168,7 @@
 .cw-cell.tint-3 { background: #d8f0ff; }
 .cw-cell.tint-4 { background: #ece3ff; }
 .cw-cell.is-block {
-  background: #e889c0;
+  background: #ff7eac;
   cursor: default;
   pointer-events: none;
 }

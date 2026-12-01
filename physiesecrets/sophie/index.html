@@ -22,8 +22,9 @@
   <meta name="twitter:description" content="Meet Sophie from It’s a Kid Thing: Physie Secrets. Watch her introduction, then read Chapter 1 or play the games.">
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/sophie/poster.jpg">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/physiesecrets/css/styles.css?v=4">
-  <link rel="stylesheet" href="sophie.css?v=1">
+  <link rel="stylesheet" href="/physiesecrets/css/styles.css?v=5">
+  <link rel="stylesheet" href="sophie.css?v=2">
+  <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=1">
 </head>
 <body>
   <div class="wrap">
@@ -32,10 +33,12 @@
         <img src="/physiesecrets/assets/brand/sapphire-gem.svg" width="28" height="28" alt="">
         <span>Sapphire Studios</span>
       </a>
-      <nav class="header-nav" aria-label="Physie Secrets">
-        <a class="header-games" href="/physiesecrets/">The book</a>
-        <a class="header-games" href="/physiesecrets/chapter-1/">Chapter 1</a>
-        <a class="header-games" href="/physiesecrets/games/">Games</a>
+      <nav class="physie-nav" aria-label="Physie Secrets">
+        <a href="/physiesecrets/">Home</a>
+        <a href="/physiesecrets/sophie/" aria-current="page">Meet</a>
+        <a href="/physiesecrets/games/">Play</a>
+        <a href="/physiesecrets/chapter-1/">Read</a>
+        <a href="https://amzn.asia/d/05DKSTPn" target="_blank" rel="noopener">Buy</a>
       </nav>
     </header>
 
@@ -65,6 +68,24 @@
           </button>
         </div>
 
+        <section class="ask-sophie" aria-labelledby="ask-heading">
+          <h2 id="ask-heading">Ask Sophie</h2>
+          <p class="ask-lede">Tap a question and Sophie will answer!</p>
+          <div class="ask-questions" id="ask-questions" role="group" aria-label="Questions for Sophie"></div>
+          <div class="ask-reply" id="ask-reply" hidden>
+            <div class="ask-stage">
+              <picture class="ask-portrait">
+                <source type="image/webp" srcset="ask-sophie.webp">
+                <img src="ask-sophie.png" width="357" height="520" alt="Sophie waving" decoding="async">
+              </picture>
+              <div class="ask-bubble" id="ask-bubble">
+                <p class="ask-answer" id="ask-answer"></p>
+                <p class="sr-only" id="ask-answer-live" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <p class="meet-ctas">
           <a class="meet-cta story" href="/physiesecrets/chapter-1/">Read Chapter 1</a>
           <a class="meet-cta games" href="/physiesecrets/games/">Play the games</a>
@@ -81,6 +102,6 @@
       </p>
     </footer>
   </div>
-  <script src="sophie.js?v=1"></script>
+  <script src="sophie.js?v=2"></script>
 </body>
 </html>
