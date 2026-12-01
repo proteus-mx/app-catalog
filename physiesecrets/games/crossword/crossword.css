@@ -1,3 +1,100 @@
+.cw-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px 14px;
+  margin: 0 auto 8px;
+  max-width: 720px;
+  text-align: center;
+}
+.cw-hero-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.cw-hero-copy h1 { text-align: center; }
+.cw-hero-copy .lede { margin-bottom: 0; }
+.cw-sophie {
+  flex: 0 0 auto;
+  width: 64px;
+  pointer-events: none;
+  line-height: 0;
+}
+.cw-sophie img {
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+  display: block;
+  object-fit: contain;
+  object-position: bottom;
+}
+@media (min-width: 800px) {
+  .cw-toolbar { padding-right: 96px; }
+  .game-card { position: relative; }
+  .cw-sophie {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: auto;
+    z-index: 1;
+  }
+  .cw-sophie img {
+    width: auto;
+    height: 180px;
+    max-height: 180px;
+    max-width: 86px;
+  }
+}
+
+.difficulty-panel {
+  max-width: 520px;
+  margin: 22px auto 8px;
+  padding: 20px 18px 22px;
+  background: var(--cream);
+  border-radius: 20px;
+  text-align: center;
+}
+.difficulty-panel[hidden] { display: none; }
+.diff-prompt {
+  margin: 0 0 6px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 1.25rem;
+  color: var(--hot-pink);
+}
+.diff-help {
+  margin: 0 auto 16px;
+  max-width: 28rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.diff-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.diff-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 48px;
+  min-width: 132px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #fff;
+  touch-action: manipulation;
+}
+.diff-easy { background: var(--teal); box-shadow: 0 8px 18px rgba(2, 152, 163, 0.28); }
+.diff-easy:hover, .diff-easy:focus-visible { background: #017f88; outline: none; }
+.diff-hard { background: var(--hot-pink); box-shadow: 0 8px 18px rgba(255, 21, 104, 0.28); }
+.diff-hard:hover, .diff-hard:focus-visible { background: var(--hot-pink-deep); outline: none; }
+
+.cw-play[hidden] { display: none; }
+
 .cw-toolbar {
   max-width: 100%;
   align-items: flex-start;
@@ -8,6 +105,25 @@
   gap: 8px;
   justify-content: flex-end;
 }
+.diff-switch {
+  display: inline-flex;
+  gap: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(58, 21, 120, 0.1);
+}
+.diff-toggle {
+  border-radius: 0;
+  min-width: 72px;
+}
+.diff-toggle:first-child { border-radius: 999px 0 0 999px; }
+.diff-toggle:last-child { border-radius: 0 999px 999px 0; }
+.diff-toggle[aria-pressed="true"] {
+  background: var(--hot-pink);
+  border-color: var(--hot-pink);
+  color: #fff;
+}
+
 .current-clue {
   max-width: 720px;
   margin: 0 auto 16px;
@@ -33,8 +149,8 @@
   grid-template-columns: repeat(13, 1fr);
   width: 100%;
   aspect-ratio: 1;
-  border: 2px solid var(--purple);
-  background: var(--purple);
+  border: 2px solid #c45aa0;
+  background: #e889c0;
   gap: 1px;
   touch-action: manipulation;
   -webkit-user-select: none;
@@ -42,7 +158,7 @@
 }
 .cw-cell {
   position: relative;
-  background: #fff;
+  background: #ffe3ee;
   aspect-ratio: 1;
   display: flex;
   align-items: center;
@@ -54,8 +170,13 @@
   cursor: pointer;
   line-height: 1;
 }
+.cw-cell.tint-0 { background: #ffe3ee; }
+.cw-cell.tint-1 { background: #fff4c8; }
+.cw-cell.tint-2 { background: #d9f6ea; }
+.cw-cell.tint-3 { background: #d8f0ff; }
+.cw-cell.tint-4 { background: #ece3ff; }
 .cw-cell.is-block {
-  background: var(--purple);
+  background: #e889c0;
   cursor: default;
   pointer-events: none;
 }
@@ -71,28 +192,49 @@
   pointer-events: none;
 }
 .cw-cell.is-in-word {
-  background: #fff0f5;
+  background: #ffd6a8;
+  box-shadow: inset 0 0 0 2px #ff5aad;
+  z-index: 1;
 }
 .cw-cell.is-active {
   background: #ffe27a;
-  box-shadow: inset 0 0 0 2px var(--hot-pink);
-  z-index: 1;
+  box-shadow: inset 0 0 0 3px var(--hot-pink);
+  z-index: 2;
 }
 .cw-cell.is-correct {
-  background: #d8f5ee;
+  box-shadow: inset 0 0 0 2px #2a9d8f;
 }
 .cw-cell.is-correct.is-in-word {
   background: #c8f0e6;
+  box-shadow: inset 0 0 0 2px #ff5aad;
 }
 .cw-cell.is-correct.is-active {
   background: #ffe27a;
+  box-shadow: inset 0 0 0 3px var(--hot-pink);
 }
 .cw-cell.is-wrong {
   color: var(--hot-pink-deep);
-  background: #ffe0ea;
+  background: #ffd0dc;
 }
 .cw-cell.is-revealed .cw-letter {
   color: var(--teal);
+}
+.cw-cell.is-given .cw-letter {
+  color: #b01050;
+  font-weight: 700;
+}
+.cw-cell.is-given {
+  background: #ffd4e8;
+}
+.cw-cell.is-given.tint-1 { background: #ffe9b8; }
+.cw-cell.is-given.tint-2 { background: #c8eedd; }
+.cw-cell.is-given.tint-3 { background: #c8e6ff; }
+.cw-cell.is-given.tint-4 { background: #e0d4ff; }
+.cw-cell.is-given.is-in-word {
+  background: #ffd6a8;
+}
+.cw-cell.is-given.is-active {
+  background: #ffe27a;
 }
 
 .hidden-input {
@@ -143,6 +285,7 @@
   line-height: 1.4;
   color: var(--purple);
   cursor: pointer;
+  touch-action: manipulation;
 }
 .clue-btn .clue-num {
   font-family: "Fredoka", sans-serif;
@@ -195,109 +338,4 @@
 }
 .hint-msg[hidden] { display: none; }
 
-.word-bank {
-  max-width: 720px;
-  margin: 0 auto 20px;
-  padding: 16px 16px 14px;
-  background: #fff;
-  border-radius: 20px;
-  box-shadow: 0 10px 24px rgba(58, 21, 120, 0.1);
-  text-align: left;
-}
-.word-bank h2 {
-  margin: 0 0 4px;
-  font-family: "Fredoka", sans-serif;
-  font-weight: 650;
-  font-size: 1.2rem;
-  color: var(--hot-pink);
-  text-align: center;
-}
-.word-bank-lede {
-  margin: 0 0 12px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.word-bank-groups {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 20px;
-}
-.word-bank-group h3 {
-  margin: 0 0 8px;
-  font-family: "Fredoka", sans-serif;
-  font-weight: 650;
-  font-size: 1rem;
-  color: var(--purple);
-}
-.bank-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.bank-word {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 6px 12px;
-  border: 2px solid rgba(58, 21, 120, 0.14);
-  border-radius: 999px;
-  background: #fff8f6;
-  color: var(--purple);
-  font-family: "Fredoka", sans-serif;
-  font-weight: 600;
-  font-size: 0.95rem;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-  touch-action: manipulation;
-}
-.bank-word:hover, .bank-word:focus-visible {
-  border-color: var(--hot-pink);
-  color: var(--hot-pink-deep);
-  outline: none;
-}
-.bank-word.is-current {
-  background: #fff0f5;
-  box-shadow: inset 0 0 0 2px rgba(255, 21, 104, 0.25);
-}
-.bank-word.is-solved {
-  color: var(--muted);
-  background: #f4eef8;
-  text-decoration: line-through;
-  border-color: rgba(58, 21, 120, 0.08);
-}
-.bank-num {
-  font-size: 0.75rem;
-  font-weight: 650;
-  color: var(--hot-pink-deep);
-}
-.bank-word.is-solved .bank-num { color: var(--muted); }
-
-.clue-icon {
-  display: inline-block;
-  width: 1.35em;
-  margin-right: 6px;
-  font-size: 1.1em;
-  line-height: 1;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  vertical-align: -0.05em;
-  text-decoration: none;
-}
-.clue-btn .clue-icon { flex-shrink: 0; }
-.clue-btn {
-  display: flex;
-  align-items: flex-start;
-  touch-action: manipulation;
-}
-.current-clue .clue-icon { margin-right: 4px; }
-
 .tool-btn, .reset-btn { min-height: 44px; touch-action: manipulation; }
-
-@media (max-width: 700px) {
-  .word-bank-groups { grid-template-columns: 1fr; gap: 14px; }
-}

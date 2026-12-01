@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../shared.css?v=1">
-  <link rel="stylesheet" href="crossword.css?v=2">
+  <link rel="stylesheet" href="crossword.css?v=3">
 </head>
 <body>
   <div class="wrap">
@@ -39,68 +39,76 @@
 
     <main>
       <article class="game-card">
-        <h1>Physie Crossword</h1>
-        <p class="lede">Fill in the Physie words. Tap a square and type. Stuck? Look at the word bank, or press Hint for a letter to help you.</p>
+        <div class="cw-hero">
+          <div class="cw-hero-copy">
+            <h1>Physie Crossword</h1>
+            <p class="lede">Fill in the Physie words. Tap a square and type. Choose Easy or Hard to begin — Easy gives you the first letter of every word, and Hard gives you just a few. Stuck? Press Hint for a letter to help you.</p>
+          </div>
+          <picture class="cw-sophie">
+            <source type="image/webp" srcset="sophie-wave.webp">
+            <img src="sophie-wave.png" width="396" height="1007" alt="Sophie waving hello" decoding="async">
+          </picture>
+        </div>
 
-        <div class="toolbar cw-toolbar">
-          <p class="score" id="score" aria-live="polite">Solved 0/15</p>
-          <div class="tool-row">
-            <button type="button" class="tool-btn" id="dir-toggle" aria-pressed="false">Across</button>
-            <button type="button" class="tool-btn" id="check">Check</button>
-            <button type="button" class="tool-btn hint-btn" id="hint-btn">Hint</button>
-            <button type="button" class="tool-btn show-word-btn" id="show-word" hidden>Show me this word</button>
-            <button type="button" class="reset-btn" id="reset">Reset</button>
+        <div class="difficulty-panel" id="difficulty-panel">
+          <p class="diff-prompt">How would you like to play?</p>
+          <p class="diff-help">Easy starts you with the first letter of every word. Hard gives you just three letters to get going.</p>
+          <div class="diff-choices">
+            <button type="button" class="diff-btn diff-easy" data-diff="easy">Easy</button>
+            <button type="button" class="diff-btn diff-hard" data-diff="hard">Hard</button>
           </div>
         </div>
 
-        <p class="current-clue" id="current-clue" aria-live="polite">Select a clue or a word to begin.</p>
-        <p class="hint-msg" id="hint-msg" aria-live="polite" hidden></p>
-
-        <section class="word-bank" aria-labelledby="word-bank-heading">
-          <h2 id="word-bank-heading">Word bank</h2>
-          <p class="word-bank-lede">Here are the answers. Cross them off as you go!</p>
-          <div class="word-bank-groups">
-            <div class="word-bank-group">
-              <h3>Across</h3>
-              <ul class="bank-list" id="bank-across"></ul>
-            </div>
-            <div class="word-bank-group">
-              <h3>Down</h3>
-              <ul class="bank-list" id="bank-down"></ul>
+        <div class="cw-play" id="cw-play" hidden>
+          <div class="toolbar cw-toolbar">
+            <p class="score" id="score" aria-live="polite">Solved 0/15</p>
+            <div class="tool-row">
+              <div class="diff-switch" role="group" aria-label="Difficulty">
+                <button type="button" class="tool-btn diff-toggle" id="diff-easy" aria-pressed="false">Easy</button>
+                <button type="button" class="tool-btn diff-toggle" id="diff-hard" aria-pressed="false">Hard</button>
+              </div>
+              <button type="button" class="tool-btn" id="dir-toggle" aria-pressed="false">Across</button>
+              <button type="button" class="tool-btn" id="check">Check</button>
+              <button type="button" class="tool-btn hint-btn" id="hint-btn">Hint</button>
+              <button type="button" class="tool-btn show-word-btn" id="show-word" hidden>Show me this word</button>
+              <button type="button" class="reset-btn" id="reset">Reset</button>
             </div>
           </div>
-        </section>
 
-        <div class="cw-wrap">
-          <div class="cw-grid" id="grid" role="grid" aria-label="Crossword grid, 13 by 13"></div>
-        </div>
+          <p class="current-clue" id="current-clue" aria-live="polite">Select a clue or a word to begin.</p>
+          <p class="hint-msg" id="hint-msg" aria-live="polite" hidden></p>
 
-        <input
-          id="hidden-input"
-          class="hidden-input"
-          type="text"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="characters"
-          spellcheck="false"
-          inputmode="text"
-          aria-label="Type a letter for the selected crossword square"
-        >
+          <div class="cw-wrap">
+            <div class="cw-grid" id="grid" role="grid" aria-label="Crossword grid, 13 by 13"></div>
+          </div>
 
-        <div class="clue-columns">
-          <section class="clue-col" aria-labelledby="across-heading">
-            <h2 id="across-heading">Across</h2>
-            <ol class="clue-list" id="across-list"></ol>
-          </section>
-          <section class="clue-col" aria-labelledby="down-heading">
-            <h2 id="down-heading">Down</h2>
-            <ol class="clue-list" id="down-list"></ol>
-          </section>
-        </div>
+          <input
+            id="hidden-input"
+            class="hidden-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            inputmode="text"
+            aria-label="Type a letter for the selected crossword square"
+          >
 
-        <div class="celebrate" id="celebrate" hidden>
-          <p role="status">You finished the crossword!</p>
-          <p class="celebrate-sub">Friends make everything brighter.</p>
+          <div class="clue-columns">
+            <section class="clue-col" aria-labelledby="across-heading">
+              <h2 id="across-heading">Across</h2>
+              <ol class="clue-list" id="across-list"></ol>
+            </section>
+            <section class="clue-col" aria-labelledby="down-heading">
+              <h2 id="down-heading">Down</h2>
+              <ol class="clue-list" id="down-list"></ol>
+            </section>
+          </div>
+
+          <div class="celebrate" id="celebrate" hidden>
+            <p role="status">You finished the crossword!</p>
+            <p class="celebrate-sub">Friends make everything brighter.</p>
+          </div>
         </div>
       </article>
     </main>
@@ -116,6 +124,6 @@
     </footer>
   </div>
   <script src="../fx.js?v=1"></script>
-  <script src="crossword.js?v=2"></script>
+  <script src="crossword.js?v=3"></script>
 </body>
 </html>

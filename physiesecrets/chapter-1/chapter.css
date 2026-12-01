@@ -192,3 +192,181 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+.spread-blank,
+.spread-hit {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .wrap {
+    max-width: 1200px;
+    padding: 14px 20px 24px;
+  }
+  .site-header {
+    margin-bottom: 10px;
+  }
+  .site-footer {
+    margin-top: 16px;
+  }
+
+  .reader {
+    max-width: none;
+    padding: 0;
+  }
+  .reader .kicker {
+    margin-bottom: 2px;
+    font-size: 0.75rem;
+  }
+  .reader h1 {
+    font-size: 1.7rem;
+    margin-bottom: 2px;
+  }
+  .reader .chapter-title {
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .reader .lede {
+    display: none;
+  }
+  .reader-progress {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+  }
+
+  .spread-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: calc(100vh - 14.5rem);
+    max-height: calc(100vh - 14.5rem);
+    height: calc(100dvh - 14.5rem);
+    max-height: calc(100dvh - 14.5rem);
+    min-height: 360px;
+  }
+
+  .spread-hit {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14%;
+    max-width: 140px;
+    z-index: 4;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .spread-hit-prev { left: 0; }
+  .spread-hit-next { right: 0; }
+  .spread-hit:hover,
+  .spread-hit:focus-visible {
+    outline: none;
+    background: rgba(255, 21, 104, 0.06);
+  }
+  .spread-hit:disabled {
+    cursor: default;
+    background: transparent;
+  }
+
+  .pages {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 16px 44px rgba(58, 21, 120, 0.18);
+    overflow: hidden;
+  }
+
+  .book-page {
+    display: none;
+    margin: 0;
+    width: auto;
+    max-width: 50%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    overflow: hidden;
+    scroll-margin-top: 0;
+  }
+  .book-page.is-cover {
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .book-page.is-spread-show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .book-page.is-spread-left {
+    box-shadow: inset -10px 0 18px -14px rgba(58, 21, 120, 0.35);
+  }
+  .book-page.is-spread-right {
+    box-shadow: inset 10px 0 18px -14px rgba(58, 21, 120, 0.22);
+  }
+  .book-page.is-spread-show picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+  }
+  .book-page.is-spread-show img,
+  .book-page.is-spread-show picture img {
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+  }
+
+  .spread-blank {
+    display: none;
+    height: 100%;
+    aspect-ratio: 1199 / 1847;
+    max-width: 50%;
+    background:
+      linear-gradient(90deg, rgba(58, 21, 120, 0.03), transparent 18%),
+      #f7e6ef;
+  }
+  .spread-blank.is-spread-show {
+    display: block;
+  }
+
+  body.is-end-step .spread-stage {
+    display: none;
+  }
+  body.is-end-step .end-card {
+    display: block;
+    margin: 12px auto 0;
+  }
+  body:not(.is-end-step) .end-card {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .spread-hit:hover,
+  .spread-hit:focus-visible { background: transparent; }
+}
+
+@media (min-width: 900px) {
+  body:not(.is-end-step) .site-footer { display: none; }
+}

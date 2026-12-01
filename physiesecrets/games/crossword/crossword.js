@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var STORAGE = "sapphire-physie-crossword-v1";
+  var STORAGE = "sapphire-physie-crossword-v2";
   var H = 13, W = 13;
   var SOLUTION = [
     [null,"D",null,"P","O","I","S","E",null,null,"P",null,null],
@@ -35,23 +35,6 @@
     "8D": "The group of friends you practise and play with",
     "10D": "The set of dance moves you learn and then do in the same order every time (7 letters)"
   };
-  var ICONS = {
-    "2A": "✨",
-    "4A": "🤸",
-    "5A": "🎽",
-    "6A": "🔄",
-    "9A": "👩‍🏫",
-    "11A": "🥁",
-    "12A": "⭐",
-    "13A": "🦩",
-    "1D": "💃",
-    "2D": "👣",
-    "3D": "🧍",
-    "4D": "🙆",
-    "7D": "🏃",
-    "8D": "👯",
-    "10D": "🎵"
-  };
   var PLACES = [
     { word: "DANCE", r: 0, c: 1, dir: "D", num: 1 },
     { word: "POISE", r: 0, c: 3, dir: "A", num: 2 },
@@ -69,11 +52,16 @@
     { word: "PHYSIE", r: 10, c: 7, dir: "A", num: 12 },
     { word: "BALANCE", r: 12, c: 5, dir: "A", num: 13 }
   ];
+  /* Mid-word intersections, spread around the grid: LEOTARD×STRETCH (R), TEACHER×WARMUP (A), PHYSIE×ROUTINE (I) */
+  var HARD_CELLS = [
+    { r: 4, c: 5 },
+    { r: 6, c: 7 },
+    { r: 10, c: 11 }
+  ];
 
   PLACES.forEach(function (p) {
     p.id = p.num + p.dir;
     p.clue = CLUES[p.id];
-    p.icon = ICONS[p.id] || "";
     p.cells = [];
     var dr = p.dir === "A" ? 0 : 1;
     var dc = p.dir === "A" ? 1 : 0;
@@ -88,16 +76,19 @@
   var hintMsgEl = document.getElementById("hint-msg");
   var acrossList = document.getElementById("across-list");
   var downList = document.getElementById("down-list");
-  var bankAcross = document.getElementById("bank-across");
-  var bankDown = document.getElementById("bank-down");
   var inputEl = document.getElementById("hidden-input");
   var dirBtn = document.getElementById("dir-toggle");
   var celebrateEl = document.getElementById("celebrate");
   var showWordBtn = document.getElementById("show-word");
+  var panelEl = document.getElementById("difficulty-panel");
+  var playEl = document.getElementById("cw-play");
+  var easyToggle = document.getElementById("diff-easy");
+  var hardToggle = document.getElementById("diff-hard");
 
   var cellEls = {};
   var letters = {};
   var revealed = {};
+  var given = {};
   var solved = {};
   var hintsUsed = {};
   var current = null;
@@ -105,6 +96,7 @@
   var dir = "A";
   var alreadyCelebrated = false;
   var skipInput = false;
+  var difficulty = null;
 
   function key(r, c) { return r + "," + c; }
   function isOpen(r, c) { return !!(SOLUTION[r] && SOLUTION[r][c]); }
@@ -154,14 +146,35 @@
     return place.cells.map(function (cell) { return cellEls[key(cell.r, cell.c)]; }).filter(Boolean);
   }
 
-  function markBank(place) {
-    var btn = document.getElementById("bank-" + place.id);
-    if (btn) {
-      btn.classList.toggle("is-solved", !!solved[place.id]);
-      btn.classList.toggle("is-current", !!(current && current.id === place.id));
-      if (solved[place.id]) btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir) + ", " + place.word + ", crossed off");
-      else btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir) + ": " + place.word);
+  function givenMapFor(diff) {
+    var map = {};
+    if (diff === "easy") {
+      PLACES.forEach(function (p) {
+        map[key(p.r, p.c)] = SOLUTION[p.r][p.c];
+      });
+    } else if (diff === "hard") {
+      HARD_CELLS.forEach(function (cell) {
+        map[key(cell.r, cell.c)] = SOLUTION[cell.r][cell.c];
+      });
     }
+    return map;
+  }
+
+  function applyGivens() {
+    given = givenMapFor(difficulty);
+    Object.keys(given).forEach(function (k) {
+      letters[k] = given[k];
+    });
+  }
+
+  function isGivenKey(k) { return !!given[k]; }
+
+  function isLocked(r, c) {
+    var k = key(r, c);
+    if (isGivenKey(k)) return true;
+    return PLACES.some(function (p) {
+      return solved[p.id] && p.cells.some(function (cell) { return cell.r === r && cell.c === c; });
+    });
   }
 
   function markSolved(place, viaReveal) {
@@ -171,7 +184,6 @@
     els.forEach(function (el) { el.classList.add("is-correct"); el.classList.remove("is-wrong"); });
     var btn = document.getElementById("clue-" + place.id);
     if (btn) btn.classList.add("is-solved");
-    markBank(place);
     var last = Object.keys(solved).length === PLACES.length;
     if (fx() && !viaReveal) {
       if (!last) fx().onCorrectWord();
@@ -208,9 +220,20 @@
     }
   }
 
+  function updateDiffButtons() {
+    if (easyToggle) {
+      easyToggle.setAttribute("aria-pressed", difficulty === "easy" ? "true" : "false");
+    }
+    if (hardToggle) {
+      hardToggle.setAttribute("aria-pressed", difficulty === "hard" ? "true" : "false");
+    }
+  }
+
   function save() {
+    if (!difficulty) return;
     try {
       localStorage.setItem(STORAGE, JSON.stringify({
+        difficulty: difficulty,
         letters: letters,
         revealed: revealed,
         solved: Object.keys(solved)
@@ -221,12 +244,17 @@
   function load() {
     try {
       var raw = localStorage.getItem(STORAGE);
-      if (!raw) return;
+      if (!raw) return false;
       var data = JSON.parse(raw);
-      if (!data) return;
+      if (!data || (data.difficulty !== "easy" && data.difficulty !== "hard")) return false;
+      difficulty = data.difficulty;
       if (data.letters && typeof data.letters === "object") letters = data.letters;
       if (data.revealed && typeof data.revealed === "object") revealed = data.revealed;
-    } catch (err) { /* ignore */ }
+      applyGivens();
+      return true;
+    } catch (err) {
+      return false;
+    }
   }
 
   function paintLetters() {
@@ -235,10 +263,12 @@
         if (!isOpen(r, c)) continue;
         var el = cellEls[key(r, c)];
         if (!el) continue;
-        var ch = letters[key(r, c)] || "";
+        var k = key(r, c);
+        var ch = letters[k] || "";
         var letter = el.querySelector(".cw-letter");
         letter.textContent = ch;
-        el.classList.toggle("is-revealed", !!revealed[key(r, c)]);
+        el.classList.toggle("is-revealed", !!revealed[k] && !isGivenKey(k));
+        el.classList.toggle("is-given", isGivenKey(k));
       }
     }
   }
@@ -264,7 +294,6 @@
       cellEls[k].classList.remove("is-in-word", "is-active");
     });
     document.querySelectorAll(".clue-btn").forEach(function (b) { b.classList.remove("is-current"); });
-    document.querySelectorAll(".bank-word").forEach(function (b) { b.classList.remove("is-current"); });
     if (current) {
       current.cells.forEach(function (cell) {
         var el = cellEls[key(cell.r, cell.c)];
@@ -272,9 +301,7 @@
       });
       var btn = document.getElementById("clue-" + current.id);
       if (btn) btn.classList.add("is-current");
-      markBank(current);
-      var icon = current.icon ? '<span class="clue-icon" aria-hidden="true">' + current.icon + "</span> " : "";
-      clueEl.innerHTML = icon + "<strong>" + current.num + " " + dirLabel(current.dir) + ".</strong> " + current.clue;
+      clueEl.innerHTML = "<strong>" + current.num + " " + dirLabel(current.dir) + ".</strong> " + current.clue;
     } else {
       clueEl.textContent = "Select a clue or a word to begin.";
     }
@@ -326,10 +353,7 @@
   function fillCurrent(ch) {
     if (!cursor || !isOpen(cursor.r, cursor.c)) return;
     var k = key(cursor.r, cursor.c);
-    var locked = PLACES.some(function (p) {
-      return solved[p.id] && p.cells.some(function (cell) { return cell.r === cursor.r && cell.c === cursor.c; });
-    });
-    if (!locked) {
+    if (!isLocked(cursor.r, cursor.c)) {
       letters[k] = ch;
       delete revealed[k];
       var el = cellEls[k];
@@ -346,10 +370,7 @@
   function backspace() {
     if (!cursor || !current) return;
     var k = key(cursor.r, cursor.c);
-    var locked = PLACES.some(function (p) {
-      return solved[p.id] && p.cells.some(function (cell) { return cell.r === cursor.r && cell.c === cursor.c; });
-    });
-    if (letters[k] && !locked) {
+    if (letters[k] && !isLocked(cursor.r, cursor.c)) {
       delete letters[k];
       delete revealed[k];
       var el = cellEls[k];
@@ -363,20 +384,15 @@
     }
     advance(-1);
     var k2 = cursor ? key(cursor.r, cursor.c) : null;
-    if (k2 && letters[k2]) {
-      var locked2 = PLACES.some(function (p) {
-        return solved[p.id] && p.cells.some(function (cell) { return cell.r === cursor.r && cell.c === cursor.c; });
-      });
-      if (!locked2) {
-        delete letters[k2];
-        delete revealed[k2];
-        var el2 = cellEls[k2];
-        if (el2) {
-          el2.querySelector(".cw-letter").textContent = "";
-          el2.classList.remove("is-wrong", "is-revealed", "is-correct");
-        }
-        save();
+    if (k2 && letters[k2] && !isLocked(cursor.r, cursor.c)) {
+      delete letters[k2];
+      delete revealed[k2];
+      var el2 = cellEls[k2];
+      if (el2) {
+        el2.querySelector(".cw-letter").textContent = "";
+        el2.classList.remove("is-wrong", "is-revealed", "is-correct");
       }
+      save();
     }
     highlight();
   }
@@ -452,11 +468,11 @@
     var cell = place.cells[idx];
     var k = key(cell.r, cell.c);
     letters[k] = place.word[idx];
-    revealed[k] = true;
+    if (!isGivenKey(k)) revealed[k] = true;
     var el = cellEls[k];
     if (el) {
       el.querySelector(".cw-letter").textContent = letters[k];
-      el.classList.add("is-revealed");
+      if (!isGivenKey(k)) el.classList.add("is-revealed");
       el.classList.remove("is-wrong");
     }
     cursor = { r: cell.r, c: cell.c };
@@ -501,24 +517,49 @@
     save();
   }
 
-  function reset() {
+  function clearProgress() {
     letters = {};
     revealed = {};
     solved = {};
     hintsUsed = {};
     alreadyCelebrated = false;
-    try { localStorage.removeItem(STORAGE); } catch (err) { /* ignore */ }
+    current = null;
+    cursor = null;
+    applyGivens();
     Object.keys(cellEls).forEach(function (k) {
       var el = cellEls[k];
       var letter = el.querySelector(".cw-letter");
       if (letter) letter.textContent = "";
-      el.classList.remove("is-correct", "is-wrong", "is-revealed");
+      el.classList.remove("is-correct", "is-wrong", "is-revealed", "is-given");
     });
     document.querySelectorAll(".clue-btn").forEach(function (b) { b.classList.remove("is-solved"); });
-    document.querySelectorAll(".bank-word").forEach(function (b) { b.classList.remove("is-solved", "is-current"); });
+    paintLetters();
     setHintMsg("");
     updateScore();
     highlight();
+  }
+
+  function reset() {
+    if (!difficulty) return;
+    clearProgress();
+    save();
+  }
+
+  function showPlay() {
+    if (panelEl) panelEl.hidden = true;
+    if (playEl) playEl.hidden = false;
+    updateDiffButtons();
+  }
+
+  function startGame(diff, fromSave) {
+    if (diff !== "easy" && diff !== "hard") return;
+    difficulty = diff;
+    if (!fromSave) {
+      try { localStorage.removeItem(STORAGE); } catch (err) { /* ignore */ }
+      clearProgress();
+      save();
+    }
+    showPlay();
   }
 
   function buildGrid() {
@@ -533,6 +574,7 @@
           el.classList.add("is-block");
           el.setAttribute("aria-hidden", "true");
         } else {
+          el.classList.add("tint-" + ((r + 2 * c) % 5));
           var num = numberAt(r, c);
           if (num) {
             var n = document.createElement("span");
@@ -559,10 +601,6 @@
     }
   }
 
-  function iconHtml(place) {
-    return place.icon ? '<span class="clue-icon" aria-hidden="true">' + place.icon + "</span>" : "";
-  }
-
   function buildClues() {
     function add(place, list) {
       var li = document.createElement("li");
@@ -570,8 +608,7 @@
       btn.type = "button";
       btn.className = "clue-btn";
       btn.id = "clue-" + place.id;
-      btn.innerHTML = iconHtml(place) + '<span class="clue-num">' + place.num + '.</span><span class="clue-text">' + place.clue + "</span>";
-      btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir).toLowerCase() + ": " + place.clue);
+      btn.innerHTML = '<span class="clue-num">' + place.num + '.</span><span class="clue-text">' + place.clue + "</span>";
       btn.addEventListener("click", function () {
         selectPlace(place);
         setHintMsg("");
@@ -583,28 +620,6 @@
     downList.innerHTML = "";
     PLACES.filter(function (p) { return p.dir === "A"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, acrossList); });
     PLACES.filter(function (p) { return p.dir === "D"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, downList); });
-  }
-
-  function buildWordBank() {
-    function add(place, list) {
-      var li = document.createElement("li");
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "bank-word";
-      btn.id = "bank-" + place.id;
-      btn.innerHTML = iconHtml(place) + '<span class="bank-num">' + place.num + dirLabel(place.dir).charAt(0) + "</span> " + place.word;
-      btn.setAttribute("aria-label", place.num + " " + dirLabel(place.dir) + ": " + place.word);
-      btn.addEventListener("click", function () {
-        selectPlace(place);
-        setHintMsg("");
-      });
-      li.appendChild(btn);
-      list.appendChild(li);
-    }
-    bankAcross.innerHTML = "";
-    bankDown.innerHTML = "";
-    PLACES.filter(function (p) { return p.dir === "A"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, bankAcross); });
-    PLACES.filter(function (p) { return p.dir === "D"; }).sort(function (a, b) { return a.num - b.num; }).forEach(function (p) { add(p, bankDown); });
   }
 
   inputEl.addEventListener("input", function () {
@@ -643,13 +658,23 @@
   if (showWordBtn) showWordBtn.addEventListener("click", showWord);
   document.getElementById("reset").addEventListener("click", reset);
 
+  if (panelEl) {
+    panelEl.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-diff]") : null;
+      if (btn) startGame(btn.getAttribute("data-diff"), false);
+    });
+  }
+  if (easyToggle) easyToggle.addEventListener("click", function () { startGame("easy", false); });
+  if (hardToggle) hardToggle.addEventListener("click", function () { startGame("hard", false); });
+
   buildGrid();
-  buildWordBank();
   buildClues();
-  load();
-  paintLetters();
-  checkAll(true);
-  if (Object.keys(solved).length === PLACES.length) alreadyCelebrated = true;
-  updateScore();
-  highlight();
+  if (load()) {
+    showPlay();
+    paintLetters();
+    checkAll(true);
+    if (Object.keys(solved).length === PLACES.length) alreadyCelebrated = true;
+    updateScore();
+    highlight();
+  }
 })();
