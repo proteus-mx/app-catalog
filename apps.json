@@ -844,6 +844,16 @@
       "collection": "It Collection",
       "description": "Melt away the day with realistic 3D melting, soothing ASMR sounds and hidden gems. Earn XP, unlock unique shapes and materials, or simply relax and melt at your own pace.",
       "url": null
+    },
+    {
+      "name": "It’s a Kid Thing: Physie Secrets",
+      "status": "Coming soon",
+      "icon": "assets/icons/physie-secrets.jpg",
+      "webp": "assets/icons/physie-secrets.webp",
+      "genre": "Books",
+      "description": "Sophie has absolutely no idea what Physie is. A funny, illustrated diary-style story about friendship, embarrassing moments, competition nerves and finding the courage to give things a go.",
+      "url": null,
+      "grid": true
     }
   ],
   "collections": [
