@@ -15,31 +15,40 @@
       title: "Sophie’s desk",
       bg: "bg-desk",
       bgAlt: "Sophie’s study desk under a wall shelf, next to a window with pink curtains.",
-      intro: "Help me tidy my desk so I can write in my diary!",
+      intro: "Help me tidy my desk so I can write in my diary! Can you charge my iPad and water my plant too?",
       containers: [
         { id: "shelf", name: "the wall shelf", x: 0.2, y: 0.03, w: 0.67, h: 0.2 },
         { id: "case", name: "the pencil case", art: "pencilCase", x: 0.2, y: 0.435, w: 0.2 },
         { id: "cup", name: "the pen cup", art: "penCup", x: 0.47, y: 0.395, w: 0.075 },
-        { id: "tin", name: "the sticker tin", art: "stickerTin", x: 0.7, y: 0.44, w: 0.11 },
-        { id: "basket", name: "the squishy basket", art: "basket", x: 0.22, y: 0.8, w: 0.17 },
+        { id: "stickers", name: "the sticker box", art: "stickerBox", x: 0.625, y: 0.4, w: 0.145 },
+        { id: "charger", name: "the iPad charger", art: "charger", x: 0.765, y: 0.448, w: 0.13 },
+        { id: "plant", name: "the thirsty plant", art: "plantDroopy", x: 0.075, y: 0.222, w: 0.1 },
+        { id: "hook", name: "the wall hook", art: "wallHook", x: 0.9, y: 0.22, w: 0.06 },
         { id: "bin", name: "the bin", art: "bin", x: 0.72, y: 0.775, w: 0.1 }
       ],
       items: [
         { id: "pencil-red", name: "red pencil", art: "pencilRed", cx: 0.33, cy: 0.665, w: 0.026, r: 72, to: "case" },
-        { id: "pencil-blue", name: "blue pencil", art: "pencilBlue", cx: 0.76, cy: 0.575, w: 0.026, r: -70, to: "case" },
-        { id: "texta-pink", name: "pink texta", art: "textaPink", cx: 0.7, cy: 0.665, w: 0.03, r: 104, to: "case" },
+        { id: "pencil-blue", name: "blue pencil", art: "pencilBlue", cx: 0.74, cy: 0.585, w: 0.026, r: -70, to: "case" },
+        { id: "texta-pink", name: "pink texta", art: "textaPink", cx: 0.68, cy: 0.67, w: 0.03, r: 104, to: "case" },
         { id: "texta-green", name: "green texta", art: "textaGreen", cx: 0.17, cy: 0.665, w: 0.03, r: 75, to: "case" },
-        { id: "eraser", name: "eraser", art: "eraser", cx: 0.58, cy: 0.67, w: 0.06, r: 14, to: "case" },
+        { id: "eraser", name: "eraser", art: "eraser", cx: 0.57, cy: 0.67, w: 0.06, r: 14, to: "case" },
+        { id: "glue", name: "glue stick", art: "glue", cx: 0.34, cy: 0.9, w: 0.028, r: 70, to: "case" },
         { id: "pom-pen", name: "pink pom-pom pen", art: "pomPen", cx: 0.62, cy: 0.585, w: 0.055, r: -24, to: "cup", home: { cx: 0.493, cy: 0.37, r: -10, z: 1 } },
         { id: "gel-pen", name: "glitter gel pen", art: "gelPen", cx: 0.46, cy: 0.575, w: 0.026, r: 80, to: "cup", home: { cx: 0.515, cy: 0.38, r: 6, z: 1 } },
-        { id: "ruler", name: "ruler", art: "ruler", cx: 0.62, cy: 0.475, w: 0.034, r: 80, to: "cup", home: { cx: 0.53, cy: 0.375, r: 14, z: 1 } },
-        { id: "paper", name: "scrunched-up paper", art: "paper", cx: 0.47, cy: 0.665, w: 0.07, r: 0, to: "bin" },
-        { id: "apple", name: "apple core", art: "apple", cx: 0.6, cy: 0.88, w: 0.05, r: -70, to: "bin" },
-        { id: "stickers", name: "sheet of stickers", art: "stickers", cx: 0.13, cy: 0.57, w: 0.07, r: -14, to: "tin" },
-        { id: "squishy-berry", name: "strawberry squishy", art: "squishyBerry", cx: 0.5, cy: 0.88, w: 0.075, r: 10, to: "basket" },
-        { id: "squishy-cat", name: "kitty squishy", art: "squishyCat", cx: 0.845, cy: 0.5, w: 0.075, r: -8, to: "basket" },
+        { id: "ruler", name: "ruler", art: "ruler", cx: 0.86, cy: 0.95, w: 0.034, r: 84, to: "cup", home: { cx: 0.53, cy: 0.375, r: 14, z: 1 } },
+        { id: "scissors", name: "scissors", art: "scissors", cx: 0.47, cy: 0.91, w: 0.045, r: 24, to: "cup", home: { cx: 0.5, cy: 0.385, w: 0.035, r: -16, z: 1 } },
+        { id: "paper", name: "scrunched-up paper", art: "paper", cx: 0.46, cy: 0.67, w: 0.07, r: 0, to: "bin" },
+        { id: "apple", name: "apple core", art: "apple", cx: 0.64, cy: 0.93, w: 0.05, r: -70, to: "bin" },
+        { id: "stickers", name: "sheet of stickers", art: "stickers", cx: 0.13, cy: 0.57, w: 0.07, r: -14, to: "stickers" },
+        { id: "star-stickers", name: "star stickers", art: "starStickers", cx: 0.075, cy: 0.77, w: 0.07, r: 10, to: "stickers" },
+        { id: "heart-sticker", name: "heart sticker", art: "heartSticker", cx: 0.055, cy: 0.72, w: 0.045, r: -10, to: "stickers" },
+        { id: "squishy-berry", name: "strawberry squishy", art: "squishyBerry", cx: 0.42, cy: 0.81, w: 0.075, r: 10, to: "shelf", home: { cx: 0.31, cy: 0.131, w: 0.07, r: 0 } },
+        { id: "squishy-cat", name: "kitty squishy", art: "squishyCat", cx: 0.25, cy: 0.81, w: 0.075, r: -8, to: "shelf", home: { cx: 0.4, cy: 0.134, w: 0.075, r: 0 } },
         { id: "book-blue", name: "blue book", art: "bookBlue", cx: 0.29, cy: 0.575, w: 0.085, r: -76, to: "shelf", home: { cx: 0.63, cy: 0.128, w: 0.07, r: 0 } },
-        { id: "book-pink", name: "pink book", art: "bookPink", cx: 0.1, cy: 0.88, w: 0.085, r: 24, to: "shelf", home: { cx: 0.7, cy: 0.128, w: 0.07, r: 0 } }
+        { id: "book-pink", name: "pink book", art: "bookPink", cx: 0.1, cy: 0.89, w: 0.085, r: 24, to: "shelf", home: { cx: 0.7, cy: 0.128, w: 0.07, r: 0 } },
+        { id: "ipad", name: "iPad (it needs charging!)", art: "ipad", cx: 0.86, cy: 0.655, w: 0.07, r: -78, to: "charger", home: { cx: 0.83, cy: 0.425, w: 0.06, r: 4, z: 3 }, done: "The iPad is charging. Thanks!" },
+        { id: "can", name: "watering can", art: "wateringCan", cx: 0.23, cy: 0.925, w: 0.1, r: 0, to: "plant", swap: "plantHappy", done: "My plant had a big drink. Look, it’s smiling!" },
+        { id: "headphones", name: "headphones", art: "headphones", cx: 0.58, cy: 0.81, w: 0.09, r: -12, to: "hook", home: { cx: 0.93, cy: 0.285, w: 0.085, r: 0 } }
       ],
       finish: {
         type: "scrub",
@@ -64,45 +73,64 @@
       title: "Sophie’s bedroom",
       bg: "bg-bedroom",
       bgAlt: "Sophie’s bedroom with an open wardrobe, wall hooks and a bed with a purple quilt.",
-      intro: "Help me tidy my bedroom so there’s space for all my Physie things!",
+      intro: "Help me tidy my bedroom so there’s space for all my Physie things! Straighten my picture and stand up my lamp too.",
       containers: [
         { id: "wardrobe", name: "the wardrobe", x: 0.09, y: 0.12, w: 0.22, h: 0.36 },
         { id: "shelf", name: "the wall shelf", x: 0.4, y: 0.03, w: 0.29, h: 0.14 },
         { id: "hooks", name: "the wall hooks", x: 0.4, y: 0.17, w: 0.29, h: 0.18 },
+        { id: "rail", name: "the towel rail", art: "towelRail", x: 0.735, y: 0.19, w: 0.2, h: 0.13, artTop: true },
         { id: "hairbox", name: "the hair box", art: "hairBox", x: 0.135, y: 0.405, w: 0.13 },
         { id: "laundry", name: "the laundry basket", art: "laundry", x: 0.83, y: 0.76, w: 0.14 }
       ],
+      overlay: { art: "messyBed", x: 0.685, y: 0.395, w: 0.34, name: "messy bed" },
       items: [
         { id: "leo-purple", name: "purple leotard", art: "leoPurple", cx: 0.46, cy: 0.8, w: 0.085, r: -64, to: "wardrobe", home: { cx: 0.14, cy: 0.272, w: 0.075, r: 0 } },
         { id: "leo-sparkle", name: "sparkly competition leotard", art: "leoSparkle", cx: 0.8, cy: 0.56, w: 0.085, r: 24, to: "wardrobe", home: { cx: 0.2, cy: 0.272, w: 0.075, r: 0 } },
         { id: "jacket", name: "warm-up jacket", art: "jacket", cx: 0.16, cy: 0.72, w: 0.11, r: 14, to: "wardrobe", home: { cx: 0.262, cy: 0.268, w: 0.085, r: 0 } },
         { id: "dance-bag", name: "Physie bag", art: "danceBag", cx: 0.32, cy: 0.88, w: 0.14, r: -8, to: "hooks", home: { cx: 0.467, cy: 0.262, w: 0.1, r: 0 } },
-        { id: "rosette", name: "first-place ribbon", art: "rosette", cx: 0.62, cy: 0.62, w: 0.06, r: 60, to: "hooks", home: { cx: 0.54, cy: 0.27, w: 0.05, r: 0 } },
+        { id: "rosette", name: "first-place ribbon", art: "rosette", cx: 0.52, cy: 0.66, w: 0.06, r: 60, to: "hooks", home: { cx: 0.54, cy: 0.27, w: 0.05, r: 0 } },
         { id: "medal", name: "medal", art: "medal", cx: 0.93, cy: 0.66, w: 0.05, r: -40, to: "hooks", home: { cx: 0.614, cy: 0.27, w: 0.045, r: 0 } },
         { id: "bottle", name: "drink bottle", art: "bottle", cx: 0.7, cy: 0.9, w: 0.04, r: 80, to: "shelf", home: { cx: 0.445, cy: 0.12, w: 0.034, r: 0 } },
-        { id: "book-1", name: "blue book", art: "bookBlue", cx: 0.66, cy: 0.74, w: 0.075, r: -20, to: "shelf", home: { cx: 0.6, cy: 0.128, w: 0.058, r: 0 } },
+        { id: "book-1", name: "blue book", art: "bookBlue", cx: 0.66, cy: 0.76, w: 0.075, r: -20, to: "shelf", home: { cx: 0.6, cy: 0.128, w: 0.058, r: 0 } },
         { id: "book-2", name: "pink book", art: "bookPink", cx: 0.08, cy: 0.9, w: 0.075, r: 30, to: "shelf", home: { cx: 0.648, cy: 0.128, w: 0.058, r: 0 } },
         { id: "bow-purple", name: "purple bow", art: "bowPurple", cx: 0.38, cy: 0.68, w: 0.08, r: -14, to: "hairbox" },
         { id: "bow-pink", name: "pink bow", art: "bowPink", cx: 0.62, cy: 0.95, w: 0.08, r: 18, to: "hairbox" },
         { id: "scrunchie", name: "blue scrunchie", art: "scrunchieBlue", cx: 0.24, cy: 0.62, w: 0.06, r: 0, to: "hairbox" },
-        { id: "hair-ties", name: "hair ties", art: "hairTies", cx: 0.6, cy: 0.82, w: 0.07, r: 12, to: "hairbox" },
+        { id: "hair-ties", name: "hair ties", art: "hairTies", cx: 0.57, cy: 0.84, w: 0.07, r: 12, to: "hairbox" },
         { id: "socks", name: "socks", art: "socks", cx: 0.47, cy: 0.94, w: 0.075, r: -18, to: "laundry" },
-        { id: "towel", name: "towel", art: "towel", cx: 0.31, cy: 0.75, w: 0.09, r: 6, to: "laundry" }
+        { id: "towel", name: "towel on the floor", art: "towel", cx: 0.3, cy: 0.75, w: 0.09, r: 6, to: "rail", home: { cx: 0.835, cy: 0.262, w: 0.085, r: 0 }, homeArt: "towelHung", done: "Towel hung up nice and neat!" },
+        { id: "picture", name: "crooked picture", art: "picture", cx: 0.545, cy: 0.43, w: 0.1, r: 17, tap: true, home: { cx: 0.545, cy: 0.43, r: 0 }, tapHint: "Tap the crooked picture to make it straight!", done: "Straight as a Physie arm line!" },
+        { id: "lamp", name: "knocked-over lamp", art: "lamp", cx: 0.69, cy: 0.645, w: 0.065, r: 84, tap: true, home: { cx: 0.675, cy: 0.525, r: 0 }, tapHint: "Tap the lamp to stand it back up!", done: "The lamp is standing up again!" }
       ],
-      finish: {
-        type: "scrub",
-        tool: "broom", toolName: "broom", toolW: 0.08, rest: { cx: 0.7, cy: 0.72 },
-        prompt: "Now sweep up the dust bunnies with the broom!",
-        meter: "Swept",
-        smudges: [
-          { art: "dust", cx: 0.2, cy: 0.66, w: 0.1, name: "dust bunny" },
-          { art: "bits", cx: 0.4, cy: 0.88, w: 0.1, name: "paper bits" },
-          { art: "dust", cx: 0.56, cy: 0.74, w: 0.09, name: "dust bunny" },
-          { art: "glitter", cx: 0.7, cy: 0.88, w: 0.1, name: "glitter" },
-          { art: "dust", cx: 0.12, cy: 0.88, w: 0.09, name: "dust bunny" },
-          { art: "bits", cx: 0.66, cy: 0.62, w: 0.08, name: "paper bits" }
-        ]
-      },
+      finish: [
+        {
+          type: "scrub", overlay: true,
+          tool: "hand", toolName: "hand", toolW: 0.08, rest: { cx: 0.62, cy: 0.5 },
+          prompt: "Now make my bed! Smooth out the wrinkly sheets.",
+          meter: "Bed made",
+          smudges: [
+            { art: "wrinkle", cx: 0.78, cy: 0.52, w: 0.09, name: "wrinkle" },
+            { art: "wrinkle", cx: 0.9, cy: 0.56, w: 0.09, name: "wrinkle" },
+            { art: "wrinkle", cx: 0.8, cy: 0.62, w: 0.09, name: "wrinkle" },
+            { art: "wrinkle", cx: 0.92, cy: 0.66, w: 0.08, name: "wrinkle" },
+            { art: "wrinkle", cx: 0.9, cy: 0.46, w: 0.08, name: "squished pillow" }
+          ]
+        },
+        {
+          type: "scrub",
+          tool: "broom", toolName: "broom", toolW: 0.08, rest: { cx: 0.7, cy: 0.78 },
+          prompt: "Lovely bed! Last job: sweep up the dust bunnies with the broom.",
+          meter: "Swept",
+          smudges: [
+            { art: "dust", cx: 0.2, cy: 0.66, w: 0.1, name: "dust bunny" },
+            { art: "bits", cx: 0.4, cy: 0.88, w: 0.1, name: "paper bits" },
+            { art: "dust", cx: 0.56, cy: 0.74, w: 0.09, name: "dust bunny" },
+            { art: "glitter", cx: 0.7, cy: 0.88, w: 0.1, name: "glitter" },
+            { art: "dust", cx: 0.12, cy: 0.88, w: 0.09, name: "dust bunny" },
+            { art: "bits", cx: 0.36, cy: 0.64, w: 0.08, name: "paper bits" }
+          ]
+        }
+      ],
       reward: { art: "trophy", cx: 0.5, cy: 0.69, w: 0.11, r: 0, name: "Sophie’s Physie trophy" },
       done: "My room is so tidy! Now there’s space for all my Physie things."
     },
@@ -163,7 +191,7 @@
   var liveEl = document.getElementById("tidy-live");
 
   var level = null, items = [], containers = {}, phase = "tidy", tidied = 0, selected = null;
-  var smudges = [], tool = null, zip = null, finishBusy = false;
+  var smudges = [], tool = null, zip = null, finishBusy = false, stepIndex = 0, overlayEl = null;
 
   function rm() { return FX ? FX.reducedMotion() : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
 
@@ -245,7 +273,8 @@
   /* ---------- build a level ---------- */
   function startLevel(id) {
     level = LEVELS.filter(function (l) { return l.id === id; })[0] || LEVELS[0];
-    phase = "tidy"; tidied = 0; selected = null; smudges = []; tool = null; zip = null; finishBusy = false;
+    phase = "tidy"; tidied = 0; selected = null; smudges = []; tool = null; zip = null; finishBusy = false; stepIndex = 0;
+    resetTimer();
     layer.innerHTML = "";
     containers = {};
     stage.className = "tidy-stage level-" + level.id;
@@ -266,18 +295,31 @@
       el.setAttribute("aria-label", "Put it in " + c.name);
       var h = c.h != null ? c.h : c.w * ratio(c.art);
       el.style.left = pct(c.x); el.style.top = pct(c.y); el.style.width = pct(c.w); el.style.height = pct(h);
-      if (c.art) el.innerHTML = ART.svg(ART.sprites[c.art]);
+      if (c.art) el.innerHTML = ART.svg(ART.sprites[c.art], "", c.artTop ? "xMidYMin meet" : "");
       el.addEventListener("click", function () { if (Date.now() - suppressBoxClick > 700) onBoxActivate(c.id); });
       layer.appendChild(el);
       containers[c.id] = { def: c, el: el, x: c.x, y: c.y, w: c.w, h: h };
     });
+
+    overlayEl = null;
+    if (level.overlay) {
+      var ov = level.overlay;
+      overlayEl = document.createElement("div");
+      overlayEl.className = "tidy-overlay";
+      overlayEl.setAttribute("role", "img");
+      overlayEl.setAttribute("aria-label", ov.name);
+      overlayEl.innerHTML = ART.svg(ART.sprites[ov.art]);
+      overlayEl.style.left = pct(ov.x); overlayEl.style.top = pct(ov.y); overlayEl.style.width = pct(ov.w); overlayEl.style.height = pct(ov.w * ratio(ov.art));
+      layer.appendChild(overlayEl);
+    }
 
     items = level.items.map(function (d, i) {
       var el = document.createElement("button");
       el.type = "button";
       el.className = "tidy-item";
       el.setAttribute("data-item", d.id);
-      el.setAttribute("data-to", d.to);
+      el.setAttribute("data-to", d.tap ? "tap" : d.to);
+      if (d.tap) el.classList.add("is-tap");
       el.setAttribute("aria-label", d.name);
       el.innerHTML = ART.svg(ART.sprites[d.art]);
       el.style.zIndex = String(10 + i);
@@ -299,7 +341,7 @@
   function bindItem(it) {
     it.el._tidy = it;
     it.el.addEventListener("click", function (e) {
-      if (isKeyClick(e) && !it.done && phase === "tidy") toggleSelect(it); // keyboard
+      if (isKeyClick(e) && !it.done && phase === "tidy") { startTimer(); if (it.def.tap) fixUp(it); else toggleSelect(it); } // keyboard
     });
   }
   /* Work out what is really under the finger. Phones "snap" touches to nearby buttons, which picks the
@@ -320,6 +362,8 @@
     if (e.pointerType === "mouse" && e.button !== 0) return;
     var hit = whatsAt(e.clientX, e.clientY);
     var sr = stageRect();
+    if (hit.item || hit.box) startTimer();
+    if (hit.item && hit.item.def.tap) { e.preventDefault(); drag = { tapItem: hit.item, id: e.pointerId, sx: e.clientX, sy: e.clientY }; return; }
     if (!hit.item) {
       if (hit.box) { e.preventDefault(); drag = { box: hit.box, id: e.pointerId, sx: e.clientX, sy: e.clientY, sr: sr }; }
       return;
@@ -351,6 +395,7 @@
   function tidyUp(e, cancelled) {
     if (!drag || e.pointerId !== drag.id) return;
     var d = drag; drag = null;
+    if (d.tapItem) { if (!cancelled) { suppressBoxClick = Date.now(); fixUp(d.tapItem); } return; }
     if (d.box) { // tapped a place to put things
       if (!cancelled && Math.abs(e.clientX - d.sx) + Math.abs(e.clientY - d.sy) < 12) { suppressBoxClick = Date.now(); onBoxActivate(d.box); }
       return;
@@ -432,6 +477,7 @@
   }
   function onBoxActivate(id) {
     if (phase !== "tidy") return;
+    startTimer();
     if (!selected) {
       var c = containers[id];
       if (FX) FX.popEl(c.el);
@@ -463,6 +509,8 @@
     el.setAttribute("tabindex", "-1");
     el.setAttribute("aria-label", d.name + " (tidied)");
     sfx.pop();
+    if (d.homeArt) { el.innerHTML = ART.svg(ART.sprites[d.homeArt]); it.ratio = ratio(d.homeArt); }
+    if (d.swap) { c.el.innerHTML = ART.svg(ART.sprites[d.swap]); }
     if (d.home) {
       it.z = d.home.z != null ? d.home.z : 8;
       el.style.zIndex = String(it.z);
@@ -477,10 +525,35 @@
     updateCount();
     var left = items.length - tidied;
     announce(d.name + " put away. " + (left ? left + " to go." : "All tidied!"));
+    afterTidy(left, d.done || null, c ? "Into " + c.def.name + "! " : "");
+  }
+
+  /* things you tap to fix (a crooked picture, a knocked-over lamp) */
+  function fixUp(it) {
+    if (it.done) return;
+    clearSelected();
+    it.done = true;
+    tidied++;
+    var el = it.el, d = it.def;
+    el.classList.add("is-done", "is-fixed");
+    el.setAttribute("tabindex", "-1");
+    el.setAttribute("aria-label", d.name + " (fixed)");
+    sfx.pop();
+    it.z = 8; el.style.zIndex = "8";
+    setItemPos(it, d.home.cx, d.home.cy, null, d.home.r);
+    if (FX) FX.sparkle(el);
+    updateCount();
+    var left = items.length - tidied;
+    announce(d.name + " fixed. " + (left ? left + " to go." : "All tidied!"));
+    afterTidy(left, d.done, "");
+  }
+
+  function afterTidy(left, doneText, intoText) {
     if (!left) { window.setTimeout(startFinish, rm() ? 50 : 450); }
+    else if (doneText) say(doneText + " " + left + " to go.");
     else if (left === 1) say("Just one more thing to tidy!");
     else if (tidied % 3 === 0 || left <= 3) say(CHEERS[(tidied / 3 | 0) % CHEERS.length] + " " + left + " to go.");
-    else say("Into " + c.def.name + "! " + left + " to go.");
+    else say(intoText + left + " to go.");
   }
 
   /* ---------- hint ---------- */
@@ -488,16 +561,17 @@
     if (phase === "tidy") {
       var it = selected || items.filter(function (i) { return !i.done; })[0];
       if (!it) return;
+      if (it.def.tap) { flash(it.el); say(it.def.tapHint); return; }
       var c = containers[it.def.to];
       flash(it.el); flash(c.el);
-      say("The " + it.def.name + " goes in " + c.def.name + ".");
+      say("The " + it.def.name.replace(/ \(.*\)$/, "") + " goes in " + c.def.name + ".");
     } else if (phase === "scrub") {
       var s = smudges.filter(function (m) { return m.dirt > 0.02; })[0];
       if (s) flash(s.el);
-      say(level.finish.prompt);
+      say(curStep().prompt);
     } else if (phase === "zip" && zip) {
       flash(zip.tab);
-      say(level.finish.prompt);
+      say(curStep().prompt);
     }
   });
   function flash(el) {
@@ -506,8 +580,10 @@
   }
 
   /* ---------- finish step ---------- */
+  function steps() { return Array.isArray(level.finish) ? level.finish : [level.finish]; }
+  function curStep() { return steps()[stepIndex] || steps()[0]; }
   function startFinish() {
-    var f = level.finish;
+    var f = curStep();
     say(f.prompt);
     announce(f.prompt);
     if (f.type === "scrub") startScrub(f); else startZip(f);
@@ -566,8 +642,9 @@
     }
     var total = smudges.reduce(function (s, x) { return s + x.dirt; }, 0);
     var clean = 1 - total / smudges.length;
-    setMeter(clean, level.finish.meter);
-    if (clean >= 0.999 && !finishBusy) { finishBusy = true; window.setTimeout(finishLevel, rm() ? 50 : 350); }
+    setMeter(clean, curStep().meter);
+    if (curStep().overlay && overlayEl) overlayEl.style.opacity = String(Math.max(0, 1 - clean * 1.05));
+    if (clean >= 0.999 && !finishBusy) { finishBusy = true; window.setTimeout(nextStep, rm() ? 50 : 350); }
   }
 
   var swishT = 0;
@@ -661,6 +738,22 @@
     }
   }
 
+  function nextStep() {
+    if (curStep().overlay && overlayEl) { overlayEl.remove(); overlayEl = null; }
+    if (stepIndex < steps().length - 1) {
+      smudges.forEach(function (m) { m.el.remove(); });
+      smudges = [];
+      if (tool) { tool.el.remove(); tool = null; }
+      stage.classList.remove("is-scrub");
+      stepIndex++;
+      finishBusy = false;
+      if (FX) FX.onCorrectWord();
+      startFinish();
+      return;
+    }
+    finishLevel();
+  }
+
   function finishLevel() {
     phase = "done";
     hintBtn.hidden = true;
@@ -681,8 +774,20 @@
     sfx.sparkle();
     saveDone(level.id);
     renderTabs();
+    var secs = stopTimer();
+    var best = loadBest()[level.id];
+    var isBest = best == null || secs < best;
+    if (isBest) saveBest(level.id, secs);
+    showBest();
+    var timeLine = isBest
+      ? (best == null ? "You did it in " + fmt(secs) + "! That’s your best time — can you beat it?" : "Wow, " + fmt(secs) + "! That’s a new best time!")
+      : "You took " + fmt(secs) + ". Your best is " + fmt(best) + " — can you beat it?";
     say(level.done);
-    doneMsg.textContent = level.done;
+    doneMsg.innerHTML = "";
+    var m1 = document.createElement("span"); m1.className = "tidy-done-main"; m1.textContent = level.done;
+    var m2 = document.createElement("span"); m2.className = "tidy-done-time" + (isBest ? " is-best" : ""); m2.id = "tidy-done-time"; m2.textContent = timeLine;
+    doneMsg.appendChild(m1); doneMsg.appendChild(m2);
+    againBtn.textContent = "Play again – beat your time";
     var idx = LEVELS.indexOf(level);
     var next = LEVELS[idx + 1];
     var done = loadDone();
@@ -691,7 +796,43 @@
     if (target) { nextBtn.hidden = false; nextBtn.textContent = "Next: " + target.title; nextBtn.setAttribute("data-next", target.id); }
     else { nextBtn.hidden = true; }
     doneEl.hidden = false;
-    announce(level.done);
+    announce(level.done + " " + timeLine);
+  }
+
+  /* ---------- timer + best time ---------- */
+  var BEST = "sapphire-physie-tidy-best";
+  var timerStart = 0, timerElapsed = 0, timerId = 0;
+  var timerEl = document.getElementById("tidy-timer");
+  var bestEl = document.getElementById("tidy-best");
+  function loadBest() { try { return JSON.parse(localStorage.getItem(BEST) || "{}") || {}; } catch (e) { return {}; } }
+  function saveBest(id, secs) { var b = loadBest(); b[id] = secs; try { localStorage.setItem(BEST, JSON.stringify(b)); } catch (e) {} }
+  function fmt(secs) { secs = Math.max(0, Math.round(secs)); var m = Math.floor(secs / 60), s = secs % 60; return m + ":" + (s < 10 ? "0" : "") + s; }
+  function nowSecs() { return timerStart ? (Date.now() - timerStart) / 1000 : timerElapsed; }
+  function paintTimer() {
+    timerEl.querySelector("span").textContent = fmt(nowSecs());
+  }
+  function showBest() {
+    var b = level ? loadBest()[level.id] : null;
+    bestEl.querySelector("span").textContent = b == null ? "–" : fmt(b);
+    bestEl.classList.toggle("has-best", b != null);
+  }
+  function resetTimer() {
+    window.clearInterval(timerId); timerId = 0; timerStart = 0; timerElapsed = 0;
+    timerEl.classList.remove("is-running", "is-stopped");
+    paintTimer(); showBest();
+  }
+  function startTimer() {
+    if (timerStart || phase === "done") return;
+    timerStart = Date.now() - timerElapsed * 1000;
+    timerEl.classList.add("is-running");
+    timerId = window.setInterval(paintTimer, 250);
+  }
+  function stopTimer() {
+    var secs = Math.round(nowSecs());
+    window.clearInterval(timerId); timerId = 0; timerStart = 0; timerElapsed = secs;
+    timerEl.classList.remove("is-running"); timerEl.classList.add("is-stopped");
+    paintTimer();
+    return secs;
   }
 
   nextBtn.addEventListener("click", function () { startLevel(nextBtn.getAttribute("data-next")); scrollToStage(); });

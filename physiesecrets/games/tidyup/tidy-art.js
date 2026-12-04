@@ -195,7 +195,63 @@
       '<path d="M10 36 q8 8 18 0 q8 -8 18 0" stroke="#7ed37a" stroke-width="3"/><text x="28" y="56" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="' + O + '" stroke="none">SLIME</text>')],
     ball: [62, 62, g('<circle cx="31" cy="31" r="26" fill="#ffe27a"/><path d="M5 31 Q31 18 57 31 M31 5 Q20 31 31 57" stroke="#ff5d7a" stroke-width="4"/>')],
     starBadge: [90, 90, g('<path d="M45 6 l11 23 25 3 -18 17 5 25 -23 -12 -23 12 5 -25 -18 -17 25 -3 z" fill="#ffd36b"/>' +
-      '<circle cx="36" cy="40" r="2.6" fill="' + O + '" stroke="none"/><circle cx="54" cy="40" r="2.6" fill="' + O + '" stroke="none"/><path d="M38 50 q7 6 14 0" stroke-width="2.4"/>')]
+      '<circle cx="36" cy="40" r="2.6" fill="' + O + '" stroke="none"/><circle cx="54" cy="40" r="2.6" fill="' + O + '" stroke="none"/><path d="M38 50 q7 6 14 0" stroke-width="2.4"/>')],
+
+    /* ---------- v2 desk additions ---------- */
+    stickerBox: [120, 84, g('<rect x="8" y="24" width="104" height="56" rx="10" fill="#ffd36b"/>' +
+      '<rect x="4" y="12" width="112" height="20" rx="8" fill="#ffb84d"/>' +
+      '<rect x="18" y="40" width="84" height="26" rx="8" fill="#ffffff"/>' +
+      '<text x="60" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="17" fill="#e2661c" stroke="none">STICKERS</text>' +
+      '<path d="M20 20 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1 z M100 20 l2 4 4 1 -3 3 1 4 -4 -2 -4 2 1 -4 -3 -3 4 -1 z" fill="#ffffff" stroke-width="1.6"/>')],
+    starStickers: [62, 72, g('<rect x="4" y="4" width="54" height="64" rx="8" fill="#e8f7ff"/>' +
+      '<path d="M18 12 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#ff7fb3" stroke-width="2"/>' +
+      '<path d="M44 12 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#ffd36b" stroke-width="2"/>' +
+      '<path d="M18 40 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#9ee6d8" stroke-width="2"/>' +
+      '<path d="M44 40 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#c9b4ff" stroke-width="2"/>')],
+    heartSticker: [52, 48, g('<path d="M26 14 c-8 -10 -22 -4 -20 6 c2 9 12 15 20 22 c8 -7 18 -13 20 -22 c2 -10 -12 -16 -20 -6 z" fill="#ff7fb3"/>' +
+      '<path d="M14 16 q2 -4 6 -3" stroke="#ffffff" stroke-width="2.4"/>')],
+    glue: [28, 96, g('<rect x="4" y="4" width="20" height="24" rx="6" fill="#ff5d7a"/><rect x="4" y="26" width="20" height="66" rx="5" fill="#ffffff"/>' +
+      '<rect x="4" y="44" width="20" height="24" fill="#5aa9ff"/><text x="14" y="61" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9" fill="#ffffff" stroke="none">GLUE</text>')],
+    scissors: [56, 92, g('<path d="M24 46 L34 4 M32 46 L22 4" stroke-width="5"/><path d="M24 46 L34 4 M32 46 L22 4" stroke="#d9d4e6" stroke-width="2.4"/>' +
+      '<ellipse cx="17" cy="68" rx="11" ry="16" fill="#fff" stroke="#8a5cf6" stroke-width="6"/><ellipse cx="39" cy="68" rx="11" ry="16" fill="#fff" stroke="#8a5cf6" stroke-width="6"/><circle cx="28" cy="46" r="3" fill="' + O + '" stroke="none"/>')],
+    ipad: [76, 100, g('<rect x="4" y="4" width="68" height="92" rx="10" fill="#ffd0e4"/><rect x="11" y="12" width="54" height="74" rx="4" fill="#3a2c5e"/>' +
+      '<g class="charge-off"><rect x="24" y="40" width="26" height="14" rx="3" stroke="#ffffff" stroke-width="2.4"/><rect x="50" y="44" width="3" height="6" fill="#ffffff" stroke="none"/><rect x="27" y="43" width="5" height="8" fill="#ff5d7a" stroke="none"/></g>' +
+      '<g class="charge-on"><rect x="24" y="40" width="26" height="14" rx="3" stroke="#ffffff" stroke-width="2.4"/><rect x="50" y="44" width="3" height="6" fill="#ffffff" stroke="none"/><rect x="27" y="43" width="20" height="8" fill="#3fcf8e" stroke="none"/><path d="M39 30 l-6 10 h6 l-4 10" stroke="#ffe27a" stroke-width="2.6"/></g>' +
+      '<circle cx="38" cy="91" r="2" fill="' + O + '" stroke="none"/>')],
+    charger: [96, 56, g('<path d="M8 48 Q30 30 50 44 T92 36" stroke="#ffffff" stroke-width="5"/><path d="M8 48 Q30 30 50 44 T92 36" stroke-width="1.5"/>' +
+      '<rect x="34" y="20" width="30" height="30" rx="7" fill="#ffffff"/><path d="M45 26 l-5 10 h7 l-4 9" stroke="#3fcf8e" stroke-width="3"/>' +
+      '<rect x="84" y="28" width="10" height="16" rx="3" fill="#d9d4e6"/>')],
+    plantDroopy: [80, 112, g('<path d="M40 64 Q38 46 30 40 Q20 36 12 46 M40 64 Q44 46 54 44 Q64 44 70 56 M40 64 Q40 48 42 36 Q44 30 50 30" stroke="#a3a35a" stroke-width="4"/>' +
+      '<path d="M12 46 q-2 10 6 12 q2 -8 -6 -12 z M70 56 q4 10 -4 12 q-4 -6 4 -12 z M50 30 q8 2 6 10 q-8 -2 -6 -10 z" fill="#c9c27a"/>' +
+      '<path d="M16 64 L64 64 L58 108 L22 108 Z" fill="#ff9f7a"/><rect x="12" y="60" width="56" height="12" rx="4" fill="#ff8a5c"/>' +
+      '<path d="M30 88 q4 -3 8 0 M42 88 q4 -3 8 0" stroke-width="2.2"/><path d="M34 98 q6 -4 12 0" stroke-width="2.2"/>')],
+    plantHappy: [80, 112, g('<path d="M40 64 V30 M40 52 Q26 44 18 30 M40 48 Q54 40 62 26" stroke="#3fae5f" stroke-width="4"/>' +
+      '<path d="M18 30 q-10 -4 -8 -14 q10 2 8 14 z M62 26 q10 -6 14 2 q-8 8 -14 -2 z M30 44 q-12 2 -14 -8 q12 -2 14 8 z M50 40 q12 -2 14 8 q-12 2 -14 -8 z" fill="#7ed37a"/>' +
+      '<circle cx="40" cy="20" r="9" fill="#ff7fb3"/><circle cx="40" cy="20" r="3.6" fill="#ffe27a"/><circle cx="18" cy="22" r="6" fill="#c9b4ff"/><circle cx="64" cy="18" r="6" fill="#ffd36b"/>' +
+      '<path d="M16 64 L64 64 L58 108 L22 108 Z" fill="#ff9f7a"/><rect x="12" y="60" width="56" height="12" rx="4" fill="#ff8a5c"/>' +
+      '<circle cx="32" cy="86" r="2.4" fill="' + O + '" stroke="none"/><circle cx="48" cy="86" r="2.4" fill="' + O + '" stroke="none"/><path d="M34 94 q6 6 12 0" stroke-width="2.2"/>')],
+    wateringCan: [100, 70, g('<path d="M62 30 L94 10 L96 16 L68 42" fill="#7cc4ff"/><ellipse cx="95" cy="12" rx="5" ry="7" fill="#5aa9ff" transform="rotate(-30 95 12)"/>' +
+      '<path d="M14 24 L66 24 L62 64 L18 64 Z" fill="#7cc4ff"/><path d="M14 30 Q0 34 4 46 Q8 56 18 52" stroke-width="5"/>' +
+      '<path d="M22 24 Q40 4 58 24" stroke-width="4"/><path d="M30 44 c-4 -4 -9 -1 -8 3 c1 3 4 5 8 8 c4 -3 7 -5 8 -8 c1 -4 -4 -7 -8 -3 z" fill="#ff7fb3" stroke-width="2"/>')],
+    headphones: [90, 80, g('<path d="M16 50 Q16 8 45 8 Q74 8 74 50" stroke-width="9"/><path d="M16 50 Q16 8 45 8 Q74 8 74 50" stroke="#c9b4ff" stroke-width="4.5"/>' +
+      '<rect x="4" y="42" width="22" height="32" rx="9" fill="#9b6bff"/><rect x="64" y="42" width="22" height="32" rx="9" fill="#9b6bff"/>' +
+      '<path d="M10 54 h10 M70 54 h10" stroke="#ff7fb3" stroke-width="3"/>')],
+    wallHook: [40, 40, g('<rect x="6" y="6" width="28" height="12" rx="5" fill="#ffffff"/><path d="M20 18 V28 Q20 36 28 34" stroke-width="5"/><path d="M20 18 V28 Q20 36 28 34" stroke="#ffd36b" stroke-width="2"/>')],
+
+    /* ---------- v2 bedroom additions ---------- */
+    towelRail: [150, 30, g('<rect x="8" y="10" width="134" height="9" rx="4.5" fill="#ffffff"/><rect x="2" y="4" width="12" height="22" rx="4" fill="#d9d4e6"/><rect x="136" y="4" width="12" height="22" rx="4" fill="#d9d4e6"/>')],
+    towelHung: [88, 96, g('<path d="M8 6 L80 6 L78 88 Q44 94 10 88 Z" fill="#ffb3c8"/><path d="M8 6 L80 6 L80 18 L8 18 Z" fill="#ff9fb8"/>' +
+      '<path d="M12 70 Q44 76 76 70" stroke="#ffffff" stroke-width="4"/><path d="M12 78 Q44 84 76 78" stroke="#ffffff" stroke-width="3"/>')],
+    picture: [92, 76, g('<path d="M30 12 L46 2 L62 12" stroke-width="2.4"/><rect x="4" y="12" width="84" height="60" rx="5" fill="#ffd36b"/><rect x="12" y="20" width="68" height="44" rx="2" fill="#bfe8ff"/>' +
+      '<path d="M12 56 L32 38 L46 50 L58 40 L80 58 L80 64 L12 64 Z" fill="#7ed37a" stroke-width="2.4"/><circle cx="64" cy="30" r="6" fill="#ffe27a" stroke-width="2"/>')],
+    lamp: [64, 110, g('<path d="M12 46 L22 6 L42 6 L52 46 Z" fill="#c9b4ff"/><path d="M14 38 h36" stroke="#ffffff" stroke-width="3"/>' +
+      '<rect x="28" y="46" width="8" height="46" rx="3" fill="#ffd36b"/><ellipse cx="32" cy="98" rx="22" ry="8" fill="#ff9fc8"/>')],
+    messyBed: [300, 220, g('<path d="M30 80 Q60 54 110 70 Q150 50 200 76 Q250 58 292 92 L296 200 Q240 214 180 200 Q120 216 60 202 Q24 206 8 186 Q2 130 30 80 Z" fill="#a77ee8"/>' +
+      '<path d="M60 96 Q90 120 70 150 M120 86 Q150 116 130 160 M190 92 Q210 130 240 120 M100 176 Q150 160 210 182 M240 150 Q262 170 280 160" stroke-opacity=".55" stroke-width="3"/>' +
+      '<path d="M8 186 Q-4 210 20 216 Q40 220 60 202" fill="#9566de"/>' +
+      '<path d="M168 20 Q200 6 238 22 Q262 34 252 54 Q220 66 186 56 Q160 46 168 20 Z" fill="#ffffff" transform="rotate(-14 210 38)"/>' +
+      '<path d="M190 34 q20 4 40 0" stroke-opacity=".4" stroke-width="2.4" transform="rotate(-14 210 38)"/>')],
+    hand: [64, 72, g('<path d="M18 40 V14 a5 5 0 0 1 10 0 V34 V8 a5 5 0 0 1 10 0 V34 V12 a5 5 0 0 1 10 0 V36 V22 a5 5 0 0 1 10 0 V48 Q58 68 36 68 Q20 68 12 56 L4 42 a5 5 0 0 1 9 -5 Z" fill="#f6d2b8"/>')]
   };
 
   /* smudges (no outline): [w, h, markup] */
@@ -206,11 +262,12 @@
     glitter: [60, 44, '<g fill="#b07cf0"><path d="M10 10 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 z"/><circle cx="34" cy="14" r="3"/><circle cx="48" cy="30" r="3.4" fill="#ff7fb3"/><circle cx="24" cy="34" r="2.6" fill="#ffd36b"/><circle cx="52" cy="10" r="2.4"/><circle cx="38" cy="36" r="2.2" fill="#5aa9ff"/></g>'],
     sticky: [56, 44, '<path d="M8 22 Q10 6 28 8 Q48 4 50 20 Q56 36 36 38 Q14 44 8 22 Z" fill="#ff8a5c" fill-opacity=".45"/>'],
     dust: [64, 46, '<g fill="#b9adc6" fill-opacity=".9"><circle cx="20" cy="26" r="13"/><circle cx="36" cy="20" r="14"/><circle cx="46" cy="30" r="11"/><circle cx="28" cy="34" r="10"/></g><g stroke="#8f84a0" stroke-width="2" stroke-linecap="round"><path d="M8 22 l-5 -3 M12 36 l-6 3 M56 24 l6 -3 M52 38 l6 4 M34 6 v-4"/></g><circle cx="30" cy="24" r="2" fill="#5d4f6e"/><circle cx="40" cy="24" r="2" fill="#5d4f6e"/>'],
+    wrinkle: [70, 40, '<path d="M6 24 q10 -14 20 0 t20 0 t20 0" fill="none" stroke="#5b27b8" stroke-opacity=".6" stroke-width="4" stroke-linecap="round"/><path d="M14 34 q10 -8 20 0 t20 0" fill="none" stroke="#5b27b8" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>'],
     bits: [60, 40, '<g fill="#ffffff" stroke="#c9b4ff" stroke-width="2"><rect x="6" y="8" width="12" height="10" transform="rotate(18 12 13)"/><rect x="30" y="20" width="10" height="9" transform="rotate(-24 35 24)"/><rect x="44" y="6" width="10" height="8" transform="rotate(30 49 10)"/></g><circle cx="20" cy="32" r="3" fill="#ff7fb3"/><circle cx="52" cy="30" r="2.6" fill="#ffd36b"/>']
   };
 
-  function svg(entry, cls) {
-    return '<svg class="' + (cls || "") + '" viewBox="0 0 ' + entry[0] + " " + entry[1] + '" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet">' + entry[2] + "</svg>";
+  function svg(entry, cls, par) {
+    return '<svg class="' + (cls || "") + '" viewBox="0 0 ' + entry[0] + " " + entry[1] + '" aria-hidden="true" focusable="false" preserveAspectRatio="' + (par || "xMidYMid meet") + '">' + entry[2] + "</svg>";
   }
 
   global.TidyArt = { sprites: A, smudges: S, svg: svg };

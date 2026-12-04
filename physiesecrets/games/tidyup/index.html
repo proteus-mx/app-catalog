@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tidy Up with Sophie — It’s a Kid Thing: Physie Secrets</title>
-  <meta name="description" content="Help Sophie tidy her desk so she can write in her diary, tidy her bedroom for her Physie things and pack her Physie bag. A free tidy-up game inspired by It’s a Kid Thing: Physie Secrets by Kristen Thornton.">
+  <meta name="description" content="Help Sophie tidy her desk so she can write in her diary, tidy her bedroom and make her bed, and pack her Physie bag. Race the clock to beat your best time in this free tidy-up game inspired by It’s a Kid Thing: Physie Secrets by Kristen Thornton.">
   <link rel="canonical" href="https://sapphirestudios.app/physiesecrets/games/tidyup">
   <meta name="theme-color" content="#FCE4E6">
   <meta property="og:type" content="website">
@@ -12,17 +12,17 @@
   <meta property="og:title" content="Tidy Up with Sophie">
   <meta property="og:description" content="Help Sophie tidy her desk so she can write in her diary, then tidy her bedroom and pack her Physie bag.">
   <meta property="og:url" content="https://sapphirestudios.app/physiesecrets/games/tidyup">
-  <meta property="og:image" content="https://sapphirestudios.app/physiesecrets/games/tidyup/og.jpg">
+  <meta property="og:image" content="https://sapphirestudios.app/physiesecrets/games/tidyup/og.jpg?v=2">
   <meta property="og:image:alt" content="Sophie’s messy desk in the Tidy Up with Sophie game">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@SapphireDotApps">
   <meta name="twitter:title" content="Tidy Up with Sophie">
   <meta name="twitter:description" content="Help Sophie tidy her desk so she can write in her diary, then tidy her bedroom and pack her Physie bag.">
-  <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/games/tidyup/og.jpg">
+  <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/games/tidyup/og.jpg?v=2">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="bg-desk.webp?v=1" type="image/webp">
   <link rel="stylesheet" href="../shared.css?v=4">
-  <link rel="stylesheet" href="tidy.css?v=2">
+  <link rel="stylesheet" href="tidy.css?v=3">
   <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=3">
 </head>
 <body class="tidy-page">
@@ -64,9 +64,15 @@
 
         <div class="tidy-toolbar">
           <p class="tidy-room" id="tidy-room">Sophie’s desk</p>
-          <p class="tidy-count" id="tidy-count" aria-live="off">0/15</p>
-          <button type="button" class="tidy-btn" id="tidy-hint">Hint</button>
-          <button type="button" class="tidy-btn tidy-btn-soft" id="tidy-restart">Start again</button>
+          <div class="tidy-stats">
+            <p class="tidy-count" id="tidy-count" aria-live="off">0/22</p>
+            <p class="tidy-timer" id="tidy-timer" aria-label="Time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 9v4l3 2M9 2h6M12 2v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>0:00</span></p>
+            <p class="tidy-best" id="tidy-best">Best <span>–</span></p>
+          </div>
+          <div class="tidy-actions">
+            <button type="button" class="tidy-btn" id="tidy-hint">Hint</button>
+            <button type="button" class="tidy-btn tidy-btn-soft" id="tidy-restart">Start again</button>
+          </div>
         </div>
 
         <div class="tidy-meter" id="tidy-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="tidy-meter-label" hidden>
@@ -81,7 +87,7 @@
           </picture>
           <div class="tidy-layer" id="tidy-layer"></div>
         </div>
-        <p class="tidy-how">Drag each thing to where it belongs, or tap it and then tap where it goes.</p>
+        <p class="tidy-how">Drag each thing to where it belongs, or tap it and then tap where it goes. Tap crooked or knocked-over things to fix them. The timer starts when you begin, so try to beat your best time!</p>
         <p class="sr-only" id="tidy-live" aria-live="polite"></p>
 
         <div class="tidy-done" id="tidy-done" hidden>
@@ -101,7 +107,7 @@
     </footer>
   </div>
   <script src="../fx.js?v=3"></script>
-  <script src="tidy-art.js?v=1"></script>
-  <script src="tidy.js?v=1"></script>
+  <script src="tidy-art.js?v=2"></script>
+  <script src="tidy.js?v=2"></script>
 </body>
 </html>

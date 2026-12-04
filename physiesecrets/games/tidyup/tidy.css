@@ -53,6 +53,20 @@
   max-width: 620px; margin: 0 auto 10px;
 }
 .tidy-room { margin: 0; font-family: "Fredoka", sans-serif; font-weight: 650; color: var(--hot-pink-deep); font-size: 1.1rem; flex: 1 1 auto; }
+.tidy-stats { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tidy-actions { display: flex; align-items: center; gap: 8px; }
+.tidy-timer, .tidy-best {
+  margin: 0; display: inline-flex; align-items: center; gap: 5px;
+  font-family: "Fredoka", sans-serif; font-weight: 650; font-size: 1.05rem; line-height: 1.2;
+  border-radius: 999px; padding: 6px 12px;
+}
+.tidy-timer { background: #e5f7f6; color: var(--teal); min-width: 5.2rem; font-variant-numeric: tabular-nums; }
+.tidy-timer svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.tidy-timer.is-running svg { animation: tidy-tick 1s steps(2) infinite; }
+@keyframes tidy-tick { 50% { transform: rotate(8deg); } }
+.tidy-best { background: #f3ecff; color: var(--purple-mid); font-size: 0.95rem; }
+.tidy-best span { font-variant-numeric: tabular-nums; }
+.tidy-best.has-best { background: #fff0d6; color: #b25a00; }
 .tidy-count {
   margin: 0; min-width: 4.2rem; text-align: center;
   font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--purple);
@@ -132,6 +146,13 @@
 .tidy-box.is-hotspot.is-hint { animation: tidy-hint-box 0.6s ease 3; }
 @keyframes tidy-hint-box { 0%, 100% { box-shadow: inset 0 0 0 0 rgba(255,215,0,0); } 50% { box-shadow: inset 0 0 0 5px #ffd700; background: rgba(255, 215, 0, 0.18); } }
 
+.tidy-item.is-tap { cursor: pointer; }
+.tidy-item .charge-on { display: none; }
+.tidy-item.is-home .charge-on { display: inline; }
+.tidy-item.is-home .charge-off { display: none; }
+.tidy-overlay { position: absolute; z-index: 3; pointer-events: none; transition: opacity 0.2s linear; }
+.tidy-overlay svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
 /* ---------- finishing steps ---------- */
 .tidy-smudge { z-index: 4; transition: opacity 0.2s linear; }
 .tidy-smudge.is-clean { pointer-events: none; }
@@ -179,6 +200,9 @@
 .tidy-how { text-align: center; color: var(--muted); font-size: 0.95rem; margin: 12px auto 0; max-width: 34rem; }
 .tidy-done { margin: 16px auto 0; max-width: 560px; text-align: center; background: #fff6c8; border-radius: 18px; padding: 14px 16px 16px; }
 .tidy-done[hidden], .tidy-btn[hidden] { display: none; }
+.tidy-done-main, .tidy-done-time { display: block; }
+.tidy-done-time { margin-top: 6px; font-size: 1rem; color: var(--purple); font-weight: 600; }
+.tidy-done-time.is-best { color: #b25a00; }
 .tidy-done p { margin: 0 0 12px; font-family: "Fredoka", sans-serif; font-weight: 650; font-size: 1.2rem; color: var(--hot-pink-deep); }
 .tidy-done-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .tidy-done-btns [hidden] { display: none; }
@@ -196,6 +220,7 @@
   .tidy-sophie { justify-content: flex-start; margin: 4px 0 12px; }
   .tidy-sophie picture, .tidy-sophie img { width: 92px; }
   .tidy-toolbar { justify-content: flex-start; }
+  .tidy-stats, .tidy-actions { width: 100%; }
   .tidy-room { flex-basis: 100%; }
   .tidy-how { text-align: left; margin: 4px 0 0; }
   .tidy-done { margin: 14px 0 0; }
@@ -205,6 +230,10 @@
 @media (max-width: 640px) {
   .tidy-levels { flex-wrap: nowrap; gap: 6px; }
   .tidy-room { display: none; }
+  .tidy-stats { justify-content: center; width: 100%; }
+  .tidy-actions { justify-content: center; width: 100%; }
+  .tidy-actions .tidy-btn { min-height: 40px; padding: 6px 16px; }
+  .tidy-timer, .tidy-best, .tidy-count { font-size: 0.98rem; padding: 5px 10px; }
   .tidy-card { padding: 18px 12px 20px; }
   .tidy-tab { font-size: 13.5px; padding: 4px 10px 4px 4px; gap: 5px; white-space: nowrap; min-height: 42px; }
   .tidy-tab-num { width: 28px; height: 28px; }
@@ -220,7 +249,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tidy-item, .tidy-box, .tidy-smudge, .tidy-meter-bar { transition: none !important; }
-  .tidy-item.is-selected svg, .tidy-tool.is-resting, .tidy-zip-tab, .tidy-glow, .tidy-reward, .tidy-bubble.is-new, .is-hint, .tidy-item.is-wobble svg { animation: none !important; }
+  .tidy-item, .tidy-box, .tidy-smudge, .tidy-meter-bar, .tidy-overlay { transition: none !important; }
+  .tidy-item.is-selected svg, .tidy-tool.is-resting, .tidy-zip-tab, .tidy-glow, .tidy-reward, .tidy-bubble.is-new, .is-hint, .tidy-timer.is-running svg, .tidy-item.is-wobble svg { animation: none !important; }
   .is-hint { filter: drop-shadow(0 0 8px #ffd700); }
 }
