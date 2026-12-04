@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/physiesecrets/css/styles.css?v=6">
-  <link rel="stylesheet" href="chapter.css?v=3">
+  <link rel="stylesheet" href="chapter.css?v=4">
   <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=2">
 </head>
 <body>
@@ -46,18 +46,35 @@
       <article class="reader">
         <h1>Read Chapter 1</h1>
         <p class="chapter-title">Possible Disaster Ahead</p>
-        <p class="lede">Start with the inside cover, then read through to the end of Chapter 1 of <em>It’s a Kid Thing: Physie Secrets</em>. When you reach the end, you can buy the book on Amazon or hop back to the games.</p>
+        <p class="lede">Start with the front cover, then open the book and read through to the end of Chapter 1 of <em>It’s a Kid Thing: Physie Secrets</em>. When you reach the end, you can buy the book on Amazon or hop back to the games.</p>
 
-        <div class="reader-progress" role="navigation" aria-label="Chapter pages">
-          <button type="button" class="reader-nav-btn" id="prev-page">Previous</button>
-          <p class="page-status" id="page-status" aria-live="polite">Inside cover · 1 of 16</p>
-          <button type="button" class="reader-nav-btn" id="next-page">Next</button>
+        <div class="reader-progress" aria-live="polite">
+          <p class="page-status" id="page-status">Front cover</p>
         </div>
 
         <div class="spread-stage" id="spread-stage">
-          <button type="button" class="spread-hit spread-hit-prev" id="spread-hit-prev" aria-label="Previous pages"></button>
+          <button type="button" class="page-arrow page-arrow-prev" id="prev-page" aria-label="Previous page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5L8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="stage-main" id="stage-main">
           <div class="pages" id="pages">
             <div class="spread-blank" id="spread-blank-left" aria-hidden="true"></div>
+          <figure class="book-page is-front-cover" id="page-cover" data-label="Front cover">
+            <picture>
+              <source type="image/webp"
+                srcset="/physiesecrets/assets/cover-front-800.webp 800w, /physiesecrets/assets/cover-front-1200.webp 1200w"
+                sizes="(min-width: 900px) 42vw, 92vw">
+              <img
+                src="/physiesecrets/assets/cover-front-1200.jpg"
+                srcset="/physiesecrets/assets/cover-front-800.jpg 800w, /physiesecrets/assets/cover-front-1200.jpg 1200w"
+                sizes="(min-width: 900px) 42vw, 92vw"
+                width="1200"
+                height="1879"
+                alt="Front cover of It’s a Kid Thing: Physie Secrets."
+                loading="eager" fetchpriority="high"
+                decoding="async">
+            </picture>
+          </figure>
           <figure class="book-page is-cover" id="page-01" data-label="Inside cover">
             <picture>
               <source type="image/webp"
@@ -300,8 +317,6 @@
           </figure>
             <div class="spread-blank" id="spread-blank-right" aria-hidden="true"></div>
           </div>
-          <button type="button" class="spread-hit spread-hit-next" id="spread-hit-next" aria-label="Next pages"></button>
-        </div>
 
         <section class="end-card" aria-labelledby="end-heading">
           <h2 id="end-heading">That’s the end of Chapter 1</h2>
@@ -318,6 +333,11 @@
             <a href="/physiesecrets/games/quiz/">Which Physie Girl Are You?</a>
           </p>
         </section>
+          </div>
+          <button type="button" class="page-arrow page-arrow-next" id="next-page" aria-label="Next page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5L16 12l-7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
       </article>
     </main>
 
@@ -330,6 +350,6 @@
       </p>
     </footer>
   </div>
-  <script src="chapter.js?v=3"></script>
+  <script src="chapter.js?v=4"></script>
 </body>
 </html>

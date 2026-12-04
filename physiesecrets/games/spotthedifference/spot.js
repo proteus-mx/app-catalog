@@ -1,26 +1,63 @@
 (function () {
   "use strict";
 
-  var DIFFS = [
-    { id: "star-left", label: "The star on the left wall changes from yellow to pink.", cx: 0.0412, cy: 0.1128, nx: 0.0061, ny: 0.0648, nw: 0.0703, nh: 0.0961 },
-    { id: "ribbon", label: "The hanging ribbon on the left curtain changes from pink to teal.", cx: 0.1263, cy: 0.1256, nx: 0.0903, ny: 0.0, nw: 0.072, nh: 0.2512 },
-    { id: "heart", label: "The heart on the water bottle changes from pink to teal.", cx: 0.0208, cy: 0.8524, nx: 0.0043, ny: 0.8079, nw: 0.033, nh: 0.088 },
-    { id: "pompom", label: "The fluffy pom-pom on the floor changes from pink to yellow.", cx: 0.1168, cy: 0.8854, nx: 0.046, ny: 0.8079, nw: 0.1415, nh: 0.1551 },
-    { id: "clock", label: "The clock changes from 3 o’clock to 6 o’clock.", cx: 0.684, cy: 0.11, nx: 0.6267, ny: 0.0336, nw: 0.1146, nh: 0.1528 },
-    { id: "star-right", label: "The star on the right wall changes from blue to yellow.", cx: 0.8845, cy: 0.331, nx: 0.8542, ny: 0.2917, nw: 0.059, nh: 0.0787 },
-    { id: "balloon", label: "The balloon changes from teal to pink.", cx: 0.9475, cy: 0.1354, nx: 0.8984, ny: 0.0451, nw: 0.0998, nh: 0.1806 }
-  ];
-  var TOTAL = DIFFS.length;
+  var STORAGE = "sapphire-physie-spot";
 
+  var LEVELS = {
+    easy: {
+      total: 7,
+      lede: "Sophie, Lucy and Laura are ready for their Physie dance. The two pictures look the same — but seven things have changed. Can you find them all?",
+      sources: {
+        a: { webp: "scene-a.webp?v=1", jpg: "scene-a.jpg?v=1", alt: "Picture 1: Lucy, Sophie and Laura posing in a Physie dance hall." },
+        b: { webp: "scene-b.webp?v=1", jpg: "scene-b.jpg?v=1", alt: "Picture 2: the same dance hall scene with seven differences to find." }
+      },
+      diffs: [
+        { id: "star-left", label: "The star on the left wall changes from yellow to pink.", cx: 0.0412, cy: 0.1128, nx: 0.0061, ny: 0.0648, nw: 0.0703, nh: 0.0961 },
+        { id: "ribbon", label: "The hanging ribbon on the left curtain changes from pink to teal.", cx: 0.1263, cy: 0.1256, nx: 0.0903, ny: 0.0, nw: 0.072, nh: 0.2512 },
+        { id: "heart", label: "The heart on the water bottle changes from pink to teal.", cx: 0.0208, cy: 0.8524, nx: 0.0043, ny: 0.8079, nw: 0.033, nh: 0.088 },
+        { id: "pompom", label: "The fluffy pom-pom on the floor changes from pink to yellow.", cx: 0.1168, cy: 0.8854, nx: 0.046, ny: 0.8079, nw: 0.1415, nh: 0.1551 },
+        { id: "clock", label: "The clock changes from 3 o’clock to 6 o’clock.", cx: 0.684, cy: 0.11, nx: 0.6267, ny: 0.0336, nw: 0.1146, nh: 0.1528 },
+        { id: "star-right", label: "The star on the right wall changes from blue to yellow.", cx: 0.8845, cy: 0.331, nx: 0.8542, ny: 0.2917, nw: 0.059, nh: 0.0787 },
+        { id: "balloon", label: "The balloon changes from teal to pink.", cx: 0.9475, cy: 0.1354, nx: 0.8984, ny: 0.0451, nw: 0.0998, nh: 0.1806 }
+      ]
+    },
+    hard: {
+      total: 10,
+      lede: "The dance studio is busy now! Sophie, Lucy and Laura are still here — but ten smaller details have changed. Look carefully.",
+      sources: {
+        a: { webp: "hard-a.webp?v=1", jpg: "hard-a.jpg?v=1", alt: "Picture 1: Sophie, Lucy and Laura in a busy Physie dance studio." },
+        b: { webp: "hard-b.webp?v=1", jpg: "hard-b.jpg?v=1", alt: "Picture 2: the same busy studio with ten differences to find." }
+      },
+      diffs: [
+        { id: "balloon-yellow", label: "The yellow balloon changes to teal.", cx: 0.1862, cy: 0.0619, nx: 0.1363, ny: 0.0, nw: 0.0998, nh: 0.1238 },
+        { id: "star-clock", label: "The pink star near the clock changes to teal.", cx: 0.5812, cy: 0.0891, nx: 0.559, ny: 0.0579, nw: 0.0443, nh: 0.0625 },
+        { id: "clock", label: "The clock changes from 3 o’clock to 6 o’clock.", cx: 0.7227, cy: 0.0943, nx: 0.6684, ny: 0.0093, nw: 0.1085, nh: 0.1701 },
+        { id: "flower-orange", label: "The orange flower in the vase changes to pink.", cx: 0.9622, cy: 0.1169, nx: 0.9358, ny: 0.0683, nw: 0.053, nh: 0.0972 },
+        { id: "ribbon-pink", label: "The pink ribbon on the hook changes to yellow.", cx: 0.9722, cy: 0.4404, nx: 0.9444, ny: 0.3067, nw: 0.0556, nh: 0.2674 },
+        { id: "medal-star", label: "The star on the medal changes from gold to pink.", cx: 0.217, cy: 0.9404, nx: 0.1979, ny: 0.9144, nw: 0.0382, nh: 0.0521 },
+        { id: "socks", label: "The heels and toes of the socks change from pink to teal.", cx: 0.74, cy: 0.9288, nx: 0.6944, ny: 0.8877, nw: 0.0911, nh: 0.0822 },
+        { id: "pen-pompom", label: "The pom-pom on the pen changes from pink to yellow.", cx: 0.6463, cy: 0.9248, nx: 0.6198, ny: 0.8924, nw: 0.053, nh: 0.0648 },
+        { id: "book-top", label: "The top book on the shelf changes from orange to teal.", cx: 0.9865, cy: 0.2025, nx: 0.9731, ny: 0.1921, nw: 0.0269, nh: 0.0208 },
+        { id: "star-low", label: "The lower pink wall star changes to yellow.", cx: 0.6454, cy: 0.5446, nx: 0.6267, ny: 0.5185, nw: 0.0373, nh: 0.0521 }
+      ]
+    }
+  };
+
+  var difficulty = "easy";
+  var DIFFS = LEVELS.easy.diffs;
+  var TOTAL = LEVELS.easy.total;
   var found = Object.create(null);
   var foundCount = 0;
   var hintTimer = 0;
 
   var scoreEl = document.getElementById("spot-score");
   var statusEl = document.getElementById("spot-status");
+  var ledeEl = document.getElementById("spot-lede");
   var completeEl = document.getElementById("spot-complete");
   var hintBtn = document.getElementById("hint-btn");
   var againBtn = document.getElementById("again-btn");
+  var easyBtn = document.getElementById("diff-easy");
+  var hardBtn = document.getElementById("diff-hard");
   var frames = Array.prototype.slice.call(document.querySelectorAll(".spot-frame"));
 
   function reducedMotion() {
@@ -35,6 +72,38 @@
 
   function updateScore() {
     if (scoreEl) scoreEl.textContent = foundCount + "/" + TOTAL;
+  }
+
+  function saveDifficulty() {
+    try { localStorage.setItem(STORAGE, difficulty); } catch (err) { /* ignore */ }
+  }
+
+  function loadDifficulty() {
+    try {
+      var raw = localStorage.getItem(STORAGE);
+      if (raw === "hard" || raw === "easy") return raw;
+    } catch (err) { /* ignore */ }
+    return "easy";
+  }
+
+  function syncToggle() {
+    if (easyBtn) easyBtn.setAttribute("aria-pressed", difficulty === "easy" ? "true" : "false");
+    if (hardBtn) hardBtn.setAttribute("aria-pressed", difficulty === "hard" ? "true" : "false");
+  }
+
+  function setPicture(frame, src) {
+    var picture = frame.querySelector("picture");
+    var img = frame.querySelector("img");
+    var source = frame.querySelector("source");
+    if (source) source.setAttribute("srcset", src.webp);
+    if (img) {
+      img.setAttribute("src", src.jpg);
+      img.setAttribute("alt", src.alt);
+    }
+    if (picture && source && img) {
+      /* force Safari to pick up the new source */
+      img.src = src.jpg;
+    }
   }
 
   function hitTest(pt) {
@@ -172,7 +241,7 @@
     });
   }
 
-  function reset() {
+  function resetMarks() {
     found = Object.create(null);
     foundCount = 0;
     clearHints();
@@ -187,7 +256,26 @@
     setStatus("Tap a difference when you see it.", "");
   }
 
-  if (againBtn) againBtn.addEventListener("click", reset);
+  function startLevel(diff, fromUser) {
+    if (diff !== "easy" && diff !== "hard") return;
+    var level = LEVELS[diff];
+    difficulty = diff;
+    DIFFS = level.diffs;
+    TOTAL = level.total;
+    if (ledeEl) ledeEl.textContent = level.lede;
+    setPicture(frames[0], level.sources.a);
+    setPicture(frames[1], level.sources.b);
+    frames[0].setAttribute("aria-label", "Picture 1. " + level.sources.a.alt + " Tap a difference when you see it.");
+    frames[1].setAttribute("aria-label", "Picture 2. " + level.sources.b.alt);
+    syncToggle();
+    saveDifficulty();
+    resetMarks();
+    if (fromUser && window.PhysieFX) PhysieFX.unlock();
+  }
 
-  updateScore();
+  if (againBtn) againBtn.addEventListener("click", function () { resetMarks(); });
+  if (easyBtn) easyBtn.addEventListener("click", function () { startLevel("easy", true); });
+  if (hardBtn) hardBtn.addEventListener("click", function () { startLevel("hard", true); });
+
+  startLevel(loadDifficulty(), false);
 })();

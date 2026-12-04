@@ -1,0 +1,178 @@
+{
+  "width": 1152,
+  "height": 864,
+  "count": 10,
+  "difficulty": "hard",
+  "differences": [
+    {
+      "id": "balloon-yellow",
+      "n": 1,
+      "label": "The yellow balloon changes to teal.",
+      "box": [
+        157,
+        0,
+        272,
+        107
+      ],
+      "cx": 0.1862,
+      "cy": 0.0619,
+      "nx": 0.1363,
+      "ny": 0.0,
+      "nw": 0.0998,
+      "nh": 0.1238
+    },
+    {
+      "id": "star-clock",
+      "n": 2,
+      "label": "The pink star near the clock changes to teal.",
+      "box": [
+        644,
+        50,
+        695,
+        104
+      ],
+      "cx": 0.5812,
+      "cy": 0.0891,
+      "nx": 0.559,
+      "ny": 0.0579,
+      "nw": 0.0443,
+      "nh": 0.0625
+    },
+    {
+      "id": "clock",
+      "n": 3,
+      "label": "The clock changes from 3 o\u2019clock to 6 o\u2019clock.",
+      "box": [
+        770,
+        8,
+        895,
+        155
+      ],
+      "cx": 0.7227,
+      "cy": 0.0943,
+      "nx": 0.6684,
+      "ny": 0.0093,
+      "nw": 0.1085,
+      "nh": 0.1701
+    },
+    {
+      "id": "flower-orange",
+      "n": 4,
+      "label": "The orange flower in the vase changes to pink.",
+      "box": [
+        1078,
+        59,
+        1139,
+        143
+      ],
+      "cx": 0.9622,
+      "cy": 0.1169,
+      "nx": 0.9358,
+      "ny": 0.0683,
+      "nw": 0.053,
+      "nh": 0.0972
+    },
+    {
+      "id": "ribbon-pink",
+      "n": 5,
+      "label": "The pink ribbon on the hook changes to yellow.",
+      "box": [
+        1088,
+        265,
+        1152,
+        496
+      ],
+      "cx": 0.9722,
+      "cy": 0.4404,
+      "nx": 0.9444,
+      "ny": 0.3067,
+      "nw": 0.0556,
+      "nh": 0.2674
+    },
+    {
+      "id": "medal-star",
+      "n": 6,
+      "label": "The star on the medal changes from gold to pink.",
+      "box": [
+        228,
+        790,
+        272,
+        835
+      ],
+      "cx": 0.217,
+      "cy": 0.9404,
+      "nx": 0.1979,
+      "ny": 0.9144,
+      "nw": 0.0382,
+      "nh": 0.0521
+    },
+    {
+      "id": "socks",
+      "n": 7,
+      "label": "The heels and toes of the socks change from pink to teal.",
+      "box": [
+        800,
+        767,
+        905,
+        838
+      ],
+      "cx": 0.74,
+      "cy": 0.9288,
+      "nx": 0.6944,
+      "ny": 0.8877,
+      "nw": 0.0911,
+      "nh": 0.0822
+    },
+    {
+      "id": "pen-pompom",
+      "n": 8,
+      "label": "The pom-pom on the pen changes from pink to yellow.",
+      "box": [
+        714,
+        771,
+        775,
+        827
+      ],
+      "cx": 0.6463,
+      "cy": 0.9248,
+      "nx": 0.6198,
+      "ny": 0.8924,
+      "nw": 0.053,
+      "nh": 0.0648
+    },
+    {
+      "id": "book-top",
+      "n": 9,
+      "label": "The top book on the shelf changes from orange to teal.",
+      "box": [
+        1121,
+        166,
+        1152,
+        184
+      ],
+      "cx": 0.9865,
+      "cy": 0.2025,
+      "nx": 0.9731,
+      "ny": 0.1921,
+      "nw": 0.0269,
+      "nh": 0.0208
+    },
+    {
+      "id": "star-low",
+      "n": 10,
+      "label": "The lower pink wall star changes to yellow.",
+      "box": [
+        722,
+        448,
+        765,
+        493
+      ],
+      "cx": 0.6454,
+      "cy": 0.5446,
+      "nx": 0.6267,
+      "ny": 0.5185,
+      "nw": 0.0373,
+      "nh": 0.0521
+    }
+  ]
+}

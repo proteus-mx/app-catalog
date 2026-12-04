@@ -181,3 +181,40 @@
 @media (min-width: 801px) {
   .wrap.spot-wrap { max-width: 1160px; }
 }
+
+.diff-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(58, 21, 120, 0.1);
+  overflow: hidden;
+}
+.tool-btn.diff-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--purple);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 1rem;
+  min-height: 44px;
+  padding: 8px 16px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tool-btn.diff-toggle:hover,
+.tool-btn.diff-toggle:focus-visible {
+  outline: none;
+  background: rgba(255, 21, 104, 0.08);
+}
+#diff-easy[aria-pressed="true"] {
+  background: var(--teal);
+  color: #fff;
+}
+#diff-hard[aria-pressed="true"] {
+  background: var(--hot-pink);
+  color: #fff;
+}
