@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tidy Up with Sophie — It’s a Kid Thing: Physie Secrets</title>
+  <meta name="description" content="Help Sophie tidy her desk so she can write in her diary, tidy her bedroom for her Physie things and pack her Physie bag. A free tidy-up game inspired by It’s a Kid Thing: Physie Secrets by Kristen Thornton.">
+  <link rel="canonical" href="https://sapphirestudios.app/physiesecrets/games/tidyup">
+  <meta name="theme-color" content="#FCE4E6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sapphire Studios">
+  <meta property="og:title" content="Tidy Up with Sophie">
+  <meta property="og:description" content="Help Sophie tidy her desk so she can write in her diary, then tidy her bedroom and pack her Physie bag.">
+  <meta property="og:url" content="https://sapphirestudios.app/physiesecrets/games/tidyup">
+  <meta property="og:image" content="https://sapphirestudios.app/physiesecrets/games/tidyup/og.jpg">
+  <meta property="og:image:alt" content="Sophie’s messy desk in the Tidy Up with Sophie game">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SapphireDotApps">
+  <meta name="twitter:title" content="Tidy Up with Sophie">
+  <meta name="twitter:description" content="Help Sophie tidy her desk so she can write in her diary, then tidy her bedroom and pack her Physie bag.">
+  <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/games/tidyup/og.jpg">
+  <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="bg-desk.webp?v=1" type="image/webp">
+  <link rel="stylesheet" href="../shared.css?v=3">
+  <link rel="stylesheet" href="tidy.css?v=1">
+  <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=3">
+</head>
+<body class="tidy-page">
+  <div class="wrap tidy-wrap">
+    <header class="site-header">
+      <a class="brand" href="/physiesecrets/">
+        <picture>
+          <source type="image/webp" srcset="/physiesecrets/assets/brand/iakt-logo.webp?v=2">
+          <img src="/physiesecrets/assets/brand/iakt-logo.png?v=2" width="1600" height="935" alt="It’s a Kid Thing">
+        </picture>
+      </a>
+      <nav class="physie-nav" aria-label="Physie Secrets">
+        <a href="/physiesecrets/">Home</a>
+        <a href="/physiesecrets/sophie/">Meet</a>
+        <a href="/physiesecrets/games/" aria-current="page">Play</a>
+        <a href="/physiesecrets/chapter-1/">Read</a>
+        <a href="https://amzn.asia/d/05DKSTPn" target="_blank" rel="noopener">Buy</a>
+      </nav>
+      <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Sound on">
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 5V4L9 9H5zm11.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77s-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <article class="game-card tidy-card" id="tidy-top">
+        <h1>Tidy Up with Sophie</h1>
+
+        <div class="tidy-grid">
+        <div class="tidy-levels" id="tidy-levels" role="group" aria-label="Choose a room"></div>
+
+        <div class="tidy-sophie">
+          <picture>
+            <source type="image/webp" srcset="sophie.webp?v=1">
+            <img src="sophie.png?v=1" width="234" height="307" alt="" draggable="false">
+          </picture>
+          <p class="tidy-bubble" id="tidy-bubble" aria-live="polite">Help me tidy my desk so I can write in my diary!</p>
+        </div>
+
+        <div class="tidy-toolbar">
+          <p class="tidy-room" id="tidy-room">Sophie’s desk</p>
+          <p class="tidy-count" id="tidy-count" aria-live="off">0/15</p>
+          <button type="button" class="tidy-btn" id="tidy-hint">Hint</button>
+          <button type="button" class="tidy-btn tidy-btn-soft" id="tidy-restart">Start again</button>
+        </div>
+
+        <div class="tidy-meter" id="tidy-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="tidy-meter-label" hidden>
+          <span class="tidy-meter-track"><span class="tidy-meter-bar" id="tidy-meter-bar"></span></span>
+          <span class="tidy-meter-label" id="tidy-meter-label">Clean 0%</span>
+        </div>
+
+        <div class="tidy-stage" id="tidy-stage">
+          <picture id="tidy-bg">
+            <source type="image/webp" srcset="bg-desk.webp?v=1">
+            <img src="bg-desk.jpg?v=1" width="960" height="960" alt="Sophie’s study desk under a wall shelf." draggable="false">
+          </picture>
+          <div class="tidy-layer" id="tidy-layer"></div>
+        </div>
+        <p class="tidy-how">Drag each thing to where it belongs, or tap it and then tap where it goes.</p>
+        <p class="sr-only" id="tidy-live" aria-live="polite"></p>
+
+        <div class="tidy-done" id="tidy-done" hidden>
+          <p id="tidy-done-msg">All tidy!</p>
+          <div class="tidy-done-btns">
+            <button type="button" class="tidy-btn tidy-btn-go" id="tidy-next">Next room</button>
+            <button type="button" class="tidy-btn" id="tidy-again">Play again</button>
+          </div>
+        </div>
+        </div>
+        <noscript><p class="tidy-how">This game needs JavaScript turned on.</p></noscript>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <img class="mark" src="/physiesecrets/assets/brand/sapphire-mark-light.svg" width="220" alt="Sapphire Studios">
+      <p class="links">
+        <a href="https://sapphirestudios.app">sapphirestudios.app</a>
+        <a href="https://x.com/SapphireDotApps">@SapphireDotApps</a>
+        <a href="/physiesecrets/games/">All games</a>
+        <a href="/physiesecrets/">Home</a>
+      </p>
+    </footer>
+  </div>
+  <script src="../fx.js?v=3"></script>
+  <script src="tidy-art.js?v=1"></script>
+  <script src="tidy.js?v=1"></script>
+</body>
+</html>
