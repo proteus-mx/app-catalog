@@ -189,6 +189,7 @@
     grid-template-rows: repeat(6, auto) 1fr;
   }
   .tidy-grid > * { grid-column: 1; }
+  .tidy-grid > .tidy-meter, .tidy-grid > .tidy-toolbar, .tidy-grid > .tidy-sophie { width: 100%; margin-left: 0; margin-right: 0; }
   .tidy-grid > .tidy-stage { grid-column: 2; grid-row: 1 / span 7; max-width: 600px; margin: 0; }
   .tidy-levels { justify-content: flex-start; flex-wrap: nowrap; gap: 6px; }
   .tidy-tab { font-size: 14px; padding-right: 12px; gap: 6px; white-space: nowrap; }
