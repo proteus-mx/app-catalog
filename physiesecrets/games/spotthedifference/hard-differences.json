@@ -5,43 +5,43 @@
   "difficulty": "hard",
   "differences": [
     {
-      "id": "balloon-yellow",
+      "id": "sophie-bow",
       "n": 1,
-      "label": "The yellow balloon changes to teal.",
+      "label": "Sophie’s hair bow changes from purple to teal.",
       "box": [
-        157,
-        0,
-        272,
-        107
+        229,
+        167,
+        300,
+        210
       ],
-      "cx": 0.1862,
-      "cy": 0.0619,
-      "nx": 0.1363,
-      "ny": 0.0,
-      "nw": 0.0998,
-      "nh": 0.1238
+      "cx": 0.2296,
+      "cy": 0.2182,
+      "nx": 0.1988,
+      "ny": 0.1933,
+      "nw": 0.0616,
+      "nh": 0.0498
     },
     {
-      "id": "star-clock",
+      "id": "lucy-wink",
       "n": 2,
-      "label": "The pink star near the clock changes to teal.",
+      "label": "Lucy winks her eye.",
       "box": [
-        644,
-        50,
-        695,
-        104
+        513,
+        208,
+        566,
+        257
       ],
-      "cx": 0.5812,
-      "cy": 0.0891,
-      "nx": 0.559,
-      "ny": 0.0579,
-      "nw": 0.0443,
-      "nh": 0.0625
+      "cx": 0.4683,
+      "cy": 0.2691,
+      "nx": 0.4453,
+      "ny": 0.2407,
+      "nw": 0.046,
+      "nh": 0.0567
     },
     {
       "id": "clock",
       "n": 3,
-      "label": "The clock changes from 3 o\u2019clock to 6 o\u2019clock.",
+      "label": "The clock changes from 3 o’clock to 6 o’clock.",
       "box": [
         770,
         8,
@@ -60,17 +60,17 @@
       "n": 4,
       "label": "The orange flower in the vase changes to pink.",
       "box": [
-        1078,
-        59,
-        1139,
-        143
+        1068,
+        49,
+        1149,
+        153
       ],
       "cx": 0.9622,
       "cy": 0.1169,
-      "nx": 0.9358,
-      "ny": 0.0683,
-      "nw": 0.053,
-      "nh": 0.0972
+      "nx": 0.9271,
+      "ny": 0.0567,
+      "nw": 0.0703,
+      "nh": 0.1204
     },
     {
       "id": "ribbon-pink",
@@ -94,17 +94,17 @@
       "n": 6,
       "label": "The star on the medal changes from gold to pink.",
       "box": [
-        228,
-        790,
-        272,
-        835
+        218,
+        780,
+        282,
+        845
       ],
       "cx": 0.217,
       "cy": 0.9404,
-      "nx": 0.1979,
-      "ny": 0.9144,
-      "nw": 0.0382,
-      "nh": 0.0521
+      "nx": 0.1892,
+      "ny": 0.9028,
+      "nw": 0.0556,
+      "nh": 0.0752
     },
     {
       "id": "socks",
@@ -128,51 +128,51 @@
       "n": 8,
       "label": "The pom-pom on the pen changes from pink to yellow.",
       "box": [
-        714,
-        771,
-        775,
-        827
+        704,
+        761,
+        785,
+        837
       ],
       "cx": 0.6463,
       "cy": 0.9248,
-      "nx": 0.6198,
-      "ny": 0.8924,
-      "nw": 0.053,
-      "nh": 0.0648
+      "nx": 0.6111,
+      "ny": 0.8808,
+      "nw": 0.0703,
+      "nh": 0.088
     },
     {
       "id": "book-top",
       "n": 9,
       "label": "The top book on the shelf changes from orange to teal.",
       "box": [
-        1121,
-        166,
+        1111,
+        156,
         1152,
-        184
+        194
       ],
-      "cx": 0.9865,
+      "cx": 0.9822,
       "cy": 0.2025,
-      "nx": 0.9731,
-      "ny": 0.1921,
-      "nw": 0.0269,
-      "nh": 0.0208
+      "nx": 0.9644,
+      "ny": 0.1806,
+      "nw": 0.0356,
+      "nh": 0.044
     },
     {
       "id": "star-low",
       "n": 10,
       "label": "The lower pink wall star changes to yellow.",
       "box": [
-        722,
-        448,
-        765,
-        493
+        712,
+        438,
+        775,
+        503
       ],
       "cx": 0.6454,
       "cy": 0.5446,
-      "nx": 0.6267,
-      "ny": 0.5185,
-      "nw": 0.0373,
-      "nh": 0.0521
+      "nx": 0.6181,
+      "ny": 0.5069,
+      "nw": 0.0547,
+      "nh": 0.0752
     }
   ]
 }

@@ -1,126 +1,143 @@
 {
   "width": 1152,
   "height": 864,
-  "count": 7,
+  "count": 8,
   "differences": [
     {
-      "id": "star-left",
+      "id": "sophie-bow",
       "n": 1,
-      "label": "The star on the left wall changes from yellow to pink.",
+      "label": "Sophie’s hair bow changes from purple to teal.",
       "box": [
-        7,
-        56,
-        88,
-        139
+        520,
+        118,
+        625,
+        186
       ],
-      "cx": 0.0412,
-      "cy": 0.1128,
-      "nx": 0.0061,
-      "ny": 0.0648,
-      "nw": 0.0703,
-      "nh": 0.0961
-    },
-    {
-      "id": "ribbon",
-      "n": 2,
-      "label": "The hanging ribbon on the left curtain changes from pink to teal.",
-      "box": [
-        104,
-        0,
-        187,
-        217
-      ],
-      "cx": 0.1263,
-      "cy": 0.1256,
-      "nx": 0.0903,
-      "ny": 0.0,
-      "nw": 0.072,
-      "nh": 0.2512
-    },
-    {
-      "id": "heart",
-      "n": 3,
-      "label": "The heart on the water bottle changes from pink to teal.",
-      "box": [
-        5,
-        698,
-        43,
-        774
-      ],
-      "cx": 0.0208,
-      "cy": 0.8519,
-      "nx": 0.0043,
-      "ny": 0.8079,
-      "nw": 0.033,
-      "nh": 0.088
-    },
-    {
-      "id": "pompom",
-      "n": 4,
-      "label": "The fluffy pom-pom on the floor changes from pink to yellow.",
-      "box": [
-        53,
-        698,
-        216,
-        832
-      ],
-      "cx": 0.1168,
-      "cy": 0.8854,
-      "nx": 0.046,
-      "ny": 0.8079,
-      "nw": 0.1415,
-      "nh": 0.1551
-    },
-    {
-      "id": "clock",
-      "n": 5,
-      "label": "The clock changes from 3 o\u2019clock to 6 o\u2019clock.",
-      "box": [
-        722,
-        29,
-        854,
-        161
-      ],
-      "cx": 0.684,
-      "cy": 0.11,
-      "nx": 0.6267,
-      "ny": 0.0336,
-      "nw": 0.1146,
-      "nh": 0.1528
-    },
-    {
-      "id": "star-right",
-      "n": 6,
-      "label": "The star on the right wall changes from blue to yellow.",
-      "box": [
-        984,
-        252,
-        1052,
-        320
-      ],
-      "cx": 0.8837,
-      "cy": 0.331,
-      "nx": 0.8542,
-      "ny": 0.2917,
-      "nw": 0.059,
+      "cx": 0.497,
+      "cy": 0.1759,
+      "nx": 0.4514,
+      "ny": 0.1366,
+      "nw": 0.0911,
       "nh": 0.0787
     },
     {
-      "id": "balloon",
-      "n": 7,
-      "label": "The balloon changes from teal to pink.",
+      "id": "lucy-wink",
+      "n": 2,
+      "label": "Lucy winks her eye.",
       "box": [
-        1035,
-        39,
-        1150,
-        195
+        247,
+        204,
+        309,
+        262
       ],
-      "cx": 0.9484,
-      "cy": 0.1354,
-      "nx": 0.8984,
-      "ny": 0.0451,
-      "nw": 0.0998,
-      "nh": 0.1806
+      "cx": 0.2413,
+      "cy": 0.2697,
+      "nx": 0.2144,
+      "ny": 0.2361,
+      "nw": 0.0538,
+      "nh": 0.0671
+    },
+    {
+      "id": "clock",
+      "n": 3,
+      "label": "The clock changes from 3 o’clock to 6 o’clock.",
+      "box": [
+        770,
+        20,
+        900,
+        155
+      ],
+      "cx": 0.7248,
+      "cy": 0.1013,
+      "nx": 0.6684,
+      "ny": 0.0231,
+      "nw": 0.1128,
+      "nh": 0.1562
+    },
+    {
+      "id": "ribbon",
+      "n": 4,
+      "label": "The hanging ribbon on the left curtain changes from pink to teal.",
+      "box": [
+        118,
+        0,
+        205,
+        215
+      ],
+      "cx": 0.1402,
+      "cy": 0.1244,
+      "nx": 0.1024,
+      "ny": 0.0,
+      "nw": 0.0755,
+      "nh": 0.2488
+    },
+    {
+      "id": "bunting-yellow",
+      "n": 5,
+      "label": "The yellow flag in the bunting changes to pink.",
+      "box": [
+        445,
+        37,
+        545,
+        105
+      ],
+      "cx": 0.4297,
+      "cy": 0.0822,
+      "nx": 0.3863,
+      "ny": 0.0428,
+      "nw": 0.0868,
+      "nh": 0.0787
+    },
+    {
+      "id": "chair-pink",
+      "n": 6,
+      "label": "The pink chair changes to yellow.",
+      "box": [
+        508,
+        399,
+        556,
+        548
+      ],
+      "cx": 0.4618,
+      "cy": 0.548,
+      "nx": 0.441,
+      "ny": 0.4618,
+      "nw": 0.0417,
+      "nh": 0.1725
+    },
+    {
+      "id": "star-blue",
+      "n": 7,
+      "label": "The star on the right wall changes from blue to yellow.",
+      "box": [
+        990,
+        248,
+        1070,
+        329
+      ],
+      "cx": 0.8941,
+      "cy": 0.3339,
+      "nx": 0.8594,
+      "ny": 0.287,
+      "nw": 0.0694,
+      "nh": 0.0938
+    },
+    {
+      "id": "sticky-blue",
+      "n": 8,
+      "label": "The blue sticky note on the notice board changes to yellow.",
+      "box": [
+        34,
+        247,
+        88,
+        304
+      ],
+      "cx": 0.053,
+      "cy": 0.3189,
+      "nx": 0.0295,
+      "ny": 0.2859,
+      "nw": 0.0469,
+      "nh": 0.066
     }
   ]
 }

@@ -10,22 +10,26 @@
 .brand {
   display: flex;
   align-items: center;
-  flex: 0 1 auto;
-  min-width: 0;
+  flex: 0 0 auto;
+  overflow: visible;
   text-decoration: none;
 }
 .brand picture,
 .brand img {
   display: block;
-  height: 58px;
+  flex: 0 0 auto;
+  height: 62px;
   width: auto;
-  max-width: min(150px, 46vw);
+  max-width: min(180px, 52vw);
+  object-fit: contain;
+  object-position: left center;
+  overflow: visible;
 }
 @media (min-width: 641px) {
   .brand picture,
   .brand img {
-    height: 66px;
-    max-width: 200px;
+    height: 72px;
+    max-width: 240px;
   }
 }
 .brand:focus-visible {
