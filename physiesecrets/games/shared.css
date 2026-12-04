@@ -250,24 +250,15 @@ a { color: var(--hot-pink-deep); }
 
 .site-footer {
   text-align: center;
-  padding-top: 28px;
+  padding-top: 20px;
   color: var(--muted);
   font-size: 0.95rem;
 }
-.site-footer img.mark {
-  width: min(220px, 70vw);
-  height: auto;
-  margin: 0 auto 8px;
-}
-.site-footer .links { margin: 8px 0; }
-.site-footer .links a {
-  display: inline-block;
+.site-footer .credit {
+  margin: 0;
   font-family: "Fredoka", sans-serif;
   font-weight: 500;
-  color: var(--teal);
-  text-decoration: none;
-  margin: 4px 10px;
-  white-space: nowrap;
+  color: var(--purple-soft);
 }
 
 .confetti-layer {
