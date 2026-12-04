@@ -20,16 +20,18 @@
   <meta name="twitter:description" content="A fun personality quiz inspired by It’s a Kid Thing: Physie Secrets.">
   <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/assets/cover-front-1200.jpg">
   <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/physiesecrets/games/shared.css?v=2">
+  <link rel="stylesheet" href="/physiesecrets/games/shared.css?v=3">
   <link rel="stylesheet" href="quiz.css?v=3">
-  <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=1">
+  <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=2">
 </head>
 <body>
   <div class="wrap">
     <header class="site-header">
-      <a class="brand" href="https://sapphirestudios.app">
-        <img src="/physiesecrets/assets/brand/sapphire-gem.svg" width="28" height="28" alt="">
-        <span>Sapphire Studios</span>
+      <a class="brand" href="/physiesecrets/">
+        <picture>
+          <source type="image/webp" srcset="/physiesecrets/assets/brand/iakt-logo.webp?v=1">
+          <img src="/physiesecrets/assets/brand/iakt-logo.png?v=1" width="1600" height="753" alt="It’s a Kid Thing">
+        </picture>
       </a>
       <nav class="physie-nav" aria-label="Physie Secrets">
         <a href="/physiesecrets/">Home</a>
@@ -47,7 +49,6 @@
     <main>
       <article class="game-card quiz-card" id="quiz-app">
         <section id="screen-start" class="quiz-screen" aria-labelledby="quiz-title">
-          <p class="quiz-kicker">It’s a Kid Thing</p>
           <h1 id="quiz-title">Which Physie Girl Are You?</h1>
           <p class="lede">Nine fun questions. Five Physie girls. Find out whether you’re most like Sophie, Lucy, Laura, Victoria or Kayla!</p>
           <p class="last-result" id="last-result" hidden></p>

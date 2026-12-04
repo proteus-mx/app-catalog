@@ -89,7 +89,7 @@
   font-size: 1.45rem;
   line-height: 1.2;
   color: var(--purple);
-  margin: 0 0 8px;
+  margin: 0;
   text-align: center;
 }
 .play-card p {

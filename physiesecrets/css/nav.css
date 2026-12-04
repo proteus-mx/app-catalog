@@ -7,6 +7,33 @@
   gap: 8px 12px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  text-decoration: none;
+}
+.brand picture,
+.brand img {
+  display: block;
+  height: 58px;
+  width: auto;
+  max-width: min(150px, 46vw);
+}
+@media (min-width: 641px) {
+  .brand picture,
+  .brand img {
+    height: 66px;
+    max-width: 200px;
+  }
+}
+.brand:focus-visible {
+  outline: 3px solid var(--hot-pink);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
 .physie-nav {
   display: flex;
   align-items: center;
@@ -128,6 +155,5 @@
 }
 
 @media (max-width: 360px) {
-  .brand span { font-size: 13px; }
   .physie-nav a { font-size: 12px; padding: 6px 2px; }
 }

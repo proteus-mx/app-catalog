@@ -95,12 +95,7 @@ a { color: var(--hot-pink-deep); }
   text-decoration: none;
   color: var(--purple);
 }
-.brand img { width: 28px; height: 28px; }
-.brand span {
-  font-family: "Fredoka", sans-serif;
-  font-weight: 550;
-  font-size: 15px;
-}
+/* Brand wordmark size lives in nav.css */
 
 .hero {
   display: grid;
