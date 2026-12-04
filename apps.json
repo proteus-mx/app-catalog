@@ -851,6 +851,8 @@
       "icon": "assets/icons/physie-secrets.jpg",
       "webp": "assets/icons/physie-secrets.webp",
       "genre": "Books",
+      "series": "It’s a Kid Thing",
+      "seriesUrl": "/iakt",
       "description": "Sophie has absolutely no idea what Physie is. A funny, illustrated diary-style story about friendship, embarrassing moments, competition nerves and finding the courage to give things a go.",
       "url": null,
       "grid": true

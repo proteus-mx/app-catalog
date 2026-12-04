@@ -399,6 +399,8 @@ h3{margin:0;font-size:1.12rem;font-weight:650;font-weight:600;letter-spacing:-.0
 .section-sub{margin:10px 0 0;color:var(--muted);max-width:640px}
 .inline-link{color:var(--ice);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(156,196,255,.35)}
 .inline-link:hover{border-color:var(--ice)}
+a.series-link{color:var(--ice);font-weight:inherit;text-decoration:none;border-bottom:1px solid rgba(156,196,255,.45);cursor:pointer}
+a.series-link:hover,a.series-link:focus-visible{color:var(--ink);border-color:var(--ice)}
 .ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .ai-card{--h1:#9cc4ff;--h2:#2f6bff;--h3:#0b2a8a;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:var(--radius);padding:26px 22px 22px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.035));border:1px solid var(--stroke);box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
 .ai-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:var(--stroke-2)}
