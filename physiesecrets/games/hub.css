@@ -61,11 +61,13 @@
 .card-quiz { border-color: #f9a8d4; }
 .card-spot { border-color: #ffe27a; }
 .card-tidy { border-color: #ffc59a; }
+.card-memory { border-color: #a8d4ff; }
 .card-word:hover, .card-word:focus-visible { border-color: #5b27b8; }
 .card-cross:hover, .card-cross:focus-visible { border-color: #0298a3; }
 .card-quiz:hover, .card-quiz:focus-visible { border-color: #ff1568; }
 .card-spot:hover, .card-spot:focus-visible { border-color: #e6b800; }
 .card-tidy:hover, .card-tidy:focus-visible { border-color: #ff8a3d; }
+.card-memory:hover, .card-memory:focus-visible { border-color: #3a8de0; }
 
 .play-icon {
   display: flex;
@@ -124,6 +126,7 @@
 .card-word .play-go { background: var(--purple-mid); box-shadow: 0 6px 16px rgba(91, 39, 184, 0.25); }
 .card-spot .play-go { background: #e6b800; box-shadow: 0 6px 16px rgba(230, 184, 0, 0.28); }
 .card-tidy .play-go { background: #e2661c; box-shadow: 0 6px 16px rgba(226, 102, 28, 0.28); }
+.card-memory .play-go { background: #3a8de0; box-shadow: 0 6px 16px rgba(58, 141, 224, 0.28); }
 
 @media (max-width: 700px) {
   .play-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
