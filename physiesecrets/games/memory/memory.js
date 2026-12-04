@@ -9,8 +9,8 @@
     { id: "upward",    name: "Upward Stretch", note: 659.25,  alt: "Sophie with both arms stretched straight up beside her ears" },
     { id: "oblique",   name: "Oblique",        note: 783.99,  alt: "Sophie with her arms stretched up and out in a V" },
     { id: "heave",     name: "Heave",          note: 880.0,   alt: "Sophie with her fists tucked tight to her shoulders" },
-    { id: "topstand",  name: "Top Stand",      note: 1046.5,  alt: "Sophie with her elbows out and her fingertips touching above her head" },
-    { id: "hips",      name: "Hips Firm",      note: 1174.66, alt: "Sophie with her hands on her ribs, fingers pointing up" },
+    { id: "topstand",  name: "Top Stand",      note: 1046.5,  alt: "Sophie with her elbows out and her fingertips touching on top of her head" },
+    { id: "hips",      name: "Hips Firm",      note: 1174.66, alt: "Sophie with her hands on the sides of her ribs, elbows out, fingers pointing up" },
     { id: "crossbend", name: "Cross Bend",     note: 1318.51, alt: "Sophie with her elbows out and her fingertips touching in front of her chest" }
   ];
   var PRAISE = ["Great routine!", "Brilliant!", "Sophie is impressed!", "You’ve got it!", "Fantastic moves!", "Wow, what a memory!", "Perfect!", "Superstar!"];
@@ -122,8 +122,8 @@
   }
   function setStage(poseId, caption, mode) {
     var p = poseById(poseId);
-    stageSrc.setAttribute("srcset", "poses/" + p.id + ".webp?v=2");
-    stageImg.setAttribute("src", "poses/" + p.id + ".png?v=2");
+    stageSrc.setAttribute("srcset", "poses/" + p.id + ".webp?v=3");
+    stageImg.setAttribute("src", "poses/" + p.id + ".png?v=3");
     stageImg.setAttribute("alt", p.alt);
     stageName.textContent = caption === undefined ? p.name : caption;
     stage.setAttribute("data-pose", p.id);
