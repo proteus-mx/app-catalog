@@ -72,7 +72,7 @@ body.mem-page {
 
 .mem-stage-pic {
   height: clamp(168px, 27vh, 400px);
-  aspect-ratio: 560 / 802;
+  aspect-ratio: 560 / 825;
   transform-origin: 50% 90%;
 }
 .mem-stage-pic img { width: 100%; height: 100%; object-fit: contain; }
