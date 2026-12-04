@@ -77,6 +77,14 @@
     });
   }
 
+  function onMiss() {
+    unlock();
+    if (!enabled || !ctx) return;
+    var t = ctx.currentTime;
+    tone(392, t, 0.16, "sine", 0.05);
+    tone(311, t + 0.09, 0.2, "sine", 0.04);
+  }
+
   function popEl(el) {
     if (!el || reducedMotion()) return;
     el.classList.remove("fx-pop");
@@ -179,6 +187,7 @@
     isEnabled: function () { return enabled; },
     onCorrectWord: onCorrectWord,
     onComplete: onComplete,
+    onMiss: onMiss,
     popEl: popEl,
     popCells: popCells,
     sparkle: sparkle,

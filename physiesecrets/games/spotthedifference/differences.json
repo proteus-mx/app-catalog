@@ -1,0 +1,126 @@
+{
+  "width": 1152,
+  "height": 864,
+  "count": 7,
+  "differences": [
+    {
+      "id": "star-left",
+      "n": 1,
+      "label": "The star on the left wall changes from yellow to pink.",
+      "box": [
+        7,
+        56,
+        88,
+        139
+      ],
+      "cx": 0.0412,
+      "cy": 0.1128,
+      "nx": 0.0061,
+      "ny": 0.0648,
+      "nw": 0.0703,
+      "nh": 0.0961
+    },
+    {
+      "id": "ribbon",
+      "n": 2,
+      "label": "The hanging ribbon on the left curtain changes from pink to teal.",
+      "box": [
+        104,
+        0,
+        187,
+        217
+      ],
+      "cx": 0.1263,
+      "cy": 0.1256,
+      "nx": 0.0903,
+      "ny": 0.0,
+      "nw": 0.072,
+      "nh": 0.2512
+    },
+    {
+      "id": "heart",
+      "n": 3,
+      "label": "The heart on the water bottle changes from pink to teal.",
+      "box": [
+        5,
+        698,
+        43,
+        774
+      ],
+      "cx": 0.0208,
+      "cy": 0.8519,
+      "nx": 0.0043,
+      "ny": 0.8079,
+      "nw": 0.033,
+      "nh": 0.088
+    },
+    {
+      "id": "pompom",
+      "n": 4,
+      "label": "The fluffy pom-pom on the floor changes from pink to yellow.",
+      "box": [
+        53,
+        698,
+        216,
+        832
+      ],
+      "cx": 0.1168,
+      "cy": 0.8854,
+      "nx": 0.046,
+      "ny": 0.8079,
+      "nw": 0.1415,
+      "nh": 0.1551
+    },
+    {
+      "id": "clock",
+      "n": 5,
+      "label": "The clock changes from 3 o\u2019clock to 6 o\u2019clock.",
+      "box": [
+        722,
+        29,
+        854,
+        161
+      ],
+      "cx": 0.684,
+      "cy": 0.11,
+      "nx": 0.6267,
+      "ny": 0.0336,
+      "nw": 0.1146,
+      "nh": 0.1528
+    },
+    {
+      "id": "star-right",
+      "n": 6,
+      "label": "The star on the right wall changes from blue to yellow.",
+      "box": [
+        984,
+        252,
+        1052,
+        320
+      ],
+      "cx": 0.8837,
+      "cy": 0.331,
+      "nx": 0.8542,
+      "ny": 0.2917,
+      "nw": 0.059,
+      "nh": 0.0787
+    },
+    {
+      "id": "balloon",
+      "n": 7,
+      "label": "The balloon changes from teal to pink.",
+      "box": [
+        1035,
+        39,
+        1150,
+        195
+      ],
+      "cx": 0.9484,
+      "cy": 0.1354,
+      "nx": 0.8984,
+      "ny": 0.0451,
+      "nw": 0.0998,
+      "nh": 0.1806
+    }
+  ]
+}

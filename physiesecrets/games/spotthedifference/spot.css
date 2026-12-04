@@ -1,0 +1,183 @@
+/* Physie Spot the Difference */
+
+.spot-page .game-card h1 {
+  text-align: center;
+}
+.spot-lede {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto 16px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.spot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: 0 0 18px;
+}
+.spot-score {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 1.15rem;
+  color: var(--purple);
+  min-width: 4.5rem;
+  text-align: center;
+}
+.spot-status {
+  flex: 1 1 12rem;
+  margin: 0;
+  min-height: 1.4em;
+  text-align: center;
+  color: var(--purple-mid);
+  font-weight: 650;
+}
+.spot-status.is-miss { color: var(--hot-pink-deep); }
+.spot-status.is-found { color: var(--teal); }
+.spot-status.is-done { color: var(--hot-pink-deep); }
+
+.spot-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(2, 152, 163, 0.25);
+  -webkit-tap-highlight-color: transparent;
+}
+.spot-btn:hover, .spot-btn:focus-visible {
+  background: #017f88;
+  outline: none;
+}
+.spot-btn:focus-visible {
+  box-shadow: 0 0 0 3px rgba(2, 152, 163, 0.4);
+}
+.spot-btn-again {
+  background: var(--hot-pink);
+  box-shadow: 0 6px 16px rgba(224, 8, 88, 0.25);
+}
+.spot-btn-again:hover, .spot-btn-again:focus-visible {
+  background: var(--hot-pink-deep);
+}
+
+.spot-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.spot-pic {
+  min-width: 0;
+}
+.spot-label {
+  margin: 0 0 8px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 0.95rem;
+  color: var(--purple);
+  text-align: center;
+}
+.spot-frame {
+  position: relative;
+  margin: 0 auto;
+  line-height: 0;
+  border-radius: 16px;
+  overflow: visible;
+  box-shadow: 0 10px 24px rgba(58, 21, 120, 0.14);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  background: #fff;
+}
+.spot-frame picture {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  line-height: 0;
+}
+.spot-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  border-radius: 16px;
+}
+.spot-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.spot-mark {
+  position: absolute;
+  border: 3px solid var(--hot-pink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 4px 10px rgba(224, 8, 88, 0.25);
+  pointer-events: none;
+  box-sizing: border-box;
+}
+.spot-mark.is-hint {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 8px rgba(2, 152, 163, 0.25);
+  animation: hint-pulse 0.9s ease-in-out 3;
+}
+@keyframes hint-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.8; }
+}
+.spot-frame.is-miss {
+  animation: miss-shake 0.35s ease;
+}
+@keyframes miss-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot-mark.is-hint { animation: none; }
+  .spot-frame.is-miss { animation: none; }
+}
+
+.spot-complete {
+  margin: 18px auto 0;
+  max-width: 28rem;
+  text-align: center;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(58, 21, 120, 0.1);
+}
+.spot-complete[hidden] { display: none; }
+.spot-complete p {
+  margin: 0 0 10px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 650;
+  font-size: 1.2rem;
+  color: var(--hot-pink-deep);
+}
+
+@media (max-width: 800px) {
+  .spot-pair {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 801px) {
+  .wrap.spot-wrap { max-width: 1160px; }
+}

@@ -26,7 +26,9 @@
 
 .play-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 760px;
+  margin: 0 auto;
   gap: 22px;
   text-align: left;
 }
@@ -57,9 +59,11 @@
 .card-word { border-color: #c9b4ff; }
 .card-cross { border-color: #9ee6d8; }
 .card-quiz { border-color: #f9a8d4; }
+.card-spot { border-color: #ffe27a; }
 .card-word:hover, .card-word:focus-visible { border-color: #5b27b8; }
 .card-cross:hover, .card-cross:focus-visible { border-color: #0298a3; }
 .card-quiz:hover, .card-quiz:focus-visible { border-color: #ff1568; }
+.card-spot:hover, .card-spot:focus-visible { border-color: #e6b800; }
 
 .play-icon {
   display: flex;
@@ -89,7 +93,7 @@
   font-size: 1.45rem;
   line-height: 1.2;
   color: var(--purple);
-  margin: 0;
+  margin: 0 0 16px;
   text-align: center;
 }
 .play-card p {
@@ -116,8 +120,9 @@
 }
 .card-cross .play-go { background: var(--teal); box-shadow: 0 6px 16px rgba(2, 152, 163, 0.25); }
 .card-word .play-go { background: var(--purple-mid); box-shadow: 0 6px 16px rgba(91, 39, 184, 0.25); }
+.card-spot .play-go { background: #e6b800; box-shadow: 0 6px 16px rgba(230, 184, 0, 0.28); }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .play-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
 }
 

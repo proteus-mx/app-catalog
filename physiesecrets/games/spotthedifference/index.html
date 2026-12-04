@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spot the Difference — It’s a Kid Thing: Physie Secrets</title>
+  <meta name="description" content="Can you spot the differences? Compare two pictures of Sophie, Lucy and Laura at a Physie dance, inspired by It’s a Kid Thing: Physie Secrets by Kristen Thornton.">
+  <link rel="canonical" href="https://sapphirestudios.app/physiesecrets/games/spotthedifference">
+  <meta name="theme-color" content="#FCE4E6">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sapphire Studios">
+  <meta property="og:title" content="Spot the Difference">
+  <meta property="og:description" content="Can you spot the differences? Compare two pictures of Sophie, Lucy and Laura at a Physie dance.">
+  <meta property="og:url" content="https://sapphirestudios.app/physiesecrets/games/spotthedifference">
+  <meta property="og:image" content="https://sapphirestudios.app/physiesecrets/games/spotthedifference/scene-a.jpg">
+  <meta property="og:image:alt" content="Sophie, Lucy and Laura posing in a Physie dance hall">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SapphireDotApps">
+  <meta name="twitter:title" content="Spot the Difference">
+  <meta name="twitter:description" content="Can you spot the differences? Compare two pictures of Sophie, Lucy and Laura at a Physie dance.">
+  <meta name="twitter:image" content="https://sapphirestudios.app/physiesecrets/games/spotthedifference/scene-a.jpg">
+  <link rel="icon" href="/physiesecrets/assets/brand/sapphire-gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared.css?v=3">
+  <link rel="stylesheet" href="spot.css?v=1">
+  <link rel="stylesheet" href="/physiesecrets/css/nav.css?v=2">
+</head>
+<body class="spot-page">
+  <div class="wrap spot-wrap">
+    <header class="site-header">
+      <a class="brand" href="/physiesecrets/">
+        <picture>
+          <source type="image/webp" srcset="/physiesecrets/assets/brand/iakt-logo.webp?v=1">
+          <img src="/physiesecrets/assets/brand/iakt-logo.png?v=1" width="1600" height="753" alt="It’s a Kid Thing">
+        </picture>
+      </a>
+      <nav class="physie-nav" aria-label="Physie Secrets">
+        <a href="/physiesecrets/">Home</a>
+        <a href="/physiesecrets/sophie/">Meet</a>
+        <a href="/physiesecrets/games/" aria-current="page">Play</a>
+        <a href="/physiesecrets/chapter-1/">Read</a>
+        <a href="https://amzn.asia/d/05DKSTPn" target="_blank" rel="noopener">Buy</a>
+      </nav>
+      <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Sound on">
+        <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 5V4L9 9H5zm11.5 3c0-1.77-1-3.29-2.5-4.03v8.05c1.5-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77s-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+    </header>
+
+    <main>
+      <article class="game-card">
+        <h1>Spot the Difference</h1>
+        <p class="spot-lede">Sophie, Lucy and Laura are ready for their Physie dance. The two pictures look the same — but seven things have changed. Can you find them all?</p>
+
+        <div class="spot-toolbar">
+          <p class="spot-score" id="spot-score" aria-live="polite">0/7</p>
+          <p class="spot-status" id="spot-status" aria-live="polite">Tap a difference when you see it.</p>
+          <button type="button" class="spot-btn" id="hint-btn">Hint</button>
+        </div>
+
+        <div class="spot-pair">
+          <div class="spot-pic">
+            <p class="spot-label">Picture 1</p>
+            <div class="spot-frame" data-scene="a" role="img" aria-label="Picture 1. Sophie, Lucy and Laura posing in a Physie dance hall. Tap a difference when you see it.">
+              <picture>
+                <source type="image/webp" srcset="scene-a.webp?v=1">
+                <img src="scene-a.jpg?v=1" width="1152" height="864" alt="Picture 1: Lucy, Sophie and Laura posing in a Physie dance hall." draggable="false">
+              </picture>
+              <div class="spot-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="spot-pic">
+            <p class="spot-label">Picture 2</p>
+            <div class="spot-frame" data-scene="b" role="img" aria-label="Picture 2. The same scene with seven differences. Tap a difference when you see it.">
+              <picture>
+                <source type="image/webp" srcset="scene-b.webp?v=1">
+                <img src="scene-b.jpg?v=1" width="1152" height="864" alt="Picture 2: the same dance hall scene with seven differences to find." draggable="false">
+              </picture>
+              <div class="spot-overlay" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spot-complete" id="spot-complete" hidden>
+          <p>You found every difference — well done!</p>
+          <button type="button" class="spot-btn spot-btn-again" id="again-btn">Play again</button>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <img class="mark" src="/physiesecrets/assets/brand/sapphire-mark-light.svg" width="220" alt="Sapphire Studios">
+      <p class="links">
+        <a href="https://sapphirestudios.app">sapphirestudios.app</a>
+        <a href="https://x.com/SapphireDotApps">@SapphireDotApps</a>
+        <a href="/physiesecrets/games/">All games</a>
+        <a href="/physiesecrets/">Home</a>
+      </p>
+    </footer>
+  </div>
+  <script src="../fx.js?v=3"></script>
+  <script src="spot.js?v=1"></script>
+</body>
+</html>
