@@ -15,15 +15,17 @@
       title: "Sophie’s desk",
       bg: "bg-desk",
       bgAlt: "Sophie’s study desk under a wall shelf, next to a window with pink curtains.",
-      intro: "Help me tidy my desk so I can write in my diary! Can you charge my iPad and water my plant too?",
+      intro: "Help me tidy my desk so I can write in my diary! Can you charge my iPad, water my plant and put my shoes together too?",
       containers: [
-        { id: "shelf", name: "the wall shelf", x: 0.2, y: 0.03, w: 0.67, h: 0.2 },
+        { id: "shelf", name: "the wall shelf", x: 0.52, y: 0.03, w: 0.35, h: 0.2 },
+        { id: "squish", name: "the squishies box", art: "squishyBox", x: 0.25, y: 0.055, w: 0.2 },
         { id: "case", name: "the pencil case", art: "pencilCase", x: 0.2, y: 0.435, w: 0.2 },
         { id: "cup", name: "the pen cup", art: "penCup", x: 0.47, y: 0.395, w: 0.075 },
         { id: "stickers", name: "the sticker box", art: "stickerBox", x: 0.625, y: 0.4, w: 0.145 },
         { id: "charger", name: "the iPad charger", art: "charger", x: 0.765, y: 0.448, w: 0.13 },
         { id: "plant", name: "the thirsty plant", art: "plantDroopy", x: 0.075, y: 0.222, w: 0.1 },
         { id: "hook", name: "the wall hook", art: "wallHook", x: 0.9, y: 0.22, w: 0.06 },
+        { id: "shoe", name: "Sophie’s other shoe", art: "shoe", x: 0.5, y: 0.872, w: 0.08 },
         { id: "bin", name: "the bin", art: "bin", x: 0.72, y: 0.775, w: 0.1 }
       ],
       items: [
@@ -32,23 +34,26 @@
         { id: "texta-pink", name: "pink texta", art: "textaPink", cx: 0.68, cy: 0.67, w: 0.03, r: 104, to: "case" },
         { id: "texta-green", name: "green texta", art: "textaGreen", cx: 0.17, cy: 0.665, w: 0.03, r: 75, to: "case" },
         { id: "eraser", name: "eraser", art: "eraser", cx: 0.57, cy: 0.67, w: 0.06, r: 14, to: "case" },
-        { id: "glue", name: "glue stick", art: "glue", cx: 0.34, cy: 0.9, w: 0.028, r: 70, to: "case" },
+        { id: "glue", name: "glue stick", art: "glue", cx: 0.355, cy: 0.925, w: 0.028, r: 70, to: "case" },
         { id: "pom-pen", name: "pink pom-pom pen", art: "pomPen", cx: 0.62, cy: 0.585, w: 0.055, r: -24, to: "cup", home: { cx: 0.493, cy: 0.37, r: -10, z: 1 } },
         { id: "gel-pen", name: "glitter gel pen", art: "gelPen", cx: 0.46, cy: 0.575, w: 0.026, r: 80, to: "cup", home: { cx: 0.515, cy: 0.38, r: 6, z: 1 } },
-        { id: "ruler", name: "ruler", art: "ruler", cx: 0.86, cy: 0.95, w: 0.034, r: 84, to: "cup", home: { cx: 0.53, cy: 0.375, r: 14, z: 1 } },
-        { id: "scissors", name: "scissors", art: "scissors", cx: 0.47, cy: 0.91, w: 0.045, r: 24, to: "cup", home: { cx: 0.5, cy: 0.385, w: 0.035, r: -16, z: 1 } },
+        { id: "ruler", name: "ruler", art: "ruler", cx: 0.86, cy: 0.955, w: 0.034, r: 84, to: "cup", home: { cx: 0.53, cy: 0.375, r: 14, z: 1 } },
+        { id: "scissors", name: "scissors", art: "scissors", cx: 0.455, cy: 0.93, w: 0.045, r: 24, to: "cup", home: { cx: 0.5, cy: 0.385, w: 0.035, r: -16, z: 1 } },
         { id: "paper", name: "scrunched-up paper", art: "paper", cx: 0.46, cy: 0.67, w: 0.07, r: 0, to: "bin" },
-        { id: "apple", name: "apple core", art: "apple", cx: 0.64, cy: 0.93, w: 0.05, r: -70, to: "bin" },
+        { id: "apple", name: "apple core", art: "apple", cx: 0.66, cy: 0.935, w: 0.05, r: -70, to: "bin" },
         { id: "stickers", name: "sheet of stickers", art: "stickers", cx: 0.13, cy: 0.57, w: 0.07, r: -14, to: "stickers" },
-        { id: "star-stickers", name: "star stickers", art: "starStickers", cx: 0.075, cy: 0.77, w: 0.07, r: 10, to: "stickers" },
-        { id: "heart-sticker", name: "heart sticker", art: "heartSticker", cx: 0.055, cy: 0.72, w: 0.045, r: -10, to: "stickers" },
-        { id: "squishy-berry", name: "strawberry squishy", art: "squishyBerry", cx: 0.42, cy: 0.81, w: 0.075, r: 10, to: "shelf", home: { cx: 0.31, cy: 0.131, w: 0.07, r: 0 } },
-        { id: "squishy-cat", name: "kitty squishy", art: "squishyCat", cx: 0.25, cy: 0.81, w: 0.075, r: -8, to: "shelf", home: { cx: 0.4, cy: 0.134, w: 0.075, r: 0 } },
+        { id: "star-stickers", name: "star stickers", art: "starStickers", cx: 0.055, cy: 0.775, w: 0.07, r: 10, to: "stickers" },
+        { id: "heart-sticker", name: "heart sticker", art: "heartSticker", cx: 0.055, cy: 0.66, w: 0.045, r: -10, to: "stickers" },
+        { id: "sq-butter", name: "butter squishy", art: "sqButter", cx: 0.585, cy: 0.8, w: 0.075, r: 6, to: "squish" },
+        { id: "sq-blob", name: "smiley blob squishy", art: "sqBlob", cx: 0.265, cy: 0.8, w: 0.065, r: -6, to: "squish" },
+        { id: "sq-berry", name: "strawberry squishy", art: "sqBerry", cx: 0.335, cy: 0.75, w: 0.062, r: 8, to: "squish" },
+        { id: "sq-bun", name: "bun squishy", art: "sqBun", cx: 0.665, cy: 0.755, w: 0.068, r: -4, to: "squish" },
         { id: "book-blue", name: "blue book", art: "bookBlue", cx: 0.29, cy: 0.575, w: 0.085, r: -76, to: "shelf", home: { cx: 0.63, cy: 0.128, w: 0.07, r: 0 } },
-        { id: "book-pink", name: "pink book", art: "bookPink", cx: 0.1, cy: 0.89, w: 0.085, r: 24, to: "shelf", home: { cx: 0.7, cy: 0.128, w: 0.07, r: 0 } },
+        { id: "book-pink", name: "pink book", art: "bookPink", cx: 0.09, cy: 0.905, w: 0.085, r: 24, to: "shelf", home: { cx: 0.7, cy: 0.128, w: 0.07, r: 0 } },
         { id: "ipad", name: "iPad (it needs charging!)", art: "ipad", cx: 0.86, cy: 0.655, w: 0.07, r: -78, to: "charger", home: { cx: 0.83, cy: 0.425, w: 0.06, r: 4, z: 3 }, done: "The iPad is charging. Thanks!" },
-        { id: "can", name: "watering can", art: "wateringCan", cx: 0.23, cy: 0.925, w: 0.1, r: 0, to: "plant", swap: "plantHappy", done: "My plant had a big drink. Look, it’s smiling!" },
-        { id: "headphones", name: "headphones", art: "headphones", cx: 0.58, cy: 0.81, w: 0.09, r: -12, to: "hook", home: { cx: 0.93, cy: 0.285, w: 0.085, r: 0 } }
+        { id: "can", name: "watering can", art: "wateringCan", cx: 0.235, cy: 0.925, w: 0.1, r: 0, to: "plant", swap: "plantHappy", done: "My plant had a big drink. Look, it’s smiling!" },
+        { id: "headphones", name: "headphones", art: "headphones", cx: 0.425, cy: 0.8, w: 0.085, r: -12, to: "hook", home: { cx: 0.93, cy: 0.285, w: 0.085, r: 0 } },
+        { id: "shoe-left", name: "lost shoe", art: "shoeL", cx: 0.95, cy: 0.79, w: 0.064, r: -14, to: "shoe", home: { cx: 0.455, cy: 0.8945, w: 0.08, r: 0 }, done: "Yay, my shoes are a pair again!" }
       ],
       finish: {
         type: "scrub",
@@ -73,34 +78,45 @@
       title: "Sophie’s bedroom",
       bg: "bg-bedroom",
       bgAlt: "Sophie’s bedroom with an open wardrobe, wall hooks and a bed with a purple quilt.",
-      intro: "Help me tidy my bedroom so there’s space for all my Physie things! Straighten my picture and stand up my lamp too.",
+      intro: "Help me tidy my bedroom so there’s space for all my Physie things! Straighten my Physie photo, pop my lamp on the bedside table, then help me make my bed.",
       containers: [
         { id: "wardrobe", name: "the wardrobe", x: 0.09, y: 0.12, w: 0.22, h: 0.36 },
+        { id: "shoes", name: "the bottom of the wardrobe", x: 0.1, y: 0.49, w: 0.2, h: 0.075 },
         { id: "shelf", name: "the wall shelf", x: 0.4, y: 0.03, w: 0.29, h: 0.14 },
-        { id: "hooks", name: "the wall hooks", x: 0.4, y: 0.17, w: 0.29, h: 0.18 },
-        { id: "rail", name: "the towel rail", art: "towelRail", x: 0.735, y: 0.19, w: 0.2, h: 0.13, artTop: true },
+        { id: "hooks", name: "the wall hooks", x: 0.4, y: 0.17, w: 0.29, h: 0.13 },
+        { id: "rail", name: "the towel rail", art: "towelRail", x: 0.44, y: 0.315, w: 0.2, h: 0.13, artTop: true },
         { id: "hairbox", name: "the hair box", art: "hairBox", x: 0.135, y: 0.405, w: 0.13 },
-        { id: "laundry", name: "the laundry basket", art: "laundry", x: 0.83, y: 0.76, w: 0.14 }
+        { id: "table", name: "the bedside table", art: "bedside", x: 0.595, y: 0.49, w: 0.1 },
+        { id: "footbed", name: "the end of the bed", x: 0.7, y: 0.6, w: 0.19, h: 0.17 },
+        { id: "toys", name: "the toy box", art: "toyBox", x: 0.385, y: 0.835, w: 0.165 },
+        { id: "laundry", name: "the laundry basket", art: "laundry", x: 0.87, y: 0.8, w: 0.12 }
       ],
       overlay: { art: "messyBed", x: 0.685, y: 0.395, w: 0.34, name: "messy bed" },
       items: [
-        { id: "leo-purple", name: "purple leotard", art: "leoPurple", cx: 0.46, cy: 0.8, w: 0.085, r: -64, to: "wardrobe", home: { cx: 0.14, cy: 0.272, w: 0.075, r: 0 } },
-        { id: "leo-sparkle", name: "sparkly competition leotard", art: "leoSparkle", cx: 0.8, cy: 0.56, w: 0.085, r: 24, to: "wardrobe", home: { cx: 0.2, cy: 0.272, w: 0.075, r: 0 } },
-        { id: "jacket", name: "warm-up jacket", art: "jacket", cx: 0.16, cy: 0.72, w: 0.11, r: 14, to: "wardrobe", home: { cx: 0.262, cy: 0.268, w: 0.085, r: 0 } },
-        { id: "dance-bag", name: "Physie bag", art: "danceBag", cx: 0.32, cy: 0.88, w: 0.14, r: -8, to: "hooks", home: { cx: 0.467, cy: 0.262, w: 0.1, r: 0 } },
-        { id: "rosette", name: "first-place ribbon", art: "rosette", cx: 0.52, cy: 0.66, w: 0.06, r: 60, to: "hooks", home: { cx: 0.54, cy: 0.27, w: 0.05, r: 0 } },
-        { id: "medal", name: "medal", art: "medal", cx: 0.93, cy: 0.66, w: 0.05, r: -40, to: "hooks", home: { cx: 0.614, cy: 0.27, w: 0.045, r: 0 } },
-        { id: "bottle", name: "drink bottle", art: "bottle", cx: 0.7, cy: 0.9, w: 0.04, r: 80, to: "shelf", home: { cx: 0.445, cy: 0.12, w: 0.034, r: 0 } },
-        { id: "book-1", name: "blue book", art: "bookBlue", cx: 0.66, cy: 0.76, w: 0.075, r: -20, to: "shelf", home: { cx: 0.6, cy: 0.128, w: 0.058, r: 0 } },
-        { id: "book-2", name: "pink book", art: "bookPink", cx: 0.08, cy: 0.9, w: 0.075, r: 30, to: "shelf", home: { cx: 0.648, cy: 0.128, w: 0.058, r: 0 } },
-        { id: "bow-purple", name: "purple bow", art: "bowPurple", cx: 0.38, cy: 0.68, w: 0.08, r: -14, to: "hairbox" },
-        { id: "bow-pink", name: "pink bow", art: "bowPink", cx: 0.62, cy: 0.95, w: 0.08, r: 18, to: "hairbox" },
-        { id: "scrunchie", name: "blue scrunchie", art: "scrunchieBlue", cx: 0.24, cy: 0.62, w: 0.06, r: 0, to: "hairbox" },
-        { id: "hair-ties", name: "hair ties", art: "hairTies", cx: 0.57, cy: 0.84, w: 0.07, r: 12, to: "hairbox" },
-        { id: "socks", name: "socks", art: "socks", cx: 0.47, cy: 0.94, w: 0.075, r: -18, to: "laundry" },
-        { id: "towel", name: "towel on the floor", art: "towel", cx: 0.3, cy: 0.75, w: 0.09, r: 6, to: "rail", home: { cx: 0.835, cy: 0.262, w: 0.085, r: 0 }, homeArt: "towelHung", done: "Towel hung up nice and neat!" },
-        { id: "picture", name: "crooked picture", art: "picture", cx: 0.545, cy: 0.43, w: 0.1, r: 17, tap: true, home: { cx: 0.545, cy: 0.43, r: 0 }, tapHint: "Tap the crooked picture to make it straight!", done: "Straight as a Physie arm line!" },
-        { id: "lamp", name: "knocked-over lamp", art: "lamp", cx: 0.69, cy: 0.645, w: 0.065, r: 84, tap: true, home: { cx: 0.675, cy: 0.525, r: 0 }, tapHint: "Tap the lamp to stand it back up!", done: "The lamp is standing up again!" }
+        { id: "leo-purple", name: "purple leotard", art: "leoPurple", cx: 0.66, cy: 0.745, w: 0.085, r: -64, to: "wardrobe", home: { cx: 0.14, cy: 0.272, w: 0.075, r: 0 } },
+        { id: "top-leggings", name: "top and leggings", art: "topLeggings", cx: 0.76, cy: 0.52, w: 0.08, r: 20, to: "wardrobe", home: { cx: 0.2, cy: 0.278, w: 0.07, r: 0 } },
+        { id: "jacket", name: "team jacket", art: "jacket", cx: 0.12, cy: 0.755, w: 0.11, r: 14, to: "wardrobe", home: { cx: 0.262, cy: 0.268, w: 0.085, r: 0 } },
+        { id: "dance-bag", name: "Physie bag", art: "bookBag", cx: 0.23, cy: 0.89, w: 0.14, r: -6, to: "footbed", home: { cx: 0.785, cy: 0.73, w: 0.15, r: 0 }, done: "My Physie bag is resting at the end of my bed. It’s too heavy for a hook!" },
+        { id: "rosette", name: "first-place ribbon", art: "rosette", cx: 0.27, cy: 0.71, w: 0.06, r: 60, to: "hooks", home: { cx: 0.5, cy: 0.27, w: 0.05, r: 0 } },
+        { id: "medal", name: "medal", art: "medal", cx: 0.94, cy: 0.665, w: 0.05, r: -20, to: "hooks", home: { cx: 0.575, cy: 0.27, w: 0.045, r: 0 } },
+        { id: "bottle", name: "drink bottle", art: "bottle", cx: 0.78, cy: 0.67, w: 0.04, r: 80, to: "shelf", home: { cx: 0.43, cy: 0.12, w: 0.034, r: 0 } },
+        { id: "book-1", name: "blue book", art: "bookBlue", cx: 0.48, cy: 0.75, w: 0.075, r: -20, to: "shelf", home: { cx: 0.49, cy: 0.132, w: 0.045, r: 0 } },
+        { id: "book-2", name: "pink book", art: "bookPink", cx: 0.08, cy: 0.875, w: 0.075, r: 20, to: "shelf", home: { cx: 0.54, cy: 0.132, w: 0.045, r: 0 } },
+        { id: "book-3", name: "green book", art: "bookGreen", cx: 0.835, cy: 0.44, w: 0.075, r: -30, to: "shelf", home: { cx: 0.59, cy: 0.132, w: 0.045, r: 0 } },
+        { id: "book-4", name: "purple book", art: "bookPurple", cx: 0.855, cy: 0.575, w: 0.075, r: 16, to: "shelf", home: { cx: 0.64, cy: 0.132, w: 0.045, r: 0 } },
+        { id: "bow-purple", name: "purple bow", art: "bowPurple", cx: 0.445, cy: 0.63, w: 0.08, r: -14, to: "hairbox" },
+        { id: "bow-pink", name: "pink bow", art: "bowPink", cx: 0.79, cy: 0.81, w: 0.08, r: 18, to: "hairbox" },
+        { id: "scrunchie", name: "blue scrunchie", art: "scrunchieBlue", cx: 0.22, cy: 0.6, w: 0.06, r: 0, to: "hairbox" },
+        { id: "hair-ties", name: "hair ties", art: "hairTies", cx: 0.59, cy: 0.845, w: 0.07, r: 12, to: "hairbox" },
+        { id: "socks", name: "socks", art: "socks", cx: 0.665, cy: 0.94, w: 0.075, r: -18, to: "laundry" },
+        { id: "towel", name: "towel on the floor", art: "towelTerry", cx: 0.075, cy: 0.62, w: 0.095, r: 6, to: "rail", home: { cx: 0.54, cy: 0.405, w: 0.085, r: 0 }, homeArt: "towelHung2", done: "Towel hung up nice and neat!" },
+        { id: "shoe-r", name: "shoe", art: "shoe", cx: 0.33, cy: 0.6, w: 0.065, r: -8, to: "shoes", home: { cx: 0.235, cy: 0.538, w: 0.065, r: 0 } },
+        { id: "shoe-l", name: "other shoe", art: "shoeL", cx: 0.94, cy: 0.95, w: 0.065, r: 0, to: "shoes", home: { cx: 0.165, cy: 0.538, w: 0.065, r: 0 } },
+        { id: "dino", name: "dinosaur toy", art: "dino", cx: 0.76, cy: 0.9, w: 0.085, r: -6, to: "toys" },
+        { id: "doll", name: "doll", art: "doll", cx: 0.37, cy: 0.745, w: 0.055, r: -10, to: "toys" },
+        { id: "teddy", name: "teddy bear", art: "teddyBear", cx: 0.944, cy: 0.5, w: 0.07, r: 8, to: "toys" },
+        { id: "picture", name: "crooked Physie photo", art: "physiePhoto", cx: 0.84, cy: 0.25, w: 0.1, r: 17, tap: true, home: { cx: 0.84, cy: 0.25, r: 0 }, tapHint: "Tap the crooked Physie photo above my bed to make it straight!", done: "Straight as a Physie line-up!" },
+        { id: "lamp", name: "knocked-over lamp", art: "lamp", cx: 0.6, cy: 0.615, w: 0.065, r: 84, to: "table", home: { cx: 0.645, cy: 0.424, w: 0.065, r: 0 }, done: "My lamp is standing up on my bedside table again!" }
       ],
       finish: [
         {
@@ -140,29 +156,32 @@
       title: "Pack the Physie bag",
       bg: "bg-hall",
       bgAlt: "A hallway with a wooden bench, a round mirror and the front door.",
-      intro: "Help me pack my Physie bag! Toys stay home in the toy box.",
+      intro: "Help me pack my Physie bag for class! Toys stay home in the toy box.",
       containers: [
-        { id: "bag", name: "the Physie bag", art: "bagOpen", x: 0.08, y: 0.37, w: 0.36 },
+        { id: "bag", name: "Sophie’s Physie bag", art: "bookBagOpen", x: 0.06, y: 0.32, w: 0.4 },
         { id: "toys", name: "the toy box", art: "toyBox", x: 0.75, y: 0.69, w: 0.2 }
       ],
       items: [
-        { id: "leo", name: "purple leotard", art: "leoPurple", cx: 0.58, cy: 0.46, w: 0.085, r: 18, to: "bag" },
-        { id: "bow", name: "purple bow", art: "bowPurple", cx: 0.68, cy: 0.535, w: 0.08, r: -12, to: "bag" },
-        { id: "scrunchie", name: "pink scrunchie", art: "scrunchiePink", cx: 0.2, cy: 0.76, w: 0.06, r: 0, to: "bag" },
-        { id: "brush", name: "hairbrush", art: "hairbrush", cx: 0.36, cy: 0.8, w: 0.045, r: 64, to: "bag" },
-        { id: "bottle", name: "drink bottle", art: "bottle", cx: 0.5, cy: 0.86, w: 0.04, r: -76, to: "bag" },
-        { id: "snack", name: "snack box", art: "snackBox", cx: 0.62, cy: 0.76, w: 0.085, r: 8, to: "bag" },
-        { id: "towel", name: "towel", art: "towel", cx: 0.08, cy: 0.9, w: 0.09, r: -10, to: "bag" },
-        { id: "hair-ties", name: "hair ties", art: "hairTies", cx: 0.66, cy: 0.92, w: 0.07, r: 10, to: "bag" },
-        { id: "teddy", name: "teddy bear", art: "teddy", cx: 0.47, cy: 0.5, w: 0.075, r: -6, to: "toys" },
-        { id: "slime", name: "slime jar", art: "slime", cx: 0.26, cy: 0.9, w: 0.05, r: 16, to: "toys" },
-        { id: "ball", name: "ball", art: "ball", cx: 0.8, cy: 0.6, w: 0.06, r: 0, to: "toys" },
-        { id: "squishy", name: "kitty squishy", art: "squishyCat", cx: 0.4, cy: 0.66, w: 0.07, r: 12, to: "toys" }
+        { id: "leo", name: "purple leotard", art: "leoPurple", cx: 0.64, cy: 0.45, w: 0.085, r: 18, to: "bag" },
+        { id: "bow", name: "purple bow", art: "bowPurple", cx: 0.74, cy: 0.535, w: 0.08, r: -12, to: "bag" },
+        { id: "leggings", name: "leggings", art: "leggings", cx: 0.25, cy: 0.86, w: 0.06, r: -20, to: "bag" },
+        { id: "jacket", name: "team jacket", art: "jacket", cx: 0.55, cy: 0.86, w: 0.1, r: 10, to: "bag" },
+        { id: "hairspray", name: "hairspray", art: "hairspray", cx: 0.27, cy: 0.72, w: 0.035, r: 70, to: "bag" },
+        { id: "scrunchie", name: "pink scrunchie", art: "scrunchiePink", cx: 0.12, cy: 0.72, w: 0.06, r: 0, to: "bag" },
+        { id: "brush", name: "hairbrush", art: "hairbrush", cx: 0.1, cy: 0.85, w: 0.045, r: 64, to: "bag" },
+        { id: "bottle", name: "drink bottle", art: "bottle", cx: 0.4, cy: 0.86, w: 0.04, r: -76, to: "bag" },
+        { id: "snack", name: "snack box", art: "snackBox", cx: 0.56, cy: 0.74, w: 0.085, r: 8, to: "bag" },
+        { id: "towel", name: "towel", art: "towelTerry", cx: 0.46, cy: 0.95, w: 0.09, r: -6, to: "bag" },
+        { id: "hair-ties", name: "hair ties", art: "hairTies", cx: 0.67, cy: 0.87, w: 0.07, r: 10, to: "bag" },
+        { id: "teddy", name: "teddy bear", art: "teddy", cx: 0.52, cy: 0.5, w: 0.075, r: -6, to: "toys" },
+        { id: "slime", name: "slime jar", art: "slime", cx: 0.3, cy: 0.95, w: 0.05, r: 16, to: "toys" },
+        { id: "ball", name: "ball", art: "ball", cx: 0.86, cy: 0.6, w: 0.06, r: 0, to: "toys" },
+        { id: "squishy", name: "smiley squishy", art: "sqBlob", cx: 0.42, cy: 0.7, w: 0.065, r: 12, to: "toys" }
       ],
       finish: {
         type: "zip",
         prompt: "All packed! Now zip up my bag.",
-        track: { x1: 0.12, x2: 0.4, y: 0.4 }
+        track: { x1: 0.15, x2: 0.37, y: 0.42 }
       },
       reward: { art: "starBadge", cx: 0.6, cy: 0.3, w: 0.13, r: 0, name: "Ready star" },
       done: "My Physie bag is packed and ready to go. Thank you!"
@@ -192,6 +211,7 @@
 
   var level = null, items = [], containers = {}, phase = "tidy", tidied = 0, selected = null;
   var smudges = [], tool = null, zip = null, finishBusy = false, stepIndex = 0, overlayEl = null;
+  var nudgeEl = null, nudgeT = 0, nudgeHideT = 0, NUDGE_IDLE = 3500, NUDGE_SHOW = 2600;
 
   function rm() { return FX ? FX.reducedMotion() : !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
 
@@ -273,6 +293,7 @@
   /* ---------- build a level ---------- */
   function startLevel(id) {
     level = LEVELS.filter(function (l) { return l.id === id; })[0] || LEVELS[0];
+    stopNudge(); nudgeEl = null;
     phase = "tidy"; tidied = 0; selected = null; smudges = []; tool = null; zip = null; finishBusy = false; stepIndex = 0;
     resetTimer();
     layer.innerHTML = "";
@@ -671,6 +692,7 @@
 
   stage.addEventListener("pointerdown", function (e) {
     if (phase === "tidy") { tidyDown(e); return; }
+    if (phase === "zip") armNudge();
     if (phase === "scrub" && tool) {
       e.preventDefault();
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
@@ -717,6 +739,35 @@
     layer.appendChild(tab);
     tab.addEventListener("click", function (e) { if (isKeyClick(e)) zipTo(zip.x + (tr.x2 - tr.x1) * 0.34); });
     zip = { tab: tab, trackEl: track, fill: fill, x: tr.x1, f: f, active: false };
+    tab.addEventListener("keydown", armNudge);
+    nudgeEl = document.createElement("div");
+    nudgeEl.className = "tidy-nudge";
+    nudgeEl.setAttribute("aria-hidden", "true");
+    nudgeEl.innerHTML = '<span class="tidy-nudge-who">Sophie</span>' + (f.nudge || "Don’t forget to zip my bag!");
+    layer.appendChild(nudgeEl);
+    armNudge();
+  }
+
+  /* friendly "zip it!" reminder while packed but idle */
+  function stopNudge() {
+    window.clearTimeout(nudgeT); window.clearTimeout(nudgeHideT);
+    if (nudgeEl) nudgeEl.classList.remove("is-on");
+  }
+  function armNudge() {
+    stopNudge();
+    if (phase !== "zip" || finishBusy || !nudgeEl) return;
+    nudgeT = window.setTimeout(showNudge, NUDGE_IDLE);
+  }
+  function showNudge() {
+    if (phase !== "zip" || finishBusy || !nudgeEl) return;
+    nudgeEl.classList.add("is-on");
+    if (FX && !rm()) FX.popEl(nudgeEl);
+    say("Sophie says: " + nudgeEl.textContent.replace(/^Sophie/, ""));
+    flash(zip.tab);
+    nudgeHideT = window.setTimeout(function () {
+      if (nudgeEl) nudgeEl.classList.remove("is-on");
+      nudgeT = window.setTimeout(showNudge, NUDGE_IDLE);
+    }, NUDGE_SHOW);
   }
   function zipTo(x) {
     var tr = zip.f.track;
@@ -728,11 +779,13 @@
     var p = (x - tr.x1) / (tr.x2 - tr.x1);
     zip.fill.style.width = (p * 100) + "%";
     setMeter(p, "Zipped");
+    if (p > 0) armNudge();
     if (p >= 0.97 && !finishBusy) {
       finishBusy = true;
+      stopNudge(); if (nudgeEl) { nudgeEl.remove(); nudgeEl = null; }
       zip.tab.remove(); zip.trackEl.remove();
       var bag = containers.bag;
-      bag.el.innerHTML = ART.svg(ART.sprites.bagZipped);
+      bag.el.innerHTML = ART.svg(ART.sprites.bookBag);
       if (FX) { FX.popEl(bag.el); FX.sparkle(bag.el); }
       window.setTimeout(finishLevel, rm() ? 50 : 300);
     }

@@ -52,6 +52,47 @@
     return [64, 64, g(bumps + '<circle cx="32" cy="32" r="9" fill="#fff6f8"/>')];
   }
 
+
+  function face(cx, cy, k) {
+    k = k || 1;
+    return '<circle cx="' + (cx - 8 * k) + '" cy="' + cy + '" r="' + (2.8 * k) + '" fill="' + O + '" stroke="none"/>' +
+      '<circle cx="' + (cx + 8 * k) + '" cy="' + cy + '" r="' + (2.8 * k) + '" fill="' + O + '" stroke="none"/>' +
+      '<circle cx="' + (cx - 7.2 * k) + '" cy="' + (cy - 1) + '" r="' + (0.9 * k) + '" fill="#fff" stroke="none"/><circle cx="' + (cx + 8.8 * k) + '" cy="' + (cy - 1) + '" r="' + (0.9 * k) + '" fill="#fff" stroke="none"/>' +
+      '<path d="M' + (cx - 3 * k) + ' ' + (cy + 4 * k) + ' q' + (3 * k) + ' ' + (3 * k) + ' ' + (6 * k) + ' 0" stroke-width="2"/>' +
+      '<ellipse cx="' + (cx - 14 * k) + '" cy="' + (cy + 5 * k) + '" rx="' + (4 * k) + '" ry="' + (2.4 * k) + '" fill="#ff8fb8" fill-opacity=".8" stroke="none"/>' +
+      '<ellipse cx="' + (cx + 14 * k) + '" cy="' + (cy + 5 * k) + '" rx="' + (4 * k) + '" ry="' + (2.4 * k) + '" fill="#ff8fb8" fill-opacity=".8" stroke="none"/>';
+  }
+  function gloss(x, y, rx, ry) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="#ffffff" fill-opacity=".75" stroke="none" transform="rotate(-25 ' + x + " " + y + ')"/>'; }
+  function radial(id, c1, c2) { return '<radialGradient id="' + id + '" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></radialGradient>'; }
+  function squishy(inner, vb, defs) {
+    return [vb[0], vb[1], '<defs>' + defs + '</defs><ellipse cx="' + vb[0] / 2 + '" cy="' + (vb[1] - 4) + '" rx="' + vb[0] * 0.36 + '" ry="4" fill="#4a2c5e" fill-opacity=".15"/>' +
+      '<g fill="none" stroke="#8a5a7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' + inner + "</g>"];
+  }
+  function girl(x, suit, hair) {
+    return '<g stroke-width="1.6"><circle cx="' + x + '" cy="34" r="6" fill="#fbe0c8"/><path d="M' + (x - 6) + ' 32 q6 -10 12 0" fill="' + hair + '"/>' +
+      '<path d="M' + (x - 6) + ' 42 h12 l1 16 h-14 z" fill="' + suit + '"/><path d="M' + (x - 4) + ' 58 l-3 14 M' + (x + 4) + ' 58 l3 14" stroke="' + suit + '" stroke-width="4"/>' +
+      '<path d="M' + (x - 6) + ' 44 l-8 -10 M' + (x + 6) + ' 44 l8 -10" stroke="#fbe0c8" stroke-width="3"/></g>';
+  }
+  function bag(open) {
+    var top = open
+      ? '<path d="M52 62 Q120 46 188 62 Q120 78 52 62 Z" fill="#3a1578"/><path d="M66 63 Q120 54 174 63" stroke="#c9a0ff" stroke-width="2"/>'
+      : '<path d="M52 62 Q120 54 188 62" stroke-width="3"/><path d="M60 64 l3 -5 M74 62 l3 -5 M88 61 l3 -5 M102 60 l3 -5 M138 60 l3 -5 M152 61 l3 -5 M166 62 l3 -5 M178 64 l3 -5" stroke-width="1.6"/>' +
+        '<rect x="110" y="55" width="9" height="15" rx="3" fill="#b07cf0"/><rect x="121" y="55" width="9" height="15" rx="3" fill="#b07cf0"/>';
+    var pom = "";
+    for (var i = 0; i < 10; i++) { var an = i / 10 * Math.PI * 2; pom += '<circle cx="' + (212 + Math.cos(an) * 8).toFixed(1) + '" cy="' + (104 + Math.sin(an) * 8).toFixed(1) + '" r="4.6" fill="#ff8fc0" stroke-width="1.5"/>'; }
+    return [240, 150, g(
+      '<path d="M92 62 Q92 14 120 14 Q148 14 148 62" stroke-width="13"/><path d="M92 62 Q92 14 120 14 Q148 14 148 62" stroke="#ffffff" stroke-width="7"/>' +
+      '<path d="M44 58 L196 58 A26 42 0 0 1 196 142 L44 142 A26 42 0 0 1 44 58 Z" fill="#a77ee8"/>' +
+      '<path d="M44 58 A26 42 0 0 0 44 142 L58 142 A26 42 0 0 1 58 58 Z" fill="#7b4fc9"/>' +
+      '<path d="M196 58 A26 42 0 0 1 196 142 L182 142 A26 42 0 0 0 182 58 Z" fill="#7b4fc9"/>' +
+      '<path d="M78 58 Q70 100 78 142 M88 58 Q80 100 88 142 M152 58 Q160 100 152 142 M162 58 Q170 100 162 142" stroke="#ffffff" stroke-width="4.5"/>' + top +
+      '<path d="M108 76 l4 9 8 -11 8 11 4 -9 -3 16 h-18 z" fill="#ffd36b" stroke-width="2.2"/><circle cx="108" cy="75" r="2.4" fill="#ffd36b" stroke-width="1.5"/><circle cx="120" cy="72" r="2.4" fill="#ffd36b" stroke-width="1.5"/><circle cx="132" cy="75" r="2.4" fill="#ffd36b" stroke-width="1.5"/>' +
+      '<text x="120" y="113" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#ffffff" stroke="' + O + '" stroke-width="1.2" paint-order="stroke">SOPHIE</text>' +
+      '<path d="M120 122 c-5 -6 -12 -2 -10 4 c1 4 5 6 10 10 c5 -4 9 -6 10 -10 c2 -6 -5 -10 -10 -4 z" fill="#ff7fb3" stroke-width="2"/>' +
+      '<path d="M196 64 Q208 78 211 94" stroke-width="2" stroke-dasharray="3 3"/>' + pom + '<circle cx="212" cy="104" r="6" fill="#ffb3d1" stroke="none"/>')];
+  }
+
+
   var A = {
     /* ---------- desk items ---------- */
     pencilRed: pencil("#ff5d7a", "#ff8fa3"),
@@ -93,6 +134,8 @@
       '<circle cx="23" cy="34" r="3" fill="' + O + '" stroke="none"/><circle cx="43" cy="34" r="3" fill="' + O + '" stroke="none"/>' +
       '<path d="M29 41 q4 4 8 0" stroke-width="2.2"/><ellipse cx="16" cy="42" rx="4" ry="2.4" fill="#ff8fb8" stroke="none"/><ellipse cx="50" cy="42" rx="4" ry="2.4" fill="#ff8fb8" stroke="none"/>')],
     bookBlue: book("#5aa9ff", "#fff6c8"),
+    bookGreen: book("#7ed37a", "#ffffff"),
+    bookPurple: book("#b07cf0", "#ffe27a"),
     bookPink: book("#ff7fb3", "#ffffff", '<path d="M36 64 c-6 -6 -14 -2 -12 4 c1 4 7 8 12 12 c5 -4 11 -8 12 -12 c2 -6 -6 -10 -12 -4 z" fill="#fff6c8" stroke-width="2.4" transform="translate(-4 -12)"/>'),
 
     /* ---------- desk containers ---------- */
@@ -251,8 +294,68 @@
       '<path d="M8 186 Q-4 210 20 216 Q40 220 60 202" fill="#9566de"/>' +
       '<path d="M168 20 Q200 6 238 22 Q262 34 252 54 Q220 66 186 56 Q160 46 168 20 Z" fill="#ffffff" transform="rotate(-14 210 38)"/>' +
       '<path d="M190 34 q20 4 40 0" stroke-opacity=".4" stroke-width="2.4" transform="rotate(-14 210 38)"/>')],
-    hand: [64, 72, g('<path d="M18 40 V14 a5 5 0 0 1 10 0 V34 V8 a5 5 0 0 1 10 0 V34 V12 a5 5 0 0 1 10 0 V36 V22 a5 5 0 0 1 10 0 V48 Q58 68 36 68 Q20 68 12 56 L4 42 a5 5 0 0 1 9 -5 Z" fill="#f6d2b8"/>')]
+    hand: [64, 72, g('<path d="M18 40 V14 a5 5 0 0 1 10 0 V34 V8 a5 5 0 0 1 10 0 V34 V12 a5 5 0 0 1 10 0 V36 V22 a5 5 0 0 1 10 0 V48 Q58 68 36 68 Q20 68 12 56 L4 42 a5 5 0 0 1 9 -5 Z" fill="#f6d2b8"/>')],
+
+    /* ---------- round 3 ---------- */
+    bookBag: bag(false), bookBagOpen: bag(true),
+    squishyBox: [150, 84, g('<rect x="6" y="20" width="138" height="60" rx="10" fill="#ffd0e4"/>' +
+      '<rect x="2" y="10" width="146" height="18" rx="8" fill="#ff9fc8"/>' +
+      '<rect x="16" y="36" width="118" height="30" rx="10" fill="#ffffff"/>' +
+      '<text x="75" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#e00858" stroke="none">SQUISHIES</text>' +
+      '<circle cx="14" cy="50" r="4" fill="#ffe27a" stroke-width="1.6"/><circle cx="136" cy="50" r="4" fill="#9ee6d8" stroke-width="1.6"/>')],
+    sqButter: squishy('<path d="M10 30 L30 14 L86 14 L66 30 Z" fill="url(#gid-t)"/><path d="M66 30 L86 14 L86 56 L66 72 Z" fill="#f2c23a"/><rect x="10" y="30" width="56" height="42" rx="4" fill="url(#gid-b)"/>' +
+      '<rect x="15" y="34" width="46" height="13" rx="3" fill="#ffffff" stroke-width="1.6"/><text x="38" y="44.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9.5" fill="#3a6ad6" stroke="none">BUTTER</text>' +
+      face(38, 60, 1) + '<path d="M14 66 v-12" stroke="#ffffff" stroke-opacity=".75" stroke-width="2.4"/>',
+      [96, 80], '<linearGradient id="gid-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#ffd84d"/></linearGradient><linearGradient id="gid-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff9d6"/><stop offset="1" stop-color="#ffe680"/></linearGradient>'),
+    sqBlob: squishy('<path d="M10 60 Q6 20 40 12 Q74 20 70 60 Q68 70 40 70 Q12 70 10 60 Z" fill="url(#gid-r)"/>' + face(40, 46, 1.15) + gloss(26, 26, 9, 6),
+      [80, 76], radial("gid-r", "#f1d6ff", "#b98cf2")),
+    sqBerry: squishy('<path d="M40 22 C14 16 4 34 10 50 C16 64 32 72 40 72 C48 72 64 64 70 50 C76 34 66 16 40 22 Z" fill="url(#gid-r)"/>' +
+      '<path d="M24 20 L32 8 L40 16 L48 8 L56 20 Q40 28 24 20 Z" fill="#7ed37a"/>' +
+      '<g stroke="none" fill="#fff3a8"><ellipse cx="22" cy="40" rx="1.8" ry="2.6"/><ellipse cx="58" cy="40" rx="1.8" ry="2.6"/><ellipse cx="26" cy="58" rx="1.8" ry="2.6"/><ellipse cx="54" cy="58" rx="1.8" ry="2.6"/><ellipse cx="40" cy="64" rx="1.8" ry="2.6"/></g>' +
+      face(40, 46, 1) + gloss(26, 32, 7, 5), [80, 76], radial("gid-r", "#ffb3bf", "#ff4d6d")),
+    sqBun: squishy('<path d="M8 56 Q8 26 40 22 Q72 26 72 56 Q72 68 40 68 Q8 68 8 56 Z" fill="url(#gid-r)"/>' +
+      '<path d="M40 22 q-6 8 -14 10 M40 22 q6 8 14 10 M40 22 v10" stroke-width="2" stroke-opacity=".5"/>' + face(40, 50, 1) + gloss(24, 36, 7, 5),
+      [80, 72], radial("gid-r", "#fffaf0", "#f3d9b8")),
+    shoe: [92, 52, g('<path d="M6 40 Q4 18 22 14 Q34 12 40 22 Q52 28 74 30 Q88 32 88 42 L88 46 L6 46 Z" fill="#ffffff"/>' +
+      '<path d="M6 40 h82 v6 h-82 z" fill="#ff9fc8"/><path d="M22 14 Q30 26 40 22" fill="#b07cf0"/><path d="M44 26 l4 -6 M52 28 l4 -6 M60 29 l4 -6" stroke="#b07cf0" stroke-width="2.6"/>' +
+      '<path d="M66 34 q8 0 14 4" stroke="#ff7fb3" stroke-width="2.4"/>')],
+    hairspray: [36, 104, g('<rect x="10" y="4" width="16" height="16" rx="4" fill="#ff7fb3"/><rect x="14" y="0" width="8" height="6" rx="2" fill="#d9d4e6"/>' +
+      '<rect x="5" y="18" width="26" height="82" rx="8" fill="#c9b4ff"/><rect x="5" y="40" width="26" height="38" fill="#ffffff"/>' +
+      '<text x="18" y="56" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="8" fill="#5b27b8" stroke="none">HAIR</text><text x="18" y="68" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="7" fill="#5b27b8" stroke="none">SPRAY</text>')],
+    leggings: [70, 104, g('<path d="M10 6 H60 L64 98 H44 L36 34 L28 98 H8 Z" fill="#9b6bff"/><path d="M10 6 H60 V16 H10 Z" fill="#7b4fd6"/><path d="M20 40 l4 50 M50 40 l-4 50" stroke-opacity=".3" stroke-width="2"/>')],
+    topLeggings: [76, 112, g('<g class="hanger"><path d="M38 12 v-5 a5 5 0 1 1 5 -5" /><path d="M10 22 L38 10 L66 22 Z" fill="#e8dcc6"/></g>' +
+      '<path d="M22 18 Q38 28 54 18 L58 26 Q58 40 56 46 L20 46 Q18 40 18 26 Z" fill="#c9a0ff"/>' +
+      '<path d="M20 52 H56 L60 108 H44 L38 70 L32 108 H16 Z" fill="#9b6bff"/><path d="M20 52 H56 V58 H20 Z" fill="#7b4fd6"/>')],
+    bedside: [104, 92, g('<rect x="6" y="8" width="92" height="12" rx="4" fill="#fff8ee"/><rect x="12" y="20" width="80" height="54" rx="4" fill="#f4e6d8"/>' +
+      '<rect x="20" y="28" width="64" height="20" rx="3" fill="#fff8ee"/><circle cx="52" cy="38" r="3" fill="#ffd36b"/>' +
+      '<path d="M18 74 v14 M86 74 v14" stroke-width="5"/>')],
+    physiePhoto: [112, 88, g('<path d="M40 12 L56 2 L72 12" stroke-width="2.4"/><rect x="4" y="12" width="104" height="72" rx="6" fill="#ff9fc8"/><rect x="12" y="20" width="88" height="56" rx="3" fill="#fff0f6"/>' +
+      girl(30, "#5aa9ff", "#f2d06b") + girl(56, "#9b6bff", "#a0522d") + girl(82, "#ff7fb3", "#7a4a2a") +
+      '<path d="M14 72 h84" stroke="#e8c7d8" stroke-width="2"/>')],
+    towelTerry: [96, 64, g('<path d="M6 16 Q26 4 48 12 Q70 2 90 12 L90 50 Q70 60 48 52 Q26 62 6 52 Z" fill="#7fd6e0"/>' +
+      '<path d="M6 16 Q26 4 48 12 Q70 2 90 12 L90 20 Q70 10 48 20 Q26 12 6 24 Z" fill="#ffffff"/>' +
+      '<path d="M6 44 Q26 54 48 46 Q70 54 90 42 L90 50 Q70 60 48 52 Q26 62 6 52 Z" fill="#ffffff"/>' +
+      '<path d="M6 30 Q26 38 48 30 Q70 36 90 28" stroke="#ff7fb3" stroke-width="3.5"/>' +
+      '<g stroke="#4fb3c0" stroke-width="1.6" stroke-opacity=".9"><path d="M16 34 q2 -3 4 0 M28 36 q2 -3 4 0 M40 34 q2 -3 4 0 M56 34 q2 -3 4 0 M68 32 q2 -3 4 0 M80 31 q2 -3 4 0 M20 42 q2 -3 4 0 M34 42 q2 -3 4 0 M50 41 q2 -3 4 0 M64 40 q2 -3 4 0 M76 39 q2 -3 4 0"/></g>')],
+    towelHung2: [88, 96, g('<path d="M8 6 L80 6 L78 88 Q44 94 10 88 Z" fill="#7fd6e0"/><path d="M8 6 L80 6 L80 18 L8 18 Z" fill="#5fc6d2"/>' +
+      '<path d="M10 64 Q44 70 78 64 L78 76 Q44 82 10 76 Z" fill="#ffffff"/><path d="M10 50 Q44 56 78 50" stroke="#ff7fb3" stroke-width="3.5"/>' +
+      '<g stroke="#4fb3c0" stroke-width="1.6"><path d="M18 30 q2 -3 4 0 M34 32 q2 -3 4 0 M50 30 q2 -3 4 0 M64 32 q2 -3 4 0 M24 42 q2 -3 4 0 M42 42 q2 -3 4 0 M58 42 q2 -3 4 0"/></g>')],
+    dino: [92, 76, g('<path d="M14 58 Q8 34 30 30 Q38 10 56 12 Q72 14 72 30 Q86 32 86 46 Q90 66 70 68 L22 68 Q12 66 14 58 Z" fill="#8edb7a"/>' +
+      '<path d="M16 40 l2 -10 6 6 3 -10 6 6 4 -10 5 9" fill="#ffd36b" stroke-width="2.2"/>' +
+      '<path d="M86 50 q8 4 4 12" fill="#8edb7a"/><ellipse cx="44" cy="54" rx="14" ry="9" fill="#d9f5c9" stroke-width="2"/>' +
+      '<circle cx="62" cy="26" r="3" fill="' + O + '" stroke="none"/><path d="M58 34 q4 3 8 0" stroke-width="2.2"/><ellipse cx="68" cy="32" rx="3.4" ry="2" fill="#ff9fb8" stroke="none"/>' +
+      '<path d="M26 68 v6 M44 68 v6 M62 68 v6" stroke-width="5"/>')],
+    doll: [60, 104, g('<path d="M10 40 Q6 8 30 6 Q54 8 50 40 Q52 58 44 62 L16 62 Q8 58 10 40 Z" fill="#f2b04e"/>' +
+      '<circle cx="30" cy="30" r="15" fill="#fbe0c8"/><circle cx="25" cy="29" r="2.2" fill="' + O + '" stroke="none"/><circle cx="35" cy="29" r="2.2" fill="' + O + '" stroke="none"/><path d="M26 36 q4 3 8 0" stroke-width="2"/>' +
+      '<path d="M16 18 Q30 10 44 18" fill="#f2b04e"/><path d="M18 48 L42 48 L52 92 L8 92 Z" fill="#ff7fb3"/><path d="M14 72 h32" stroke="#ffffff" stroke-width="3"/>' +
+      '<path d="M18 92 v8 M42 92 v8" stroke-width="5"/><path d="M18 50 L8 70 M42 50 L52 70" stroke="#fbe0c8" stroke-width="5"/>')],
+    teddyBear: [74, 82, g('<circle cx="16" cy="16" r="10" fill="#c98a52"/><circle cx="58" cy="16" r="10" fill="#c98a52"/><circle cx="16" cy="16" r="5" fill="#f6dca9" stroke-width="2"/><circle cx="58" cy="16" r="5" fill="#f6dca9" stroke-width="2"/>' +
+      '<ellipse cx="37" cy="60" rx="24" ry="20" fill="#c98a52"/><circle cx="37" cy="32" r="21" fill="#d79a62"/><ellipse cx="37" cy="64" rx="12" ry="10" fill="#f6dca9" stroke-width="2"/>' +
+      '<ellipse cx="37" cy="40" rx="8" ry="6" fill="#f6dca9" stroke-width="2"/><circle cx="30" cy="28" r="2.6" fill="' + O + '" stroke="none"/><circle cx="44" cy="28" r="2.6" fill="' + O + '" stroke="none"/><circle cx="37" cy="38" r="2.4" fill="' + O + '" stroke="none"/>' +
+      '<path d="M26 50 L37 56 L48 50 L46 58 L37 54 L28 58 Z" fill="#ff7fb3" stroke-width="2"/>')]
   };
+
+  A.shoeL = [92, 52, '<g transform="translate(92 0) scale(-1 1)">' + A.shoe[2] + "</g>"];
 
   /* smudges (no outline): [w, h, markup] */
   var S = {
@@ -266,7 +369,11 @@
     bits: [60, 40, '<g fill="#ffffff" stroke="#c9b4ff" stroke-width="2"><rect x="6" y="8" width="12" height="10" transform="rotate(18 12 13)"/><rect x="30" y="20" width="10" height="9" transform="rotate(-24 35 24)"/><rect x="44" y="6" width="10" height="8" transform="rotate(30 49 10)"/></g><circle cx="20" cy="32" r="3" fill="#ff7fb3"/><circle cx="52" cy="30" r="2.6" fill="#ffd36b"/>']
   };
 
+  var uid = 0;
   function svg(entry, cls, par) {
+    var body = entry[2];
+    if (body.indexOf("gid-") !== -1) { uid++; body = body.replace(/gid-/g, "g" + uid + "-"); }
+    entry = [entry[0], entry[1], body];
     return '<svg class="' + (cls || "") + '" viewBox="0 0 ' + entry[0] + " " + entry[1] + '" aria-hidden="true" focusable="false" preserveAspectRatio="' + (par || "xMidYMid meet") + '">' + entry[2] + "</svg>";
   }
 

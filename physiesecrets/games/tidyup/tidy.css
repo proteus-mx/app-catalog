@@ -248,7 +248,22 @@
   .tidy-levels { flex-wrap: wrap; }
 }
 
+.tidy-nudge {
+  position: absolute; left: 4%; top: 12%; z-index: 60; max-width: 52%;
+  background: #fff; color: #4a2a6b; border: 3px solid #b07cf0; border-radius: 18px;
+  padding: 8px 14px 10px; font: 700 clamp(14px, 3.6vw, 20px)/1.25 "Fredoka", system-ui, sans-serif;
+  box-shadow: 0 6px 18px rgba(74, 42, 107, .25); pointer-events: none;
+  opacity: 0; transform: translateY(6px) scale(.96); transition: opacity .25s ease, transform .25s ease;
+}
+.tidy-nudge::after {
+  content: ""; position: absolute; left: 30%; bottom: -12px; width: 18px; height: 18px; background: #fff;
+  border-right: 3px solid #b07cf0; border-bottom: 3px solid #b07cf0; transform: rotate(45deg);
+}
+.tidy-nudge-who { display: block; font-size: .72em; color: #e0559a; letter-spacing: .02em; }
+.tidy-nudge.is-on { opacity: 1; transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  .tidy-nudge { transition: none; transform: none; }
   .tidy-item, .tidy-box, .tidy-smudge, .tidy-meter-bar, .tidy-overlay { transition: none !important; }
   .tidy-item.is-selected svg, .tidy-tool.is-resting, .tidy-zip-tab, .tidy-glow, .tidy-reward, .tidy-bubble.is-new, .is-hint, .tidy-timer.is-running svg, .tidy-item.is-wobble svg { animation: none !important; }
   .is-hint { filter: drop-shadow(0 0 8px #ffd700); }
