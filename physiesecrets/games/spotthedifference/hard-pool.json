@@ -1,0 +1,382 @@
+{
+  "width": 1152,
+  "height": 864,
+  "count": 16,
+  "pick": 10,
+  "difficulty": "hard",
+  "all": {
+    "webp": "hard-all.webp?v=1",
+    "jpg": "hard-all.jpg?v=1"
+  },
+  "mask": "hard-mask.png?v=1",
+  "differences": [
+    {
+      "id": "sophie-bow",
+      "label": "Sophie’s hair bow changes from purple to teal.",
+      "box": [
+        231,
+        169,
+        298,
+        208
+      ],
+      "copy": [
+        237,
+        175,
+        292,
+        202
+      ],
+      "cx": 0.2296,
+      "cy": 0.2182,
+      "nx": 0.2005,
+      "ny": 0.1956,
+      "nw": 0.0582,
+      "nh": 0.0451,
+      "index": 1
+    },
+    {
+      "id": "flower-orange",
+      "label": "The orange flower in the vase changes to pink.",
+      "box": [
+        1070,
+        51,
+        1147,
+        151
+      ],
+      "copy": [
+        1076,
+        57,
+        1141,
+        145
+      ],
+      "cx": 0.9622,
+      "cy": 0.1169,
+      "nx": 0.9288,
+      "ny": 0.059,
+      "nw": 0.0668,
+      "nh": 0.1157,
+      "index": 2
+    },
+    {
+      "id": "ribbon-pink",
+      "label": "The pink ribbon on the hook changes to yellow.",
+      "box": [
+        1080,
+        257,
+        1152,
+        504
+      ],
+      "copy": [
+        1086,
+        263,
+        1152,
+        498
+      ],
+      "cx": 0.9688,
+      "cy": 0.4404,
+      "nx": 0.9375,
+      "ny": 0.2975,
+      "nw": 0.0625,
+      "nh": 0.2859,
+      "index": 3
+    },
+    {
+      "id": "medal-star",
+      "label": "The star on the medal changes from gold to pink.",
+      "box": [
+        220,
+        782,
+        280,
+        843
+      ],
+      "copy": [
+        226,
+        788,
+        274,
+        837
+      ],
+      "cx": 0.217,
+      "cy": 0.9404,
+      "nx": 0.191,
+      "ny": 0.9051,
+      "nw": 0.0521,
+      "nh": 0.0706,
+      "index": 4
+    },
+    {
+      "id": "socks",
+      "label": "The heels and toes of the socks change from pink to teal.",
+      "box": [
+        792,
+        759,
+        913,
+        846
+      ],
+      "copy": [
+        798,
+        765,
+        907,
+        840
+      ],
+      "cx": 0.74,
+      "cy": 0.9288,
+      "nx": 0.6875,
+      "ny": 0.8785,
+      "nw": 0.105,
+      "nh": 0.1007,
+      "index": 5
+    },
+    {
+      "id": "pen-pompom",
+      "label": "The pom-pom on the pen changes from pink to yellow.",
+      "box": [
+        706,
+        763,
+        783,
+        835
+      ],
+      "copy": [
+        712,
+        769,
+        777,
+        829
+      ],
+      "cx": 0.6463,
+      "cy": 0.9248,
+      "nx": 0.6128,
+      "ny": 0.8831,
+      "nw": 0.0668,
+      "nh": 0.0833,
+      "index": 6
+    },
+    {
+      "id": "book-top",
+      "label": "The top book on the shelf changes from orange to teal.",
+      "box": [
+        1113,
+        158,
+        1152,
+        192
+      ],
+      "copy": [
+        1119,
+        164,
+        1152,
+        186
+      ],
+      "cx": 0.9831,
+      "cy": 0.2025,
+      "nx": 0.9661,
+      "ny": 0.1829,
+      "nw": 0.0339,
+      "nh": 0.0394,
+      "index": 7
+    },
+    {
+      "id": "star-low",
+      "label": "The lower pink wall star changes to yellow.",
+      "box": [
+        714,
+        440,
+        773,
+        501
+      ],
+      "copy": [
+        720,
+        446,
+        767,
+        495
+      ],
+      "cx": 0.6454,
+      "cy": 0.5446,
+      "nx": 0.6198,
+      "ny": 0.5093,
+      "nw": 0.0512,
+      "nh": 0.0706,
+      "index": 8
+    },
+    {
+      "id": "balloon-yellow",
+      "label": "The yellow balloon changes to teal.",
+      "box": [
+        149,
+        0,
+        281,
+        115
+      ],
+      "copy": [
+        155,
+        0,
+        275,
+        109
+      ],
+      "cx": 0.1866,
+      "cy": 0.0666,
+      "nx": 0.1293,
+      "ny": 0.0,
+      "nw": 0.1146,
+      "nh": 0.1331,
+      "index": 9
+    },
+    {
+      "id": "star-clock",
+      "label": "The pink star near the clock changes to teal.",
+      "box": [
+        636,
+        42,
+        703,
+        112
+      ],
+      "copy": [
+        642,
+        48,
+        697,
+        106
+      ],
+      "cx": 0.5812,
+      "cy": 0.0891,
+      "nx": 0.5521,
+      "ny": 0.0486,
+      "nw": 0.0582,
+      "nh": 0.081,
+      "index": 10
+    },
+    {
+      "id": "bottle-heart",
+      "label": "The heart on the water bottle changes from pink to teal.",
+      "box": [
+        118,
+        631,
+        159,
+        671
+      ],
+      "copy": [
+        124,
+        637,
+        153,
+        665
+      ],
+      "cx": 0.1202,
+      "cy": 0.7535,
+      "nx": 0.1024,
+      "ny": 0.7303,
+      "nw": 0.0356,
+      "nh": 0.0463,
+      "index": 11
+    },
+    {
+      "id": "shoes",
+      "label": "The shoes change from pink to yellow.",
+      "box": [
+        22,
+        747,
+        178,
+        852
+      ],
+      "copy": [
+        28,
+        753,
+        172,
+        846
+      ],
+      "cx": 0.0868,
+      "cy": 0.9253,
+      "nx": 0.0191,
+      "ny": 0.8646,
+      "nw": 0.1354,
+      "nh": 0.1215,
+      "index": 12
+    },
+    {
+      "id": "laura-scrunchie",
+      "label": "Laura’s hair scrunchie changes from pink to teal.",
+      "box": [
+        847,
+        169,
+        936,
+        216
+      ],
+      "copy": [
+        853,
+        175,
+        930,
+        210
+      ],
+      "cx": 0.7739,
+      "cy": 0.2228,
+      "nx": 0.7352,
+      "ny": 0.1956,
+      "nw": 0.0773,
+      "nh": 0.0544,
+      "index": 13
+    },
+    {
+      "id": "bag-stripe",
+      "label": "The stripe on the bag changes from pink to yellow.",
+      "box": [
+        966,
+        577,
+        1084,
+        633
+      ],
+      "copy": [
+        972,
+        583,
+        1078,
+        627
+      ],
+      "cx": 0.8898,
+      "cy": 0.7002,
+      "nx": 0.8385,
+      "ny": 0.6678,
+      "nw": 0.1024,
+      "nh": 0.0648,
+      "index": 14
+    },
+    {
+      "id": "clock",
+      "label": "The clock changes from 3 o’clock to 6 o’clock.",
+      "box": [
+        770,
+        8,
+        895,
+        155
+      ],
+      "copy": [
+        789,
+        44,
+        863,
+        122
+      ],
+      "cx": 0.7227,
+      "cy": 0.0943,
+      "nx": 0.6684,
+      "ny": 0.0093,
+      "nw": 0.1085,
+      "nh": 0.1701,
+      "index": 15
+    },
+    {
+      "id": "lucy-wink",
+      "label": "Lucy winks her eye.",
+      "box": [
+        515,
+        210,
+        564,
+        255
+      ],
+      "copy": [
+        521,
+        216,
+        558,
+        249
+      ],
+      "cx": 0.4683,
+      "cy": 0.2691,
+      "nx": 0.447,
+      "ny": 0.2431,
+      "nw": 0.0425,
+      "nh": 0.0521,
+      "index": 16
+    }
+  ]
+}
